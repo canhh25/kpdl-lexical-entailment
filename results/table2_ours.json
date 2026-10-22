@@ -1,0 +1,50 @@
+{
+ "stats": {
+  "total_problems": 362,
+  "snli": 280,
+  "sick": 82,
+  "unique_lex_problems": 223,
+  "alt_lex_problems": 22,
+  "total_lex": 1108,
+  "size0_pct": 28.971119133574007,
+  "size1_pct": 50.631768953068594,
+  "size2_pct": 14.07942238267148,
+  "size3plus_pct": 6.317689530685921,
+  "multi_relation_lex_pct": 20.3971119133574,
+  "items_with_an_empty_ref_pct": 37.01657458563536
+ },
+ "iaa": [
+  {
+   "annotator": "Ettore",
+   "n": 271,
+   "EM": 75.6,
+   "microF1": 82.3,
+   "paper_EM": 75.7,
+   "paper_microF1": 81.5
+  },
+  {
+   "annotator": "Jorryt",
+   "n": 271,
+   "EM": 84.5,
+   "microF1": 86.7,
+   "paper_EM": 84.5,
+   "paper_microF1": 86.0
+  },
+  {
+   "annotator": "Lasha",
+   "n": 271,
+   "EM": 80.8,
+   "microF1": 86.4,
+   "paper_EM": 80.8,
+   "paper_microF1": 85.9
+  },
+  {
+   "annotator": "Stefan",
+   "n": 273,
+   "EM": 83.2,
+   "microF1": 87.4,
+   "paper_EM": 82.8,
+   "paper_microF1": 86.2
+  }
+ ]
+}

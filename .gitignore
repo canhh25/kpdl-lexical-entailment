@@ -1,0 +1,9 @@
+.venv/
+vendor/
+nltk_data/
+work/
+node_modules/
+__pycache__/
+*.pyc
+slides/*.pdf
+slides/*.jpg

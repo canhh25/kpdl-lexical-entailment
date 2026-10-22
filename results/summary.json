@@ -1,0 +1,541 @@
+{
+ "table2": {
+  "stats": {
+   "total_problems": 362,
+   "snli": 280,
+   "sick": 82,
+   "unique_lex_problems": 223,
+   "alt_lex_problems": 22,
+   "total_lex": 1108,
+   "size0_pct": 28.971119133574007,
+   "size1_pct": 50.631768953068594,
+   "size2_pct": 14.07942238267148,
+   "size3plus_pct": 6.317689530685921,
+   "multi_relation_lex_pct": 20.3971119133574,
+   "items_with_an_empty_ref_pct": 37.01657458563536
+  },
+  "iaa": [
+   {
+    "annotator": "Ettore",
+    "n": 271,
+    "EM": 75.6,
+    "microF1": 82.3,
+    "paper_EM": 75.7,
+    "paper_microF1": 81.5
+   },
+   {
+    "annotator": "Jorryt",
+    "n": 271,
+    "EM": 84.5,
+    "microF1": 86.7,
+    "paper_EM": 84.5,
+    "paper_microF1": 86.0
+   },
+   {
+    "annotator": "Lasha",
+    "n": 271,
+    "EM": 80.8,
+    "microF1": 86.4,
+    "paper_EM": 80.8,
+    "paper_microF1": 85.9
+   },
+   {
+    "annotator": "Stefan",
+    "n": 273,
+    "EM": 83.2,
+    "microF1": 87.4,
+    "paper_EM": 82.8,
+    "paper_microF1": 86.2
+   }
+  ]
+ },
+ "t3": [
+  {
+   "model": "anthropic/claude-sonnet-4.5",
+   "support": 100.0,
+   "EM": 58.34254143646408,
+   "EM_sd": 0.23112155429117767,
+   "F1": 73.17058207420645,
+   "F1_sd": 0.22880990113472738,
+   "dLem": 0.9126459290418865,
+   "dUn": 0.5610126022173345,
+   "dLemUn": 1.4718105060706677,
+   "P": 64.66662562393999,
+   "R": 84.24997905671441,
+   "EM_nolabel": 64.25414364640883,
+   "F1_nolabel": 76.05838186540322,
+   "P_nolabel": 69.31860292912793,
+   "paper_EM": 58.2,
+   "paper_F1": 73.1,
+   "paper_P": 64.5,
+   "paper_R": 84.2,
+   "paper_dLemUn": 1.5
+  },
+  {
+   "model": "google/gemini-3.1-flash-lite",
+   "support": 100.0,
+   "EM": 57.90055248618785,
+   "EM_sd": 0.3706190017955452,
+   "F1": 72.34037066121651,
+   "F1_sd": 0.4876011573374186,
+   "dLem": 0.41771558992661717,
+   "dUn": 0.0,
+   "dLemUn": 0.41771558992661717,
+   "P": 64.35864364371946,
+   "R": 82.58271584668759,
+   "EM_nolabel": 65.35911602209946,
+   "F1_nolabel": 76.1895802373401,
+   "P_nolabel": 70.71560297799024,
+   "paper_EM": 57.9,
+   "paper_F1": 72.3,
+   "paper_P": 64.4,
+   "paper_R": 82.6,
+   "paper_dLemUn": 0.4
+  },
+  {
+   "model": "google/gemini-3.5-flash",
+   "support": 100.0,
+   "EM": 58.06629834254143,
+   "EM_sd": 0.4097347230439571,
+   "F1": 71.86131375309196,
+   "F1_sd": 0.4195005691839258,
+   "dLem": 1.0272060582338427,
+   "dUn": 0.39411402441534404,
+   "dLemUn": 1.4191448606350243,
+   "P": 63.6017602728719,
+   "R": 82.58699107791492,
+   "EM_nolabel": 60.88397790055249,
+   "F1_nolabel": 73.39720141774049,
+   "P_nolabel": 66.0484282928396,
+   "paper_EM": 58.1,
+   "paper_F1": 71.9,
+   "paper_P": 63.6,
+   "paper_R": 82.6,
+   "paper_dLemUn": 1.4
+  },
+  {
+   "model": "openai/gpt-5.4",
+   "support": 100.0,
+   "EM": 57.45856353591161,
+   "EM_sd": 1.0336070129209762,
+   "F1": 69.28122363626629,
+   "F1_sd": 0.4056691134308064,
+   "dLem": 0.7270075704898815,
+   "dUn": 0.3797001870633543,
+   "dLemUn": 1.1053730358711866,
+   "P": 60.996151115938474,
+   "R": 80.17444610139833,
+   "EM_nolabel": 66.13259668508286,
+   "F1_nolabel": 74.05257997673257,
+   "P_nolabel": 68.80321668477983,
+   "paper_EM": 57.5,
+   "paper_F1": 69.3,
+   "paper_P": 61.0,
+   "paper_R": 80.2,
+   "paper_dLemUn": 1.1
+  },
+  {
+   "model": "anthropic/claude-haiku-4.5",
+   "support": 100.0,
+   "EM": 50.552486187845304,
+   "EM_sd": 0.0,
+   "F1": 67.23095525997581,
+   "F1_sd": 0.0,
+   "dLem": 1.6017763886403191,
+   "dUn": 0.0,
+   "dLemUn": 1.6017763886403191,
+   "P": 57.08418891170432,
+   "R": 81.76470588235294,
+   "EM_nolabel": 57.18232044198895,
+   "F1_nolabel": 70.55837563451777,
+   "P_nolabel": 62.05357142857143,
+   "paper_EM": 50.6,
+   "paper_F1": 67.2,
+   "paper_P": 57.1,
+   "paper_R": 81.8,
+   "paper_dLemUn": 1.6
+  },
+  {
+   "model": "openai/gpt-5.4-mini",
+   "support": 100.0,
+   "EM": 38.729281767955804,
+   "EM_sd": 1.2868303534643233,
+   "F1": 56.05914908932666,
+   "F1_sd": 1.1002727856248855,
+   "dLem": 7.325690543981862,
+   "dUn": 0.26229681554108986,
+   "dLemUn": 7.766363569589356,
+   "P": 46.31482657395521,
+   "R": 71.00106158916455,
+   "EM_nolabel": 46.13259668508287,
+   "F1_nolabel": 59.2670715450617,
+   "P_nolabel": 50.86594727085931,
+   "paper_EM": 38.7,
+   "paper_F1": 56.0,
+   "paper_P": 46.3,
+   "paper_R": 71.0,
+   "paper_dLemUn": 7.8
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "support": 99.8342541436464,
+   "EM": 43.994582268407285,
+   "EM_sd": 1.1076394651127341,
+   "F1": 54.99308916506425,
+   "F1_sd": 0.9161180699730934,
+   "dLem": 4.543248451254908,
+   "dUn": 0.15749969238341377,
+   "dLemUn": 4.6999888398260765,
+   "P": 48.783651487909204,
+   "R": 63.01764451931573,
+   "EM_nolabel": 54.23256454599715,
+   "F1_nolabel": 61.51344356413792,
+   "P_nolabel": 60.08752770549987,
+   "paper_EM": 44.0,
+   "paper_F1": 55.0,
+   "paper_P": 48.8,
+   "paper_R": 63.0,
+   "paper_dLemUn": 4.7
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "support": 98.06629834254143,
+   "EM": 14.084392599486975,
+   "EM_sd": 0.3380882759305332,
+   "F1": 30.617931562468506,
+   "F1_sd": 0.2791423303696206,
+   "dLem": 11.517970309080749,
+   "dUn": 0.14604530763353107,
+   "dLemUn": 12.12939480903987,
+   "P": 21.394376743663777,
+   "R": 53.82211037722758,
+   "EM_nolabel": 18.028067088495554,
+   "F1_nolabel": 31.155659590788503,
+   "P_nolabel": 21.923166839647955,
+   "paper_EM": 14.1,
+   "paper_F1": 30.6,
+   "paper_P": 21.4,
+   "paper_R": 53.8,
+   "paper_dLemUn": 12.1
+  }
+ ],
+ "t5": [
+  {
+   "model": "google/gemini-3.1-flash-lite",
+   "support": 89.0,
+   "EM": 65.1,
+   "F1": 77.8,
+   "P": 70.7,
+   "R": 86.6,
+   "p_support": 89.0,
+   "p_EM": 65.1,
+   "p_F1": 77.8,
+   "p_P": 70.7,
+   "p_R": 86.6
+  },
+  {
+   "model": "anthropic/claude-sonnet-4.5",
+   "support": 91.7,
+   "EM": 63.7,
+   "F1": 77.0,
+   "P": 69.3,
+   "R": 86.7,
+   "p_support": 91.7,
+   "p_EM": 63.5,
+   "p_F1": 76.9,
+   "p_P": 69.2,
+   "p_R": 86.7
+  },
+  {
+   "model": "openai/gpt-5.4",
+   "support": 85.7,
+   "EM": 67.0,
+   "F1": 76.6,
+   "P": 68.8,
+   "R": 86.4,
+   "p_support": 85.7,
+   "p_EM": 67.0,
+   "p_F1": 76.6,
+   "p_P": 68.8,
+   "p_R": 86.4
+  },
+  {
+   "model": "google/gemini-3.5-flash",
+   "support": 95.2,
+   "EM": 61.0,
+   "F1": 74.3,
+   "P": 66.0,
+   "R": 85.0,
+   "p_support": 95.2,
+   "p_EM": 61.0,
+   "p_F1": 74.3,
+   "p_P": 66.0,
+   "p_R": 85.0
+  },
+  {
+   "model": "anthropic/claude-haiku-4.5",
+   "support": 89.2,
+   "EM": 56.7,
+   "F1": 72.0,
+   "P": 62.1,
+   "R": 85.8,
+   "p_support": 89.0,
+   "p_EM": 56.8,
+   "p_F1": 72.1,
+   "p_P": 62.2,
+   "p_R": 85.8
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "support": 77.5,
+   "EM": 56.7,
+   "F1": 66.9,
+   "P": 60.1,
+   "R": 75.3,
+   "p_support": 77.5,
+   "p_EM": 56.7,
+   "p_F1": 66.9,
+   "p_P": 60.1,
+   "p_R": 75.3
+  },
+  {
+   "model": "openai/gpt-5.4-mini",
+   "support": 86.9,
+   "EM": 44.6,
+   "F1": 60.9,
+   "P": 50.9,
+   "R": 75.8,
+   "p_support": 86.9,
+   "p_EM": 44.5,
+   "p_F1": 60.9,
+   "p_P": 50.8,
+   "p_R": 75.8
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "support": 92.5,
+   "EM": 14.9,
+   "F1": 31.3,
+   "P": 21.9,
+   "R": 55.0,
+   "p_support": 92.5,
+   "p_EM": 14.9,
+   "p_F1": 31.3,
+   "p_P": 21.9,
+   "p_R": 55.0
+  }
+ ],
+ "base": [
+  {
+   "system": "Empty LEX",
+   "EM": 37.01657458563536,
+   "F1": 0.0,
+   "P": 100.0,
+   "R": 0.0,
+   "dLem": 0.0,
+   "paper_EM": 37.0,
+   "paper_F1": 0.0,
+   "paper_P": 100.0,
+   "paper_R": 0.0
+  },
+  {
+   "system": "WordNet & Rules",
+   "EM": 50.82872928176796,
+   "F1": 58.201058201058196,
+   "P": 69.0376569037657,
+   "R": 50.30487804878049,
+   "dLem": 0.3527336860670194,
+   "paper_EM": 50.0,
+   "paper_F1": 51.0,
+   "paper_P": 70.2,
+   "paper_R": 40.0
+  },
+  {
+   "system": "WordNet & Oracle",
+   "EM": 64.08839779005525,
+   "F1": 72.90448343079922,
+   "P": 100.0,
+   "R": 57.36196319018405,
+   "dLem": 0.0,
+   "paper_EM": 64.1,
+   "paper_F1": 70.5,
+   "paper_P": 100.0,
+   "paper_R": 54.4
+  }
+ ],
+ "claude": [
+  {
+   "model": "claude-haiku-5-5",
+   "runs": 5,
+   "n": 362.0,
+   "EM": 56.5,
+   "F1": 64.7,
+   "P": 59.6,
+   "R": 70.7,
+   "dLem": 1.5,
+   "dUn": 0.8,
+   "dBoth": 2.3,
+   "t5_support": 76.6,
+   "t5_EM": 73.8,
+   "t5_F1": 79.8,
+   "t5_P": 76.0,
+   "t5_R": 84.0,
+   "non_ent": 23.4,
+   "EM_sd": 1.3,
+   "F1_sd": 1.3
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "runs": 3,
+   "n": 362.0,
+   "EM": 61.6,
+   "F1": 71.8,
+   "P": 63.0,
+   "R": 83.3,
+   "dLem": 0.7,
+   "dUn": 0.2,
+   "dBoth": 0.8,
+   "t5_support": 90.1,
+   "t5_EM": 68.3,
+   "t5_F1": 77.0,
+   "t5_P": 68.4,
+   "t5_R": 88.2,
+   "non_ent": 9.9,
+   "EM_sd": 0.3,
+   "F1_sd": 0.4
+  }
+ ],
+ "err": {
+  "fp_types": {
+   "phrasal/multiword_over-specific": 2122,
+   "unneeded_when_LEX_empty": 1609,
+   "other_semantic_or_extra": 2770,
+   "modifier_dropping(a=\u2026b)": 1222,
+   "direction_swapped": 40,
+   "valid_in_other_reference": 44
+  },
+  "per_model": {
+   "openai/gpt-5.4-mini": {
+    "phrasal/multiword_over-specific": 340,
+    "modifier_dropping(a=\u2026b)": 165,
+    "other_semantic_or_extra": 306,
+    "unneeded_when_LEX_empty": 191,
+    "direction_swapped": 9,
+    "valid_in_other_reference": 7
+   },
+   "anthropic/claude-haiku-4.5": {
+    "unneeded_when_LEX_empty": 155,
+    "modifier_dropping(a=\u2026b)": 130,
+    "other_semantic_or_extra": 245,
+    "phrasal/multiword_over-specific": 270,
+    "valid_in_other_reference": 10
+   },
+   "openai/gpt-oss-20b": {
+    "unneeded_when_LEX_empty": 103,
+    "phrasal/multiword_over-specific": 177,
+    "modifier_dropping(a=\u2026b)": 190,
+    "other_semantic_or_extra": 132,
+    "direction_swapped": 3
+   },
+   "google/gemma-3-4b-it": {
+    "unneeded_when_LEX_empty": 708,
+    "other_semantic_or_extra": 1245,
+    "phrasal/multiword_over-specific": 410,
+    "direction_swapped": 10,
+    "modifier_dropping(a=\u2026b)": 437,
+    "valid_in_other_reference": 5
+   },
+   "anthropic/claude-sonnet-4.5": {
+    "unneeded_when_LEX_empty": 105,
+    "other_semantic_or_extra": 186,
+    "phrasal/multiword_over-specific": 230,
+    "modifier_dropping(a=\u2026b)": 85,
+    "direction_swapped": 8,
+    "valid_in_other_reference": 10
+   },
+   "google/gemini-3.5-flash": {
+    "unneeded_when_LEX_empty": 138,
+    "other_semantic_or_extra": 268,
+    "phrasal/multiword_over-specific": 267,
+    "modifier_dropping(a=\u2026b)": 65,
+    "direction_swapped": 5
+   },
+   "google/gemini-3.1-flash-lite": {
+    "other_semantic_or_extra": 195,
+    "phrasal/multiword_over-specific": 224,
+    "unneeded_when_LEX_empty": 100,
+    "valid_in_other_reference": 5,
+    "modifier_dropping(a=\u2026b)": 56
+   },
+   "openai/gpt-5.4": {
+    "other_semantic_or_extra": 193,
+    "phrasal/multiword_over-specific": 204,
+    "unneeded_when_LEX_empty": 109,
+    "valid_in_other_reference": 7,
+    "modifier_dropping(a=\u2026b)": 94,
+    "direction_swapped": 5
+   }
+  },
+  "avg_pred": {
+   "anthropic/claude-haiku-4.5": 1.3869969040247678,
+   "anthropic/claude-sonnet-4.5": 1.265220012055455,
+   "google/gemini-3.1-flash-lite": 1.2577639751552796,
+   "google/gemini-3.5-flash": 1.3128264654672084,
+   "google/gemma-3-4b-it": 2.4155223880597014,
+   "openai/gpt-5.4": 1.2989690721649485,
+   "openai/gpt-5.4-mini": 1.533375715193897,
+   "openai/gpt-oss-20b": 1.2430506058446187
+  },
+  "non_ent_pct": {
+   "anthropic/claude-haiku-4.5": 10.773480662983426,
+   "anthropic/claude-sonnet-4.5": 8.342541436464089,
+   "google/gemini-3.1-flash-lite": 11.049723756906078,
+   "google/gemini-3.5-flash": 4.806629834254143,
+   "google/gemma-3-4b-it": 5.633802816901409,
+   "openai/gpt-5.4": 14.25414364640884,
+   "openai/gpt-5.4-mini": 13.0939226519337,
+   "openai/gpt-oss-20b": 22.357498616491423
+  }
+ },
+ "wn_only": {
+  "proved": 127,
+  "n": 1000,
+  "parse_error": 2,
+  "prover_error": 19
+ },
+ "ext": {
+  "n": 1000,
+  "proved": {
+   "LLM1": 150,
+   "LLM1_WN": 153,
+   "LLMa": 166,
+   "LLMa_WN": 169
+  },
+  "status": {
+   "LLM1": {
+    "parse_error": 2,
+    "entailment": 150,
+    "prover_error": 19,
+    "neutral": 829
+   },
+   "LLM1_WN": {
+    "parse_error": 2,
+    "entailment": 153,
+    "prover_error": 19,
+    "neutral": 826
+   },
+   "LLMa": {
+    "parse_error": 2,
+    "entailment": 166,
+    "prover_error": 19,
+    "neutral": 813
+   },
+   "LLMa_WN": {
+    "parse_error": 2,
+    "entailment": 169,
+    "prover_error": 19,
+    "neutral": 810
+   }
+  }
+ }
+}

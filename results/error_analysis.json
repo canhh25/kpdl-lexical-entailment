@@ -1,0 +1,92 @@
+{
+ "fp_types": {
+  "phrasal/multiword_over-specific": 2122,
+  "unneeded_when_LEX_empty": 1609,
+  "other_semantic_or_extra": 2770,
+  "modifier_dropping(a=\u2026b)": 1222,
+  "direction_swapped": 40,
+  "valid_in_other_reference": 44
+ },
+ "per_model": {
+  "openai/gpt-5.4-mini": {
+   "phrasal/multiword_over-specific": 340,
+   "modifier_dropping(a=\u2026b)": 165,
+   "other_semantic_or_extra": 306,
+   "unneeded_when_LEX_empty": 191,
+   "direction_swapped": 9,
+   "valid_in_other_reference": 7
+  },
+  "anthropic/claude-haiku-4.5": {
+   "unneeded_when_LEX_empty": 155,
+   "modifier_dropping(a=\u2026b)": 130,
+   "other_semantic_or_extra": 245,
+   "phrasal/multiword_over-specific": 270,
+   "valid_in_other_reference": 10
+  },
+  "openai/gpt-oss-20b": {
+   "unneeded_when_LEX_empty": 103,
+   "phrasal/multiword_over-specific": 177,
+   "modifier_dropping(a=\u2026b)": 190,
+   "other_semantic_or_extra": 132,
+   "direction_swapped": 3
+  },
+  "google/gemma-3-4b-it": {
+   "unneeded_when_LEX_empty": 708,
+   "other_semantic_or_extra": 1245,
+   "phrasal/multiword_over-specific": 410,
+   "direction_swapped": 10,
+   "modifier_dropping(a=\u2026b)": 437,
+   "valid_in_other_reference": 5
+  },
+  "anthropic/claude-sonnet-4.5": {
+   "unneeded_when_LEX_empty": 105,
+   "other_semantic_or_extra": 186,
+   "phrasal/multiword_over-specific": 230,
+   "modifier_dropping(a=\u2026b)": 85,
+   "direction_swapped": 8,
+   "valid_in_other_reference": 10
+  },
+  "google/gemini-3.5-flash": {
+   "unneeded_when_LEX_empty": 138,
+   "other_semantic_or_extra": 268,
+   "phrasal/multiword_over-specific": 267,
+   "modifier_dropping(a=\u2026b)": 65,
+   "direction_swapped": 5
+  },
+  "google/gemini-3.1-flash-lite": {
+   "other_semantic_or_extra": 195,
+   "phrasal/multiword_over-specific": 224,
+   "unneeded_when_LEX_empty": 100,
+   "valid_in_other_reference": 5,
+   "modifier_dropping(a=\u2026b)": 56
+  },
+  "openai/gpt-5.4": {
+   "other_semantic_or_extra": 193,
+   "phrasal/multiword_over-specific": 204,
+   "unneeded_when_LEX_empty": 109,
+   "valid_in_other_reference": 7,
+   "modifier_dropping(a=\u2026b)": 94,
+   "direction_swapped": 5
+  }
+ },
+ "avg_pred": {
+  "anthropic/claude-haiku-4.5": 1.3869969040247678,
+  "anthropic/claude-sonnet-4.5": 1.265220012055455,
+  "google/gemini-3.1-flash-lite": 1.2577639751552796,
+  "google/gemini-3.5-flash": 1.3128264654672084,
+  "google/gemma-3-4b-it": 2.4155223880597014,
+  "openai/gpt-5.4": 1.2989690721649485,
+  "openai/gpt-5.4-mini": 1.533375715193897,
+  "openai/gpt-oss-20b": 1.2430506058446187
+ },
+ "non_ent_pct": {
+  "anthropic/claude-haiku-4.5": 10.773480662983426,
+  "anthropic/claude-sonnet-4.5": 8.342541436464089,
+  "google/gemini-3.1-flash-lite": 11.049723756906078,
+  "google/gemini-3.5-flash": 4.806629834254143,
+  "google/gemma-3-4b-it": 5.633802816901409,
+  "openai/gpt-5.4": 14.25414364640884,
+  "openai/gpt-5.4-mini": 13.0939226519337,
+  "openai/gpt-oss-20b": 22.357498616491423
+ }
+}
