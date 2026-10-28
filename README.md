@@ -1,6 +1,6 @@
 # Tái hiện paper "Explaining Textual Entailment with Lexical Entailments" (arXiv:2609.32491)
 
-Bài tập giữa kỳ môn Khai phá dữ liệu. Mã tự viết trong `lexnli/`, kịch bản chạy trong `scripts/`, kết quả trong `results/`, slide trong `slides/`, mô tả các bước trong `docs/CAC_BUOC_CODE_LAI_PAPER.md`, phần cải tiến và kết quả trước/sau trong `docs/CAI_TIEN.md`.
+Bài tập giữa kỳ môn Khai phá dữ liệu. Mã tự viết trong `lexnli/`, kịch bản chạy trong `scripts/`, kết quả trong `results/`, slide trong `slides/`, mô tả các bước trong `docs/CAC_BUOC_CODE_LAI_PAPER.md`, phần cải tiến và kết quả trước/sau trong `docs/CAI_TIEN.md`, hướng dẫn đọc code trong `docs/HUONG_DAN_DOC_CODE.md`.
 
 ## Cấu trúc
 
