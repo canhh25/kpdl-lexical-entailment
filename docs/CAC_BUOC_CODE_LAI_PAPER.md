@@ -79,3 +79,14 @@ Trích `answer` và tập quan hệ từ văn bản thô — **không sửa ch�
 | `lexnli/third_party/local_easyccg.py` | repo của tác giả (MIT, E. Cesari) | chuyển đầu ra EasyCCG sang định dạng Prolog của LangPro |
 | Dữ liệu 362 bài, 1000 bài SNLI, output thô của 8 LLM | repo của tác giả | dữ liệu / replay |
 | Mọi thứ còn lại trong `lexnli/`, `scripts/` | nhóm tự viết | pipeline, độ đo, baseline, LLM runner, wrapper LangPro, pipeline agentic |
+
+## 11. Các bước cải tiến (chi tiết: `docs/CAI_TIEN.md`)
+
+1. **Đọc 5 paper** (CRITIC, Self-Refine, Self-Consistency, Noble et al., MonaLog) và đối chiếu với kết quả phân tích lỗi để chọn cải tiến nhỏ, không cần huấn luyện.
+2. **Validator** (`lexnli/validate.py`): cài 7 luật, hiệu chuẩn trên quan hệ vàng (`scripts/08`), chọn *trước* 5 luật gắn cờ ≤ 3,5 % quan hệ vàng.
+3. **Khung đo trước/sau** (`lexnli/evalx.py`): bootstrap theo bài, khoảng tin cậy cho hiệu số cặp; `lexnli/scoring.py` tách `per_item_scores` (kết quả cũ không đổi — đã chạy lại `scripts/02` để xác nhận).
+4. **Bỏ phiếu** (`lexnli/vote.py`) và **lọc bằng validator** áp lên Claude 5.5 và 8 LLM của paper (`scripts/09`, không gọi LLM).
+5. **Refine theo phản hồi validator** (`scripts/10b`) và **prompt align-first** (`scripts/10`) — gọi LLM, ≈ 10,5 USD.
+6. **Kiểm tra chia đôi** (`scripts/12`) để loại trừ rò rỉ khi chọn luật.
+7. **Ngoại tại**: prompt biết nhãn + validator, đo bằng LangPro, kiểm định McNemar (`scripts/11a`, `11b`).
+8. Tổng hợp bảng/ biểu đồ (`scripts/07`), cập nhật slide và tài liệu.

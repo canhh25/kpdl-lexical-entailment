@@ -75,16 +75,11 @@ def unordered(lex: Lex) -> Lex:
     return frozenset(tuple(sorted(r)) for r in lex)
 
 
-def evaluate_run(items: list[Item], preds: dict[str, Lex | None], *, labels: dict[str, str | None] | None = None,
-                 lemmatize=None, order_agnostic: bool = False, penalize_non_entailment: bool = True,
-                 drop_non_entailment: bool = False) -> Metrics:
-    """Score one run (one prediction per problem id).
-
-    preds[id] is None  -> API error / no answer: the problem is dropped from the evaluation ("Support" < 100%).
-    labels[id] == 'non-entailment' and penalize_non_entailment -> the LEX is {NON_ENTAILMENT}, i.e. a
-        prediction that is *different from every gold LEX, including the empty one* (paper §7.1).
-    """
-    scores = []
+def per_item_scores(items: list[Item], preds: dict[str, Lex | None], *, labels: dict[str, str | None] | None = None,
+                    lemmatize=None, order_agnostic: bool = False, penalize_non_entailment: bool = True,
+                    drop_non_entailment: bool = False) -> dict[str, ItemScore]:
+    """Score one run problem by problem (same conventions as `evaluate_run`). Dropped problems are absent."""
+    out = {}
     for it in items:
         pred = preds.get(it.id)
         if pred is None:
@@ -100,5 +95,15 @@ def evaluate_run(items: list[Item], preds: dict[str, Lex | None], *, labels: dic
             refs = {k: unordered(v) for k, v in refs.items()}
         if penalize_non_entailment and labels is not None and labels.get(it.id) == "non-entailment":
             pred = frozenset({NON_ENTAILMENT})
-        scores.append(score_item(pred, refs))
-    return aggregate(scores)
+        out[it.id] = score_item(pred, refs)
+    return out
+
+
+def evaluate_run(items: list[Item], preds: dict[str, Lex | None], **kw) -> Metrics:
+    """Score one run (one prediction per problem id).
+
+    preds[id] is None  -> API error / no answer: the problem is dropped from the evaluation ("Support" < 100%).
+    labels[id] == 'non-entailment' and penalize_non_entailment -> the LEX is {NON_ENTAILMENT}, i.e. a
+        prediction that is *different from every gold LEX, including the empty one* (paper §7.1).
+    """
+    return aggregate(list(per_item_scores(items, preds, **kw).values()))

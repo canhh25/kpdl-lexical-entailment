@@ -1,13 +1,13 @@
 # Tái hiện paper "Explaining Textual Entailment with Lexical Entailments" (arXiv:2609.32491)
 
-Bài tập giữa kỳ môn Cơ sở khai phá dữ liệu. Mã tự viết trong `lexnli/`, kịch bản chạy trong `scripts/`, kết quả trong `results/`, slide trong `slides/`, mô tả các bước trong `docs/CAC_BUOC_CODE_LAI_PAPER.md`.
+Bài tập giữa kỳ môn Cơ sở khai phá dữ liệu. Mã tự viết trong `lexnli/`, kịch bản chạy trong `scripts/`, kết quả trong `results/`, slide trong `slides/`, mô tả các bước trong `docs/CAC_BUOC_CODE_LAI_PAPER.md`, phần cải tiến và kết quả trước/sau trong `docs/CAI_TIEN.md`.
 
 ## Cấu trúc
 
 | Thư mục | Nội dung |
 |---|---|
-| `lexnli/` | `data` (362 bài + tham chiếu) · `prompt` (Appendix B) · `parse` · `scoring` (EM, micro-F1, best-match) · `lemma` · `baselines` · `llm` (gọi LLM) · `langpro` (wrapper LangPro+EasyCCG) · `extrinsic` (KB, critic, refine) |
-| `scripts/` | `01` dataset+IAA · `02/02b` replay Table 3/5 · `03` baselines · `04/04b` chạy & chấm LLM · `05a/b/c` LangPro (WordNet-only, one-shot, agentic) · `06` phân tích lỗi · `07` tổng hợp |
+| `lexnli/` | `data` (362 bài + tham chiếu) · `prompt` (Appendix B) · `parse` · `scoring` (EM, micro-F1, best-match) · `lemma` · `baselines` · `llm` (gọi LLM) · `langpro` (wrapper LangPro+EasyCCG) · `extrinsic` (KB, critic, refine) · `validate` (kiểm tra luật) · `vote` (bỏ phiếu) · `evalx` (bootstrap trước/sau) |
+| `scripts/` | `08`–`12` cải tiến (validator, bỏ phiếu, refine, align-first, kiểm tra chia đôi, ngoại tại) · `01` dataset+IAA · `02/02b` replay Table 3/5 · `03` baselines · `04/04b` chạy & chấm LLM · `05a/b/c` LangPro (WordNet-only, one-shot, agentic) · `06` phân tích lỗi · `07` tổng hợp |
 | `results/` | CSV/JSON kết quả; `llm_*.jsonl` = câu trả lời thô của LLM |
 | `data/` | dữ liệu lấy từ repo tác giả (jorrytdejong/kbprojection) |
 | `vendor/` | LangPro, EasyCCG (clone từ GitHub; không đưa vào gói nộp) |
@@ -31,6 +31,7 @@ python scripts/04b_score_llm_intrinsic.py haiku sonnet
 python scripts/05a_langpro_wordnet_baseline.py
 python scripts/05b_llm_kb_oneshot.py haiku && python scripts/05c_extrinsic_eval.py haiku
 python scripts/06_error_analysis.py
+python scripts/08_calibrate_validator.py && python scripts/09_offline_improvements.py   # cải tiến (không gọi LLM)
 ```
 
 ## Trung thực về phạm vi

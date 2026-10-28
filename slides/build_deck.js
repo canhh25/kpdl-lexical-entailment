@@ -468,26 +468,51 @@ const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
   ], 14), { ...TX, x: 8.5, y: 1.5, w: 4.3, h: 5.2, valign: "top" });
 }
 
-// ------------------------------------------------------------------ 21. Improvements
+// ------------------------------------------------------------------ 21. Improvements (implemented)
+const impLookup = (model, prefix) => S.imp_claude.find((r) => r.model === model && r.system.startsWith(prefix));
 {
-  const s = content("Đề xuất hướng cải tiến (chưa cài đặt)", "Mỗi đề xuất gắn với bằng chứng từ phân tích lỗi. Thăm dò nhanh: bỏ phiếu 5 lượt tăng F1 +0.2..0.7 cho mô hình mạnh, +5 cho GPT-5.4 mini. ~90s", "III. Mở rộng và liên hệ");
-  const ps = [
-    ["Kiểm định luật tự động", "Bộ kiểm tra tất định (bỏ tính từ, mạo từ, giới ngữ, lemma) + hỏi lại LLM khi vi phạm.", "15.7 % FP là bỏ tính từ"],
-    ["Prover làm kiểm chứng viên", "Sinh → LangPro → rút gọn tối thiểu (ablation): chỉ giữ tập con đủ đóng tableau.", "20.6 % FP khi LEX rỗng"],
-    ["Ứng viên span + LLM chấm", "Căn chỉnh P–H, chỉ cho LLM chọn trong các cặp span; giảm quan hệ cụm.", "27.2 % FP là cụm quá cụ thể"],
-    ["Bỏ phiếu đa lượt / đa mô hình", "Giữ quan hệ xuất hiện ≥k/5 lượt hoặc nhiều mô hình.", "Thăm dò (k=5): +0.2…0.6 F1 (mạnh), +5 (mini)"],
-    ["WordNet trước, LLM sau", "Tra WordNet trước (phủ 54–57 % quan hệ vàng), LLM chỉ lấp khoảng trống và kiểm ngữ cảnh.", "Oracle WordNet: precision 100 %"],
-    ["Bộ chấm tính hợp lý", "Thay a bằng b trong P, hỏi NLI model có còn đúng; loại quan hệ chỉ đúng ngữ cảnh.", "13/14 bài thêm là “kém” (Table 7)"],
+  const hv = (m, p) => impLookup(m, p);
+  const s = content("Cải tiến đã cài đặt: 4 hướng, đo trước/sau", "Mỗi cải tiến dựa trên một paper trong bộ đã đọc (CRITIC, Self-Refine, Self-Consistency, Noble 2025). Kết quả có khoảng tin cậy bootstrap theo bài; chi phí API ~10 USD. Nhấn mạnh: hiệu quả phụ thuộc mô hình. ~90s", "III. Mở rộng và liên hệ");
+  const sg = (v) => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(1);
+  const val8 = S.imp_auth8.filter((r) => r.system.startsWith("S1 +")).map((r) => r.dF1);
+  const cards = [
+    ["Bộ kiểm tra luật (validator)", "CRITIC: công cụ ngoài kiểm chứng đầu ra", "+" + Math.min(...val8).toFixed(1) + " … +" + Math.max(...val8).toFixed(1) + " F1 trên cả 8 LLM của paper; Sonnet 5.5 " + sg(hv("sonnet", "S1").dF1) + "; Haiku 5.5 " + sg(hv("haiku", "S1").dF1) + " (không đáng kể: ít vi phạm)"],
+    ["Refine theo phản hồi validator", "Self-Refine / CRITIC: một vòng sửa", "Sonnet 5.5 " + sg(hv("sonnet", "S4 ").dF1) + " F1, hơn chỉ bỏ quan hệ (" + sg(hv("sonnet", "S1").dF1) + "); chỉ ~240 lời gọi"],
+    ["Prompt căn chỉnh trước", "Noble et al.: biểu diễn trung gian", "Haiku 5.5 " + sg(hv("haiku", "S5 ").dF1) + " F1 [0.9; 4.6]; Sonnet 5.5 " + sg(hv("sonnet", "S5 ").dF1) + " (không đáng kể)"],
+    ["Bỏ phiếu đa lượt", "Self-Consistency: đa số theo quan hệ", "≤ +0.7 F1 ở mô hình mạnh, +3.4 ở GPT-5.4 mini; Haiku: align + vote + validator " + sg(hv("haiku", "S5c").dF1) + " F1"],
   ];
-  ps.forEach((p, i) => {
+  cards.forEach((c, i) => {
     const col = i % 2, row = Math.floor(i / 2);
-    const x = 0.6 + col * 6.15, y = 1.4 + row * 1.8;
-    card(s, x, y, 5.95, 1.65, "proposal " + (i + 1));
-    badge(s, x + 0.15, y + 0.15, 0.45, String(i + 1), i < 3 ? HEX.teal : HEX.mid);
-    s.addText(p[0], { ...TX, x: x + 0.75, y: y + 0.12, w: 5.1, h: 0.45, fontFace: "Cambria", fontSize: 16, bold: true, valign: "middle" });
-    s.addText(p[1], { ...TX, x: x + 0.2, y: y + 0.65, w: 5.6, h: 0.6, fontSize: 13, valign: "top" });
-    s.addText("Cơ sở: " + p[2], { ...TX, x: x + 0.2, y: y + 1.28, w: 5.6, h: 0.3, fontSize: 12, italic: true, color: HEX.brick });
+    const x = 0.6 + col * 6.15, y = 1.4 + row * 2.05;
+    card(s, x, y, 5.95, 1.9, "improvement " + (i + 1));
+    badge(s, x + 0.15, y + 0.15, 0.45, String(i + 1), HEX.teal);
+    s.addText(c[0], { ...TX, x: x + 0.75, y: y + 0.12, w: 5.1, h: 0.45, fontFace: "Cambria", fontSize: 16, bold: true, valign: "middle" });
+    s.addText(c[1], { ...TX, x: x + 0.2, y: y + 0.62, w: 5.6, h: 0.3, fontSize: 12, italic: true, color: HEX.mid });
+    s.addText(c[2], { ...TX, x: x + 0.2, y: y + 0.95, w: 5.6, h: 0.9, fontSize: 14, valign: "top", bold: true, color: HEX.ink });
   });
+  card(s, 0.6, 5.6, 12.1, 1.15, "robustness strip", HEX.ink);
+  s.addText([{ text: "Kiểm tra chia đôi (chọn luật nửa này, đo nửa kia): ", options: { bold: true, color: HEX.amber } }, { text: "ΔF1 trung bình +3.4, dương ở 19/20 phép đo.  ", options: { color: "FFFFFF", breakLine: true } },
+             { text: "Ngoại tại (LangPro, 1000 bài): ", options: { bold: true, color: HEX.amber } }, { text: "prompt biết nhãn +6 / +5 bài (McNemar p = 0.07 / 0.18: chưa đáng kể).", options: { color: "FFFFFF" } }],
+    { ...TX, x: 0.85, y: 5.65, w: 11.6, h: 1.05, fontSize: 14, valign: "middle" });
+}
+
+// ------------------------------------------------------------------ 21b. Before / after chart
+{
+  const pick = (m, p) => impLookup(m, p).F1;
+  const labels = ["Baseline", "Validator", "Refine + lọc", "Align-first", "Vote + validator"];
+  const s = content("Trước và sau cải tiến: micro-F1 trên 362 bài", "Trục bắt đầu từ 50 để nhìn rõ chênh lệch; nhãn số hiển thị giá trị thật. Sonnet: validator/refine hiệu quả; Haiku: align-first. Kết hợp align+vote+validator cho Haiku 68.6. ~75s", "III. Mở rộng và liên hệ");
+  s.addChart(pres.charts.BAR, [
+    { name: "Haiku 5.5", labels, values: [pick("haiku", "S0"), pick("haiku", "S1"), pick("haiku", "S4b"), pick("haiku", "S5 "), pick("haiku", "S2/S3")].map((v) => Math.round(v * 10) / 10) },
+    { name: "Sonnet 5.5", labels, values: [pick("sonnet", "S0"), pick("sonnet", "S1"), pick("sonnet", "S4b"), pick("sonnet", "S5 "), pick("sonnet", "S2/S3")].map((v) => Math.round(v * 10) / 10) },
+  ], {
+    x: 0.6, y: 1.35, w: 8.2, h: 5.4, barDir: "col", chartColors: [HEX.teal, HEX.mid], showTitle: true, title: "micro-F1 (%), trục bắt đầu từ 50", titleFontSize: 14, titleFontFace: "Calibri", titleColor: HEX.ink,
+    showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 11, dataLabelColor: HEX.ink, dataLabelFontFace: "Calibri", dataLabelFormatCode: "0.0",
+    showLegend: true, legendPos: "b", legendFontSize: 12, legendFontFace: "Calibri", legendColor: HEX.mid, catAxisLabelColor: HEX.mid, catAxisLabelFontSize: 12, catAxisLabelFontFace: "Calibri",
+    valAxisLabelColor: HEX.mid, valAxisLabelFontSize: 11, valAxisLabelFontFace: "Calibri", valAxisMinVal: 50, valAxisMaxVal: 80, valGridLine: { color: "DDE5EC", size: 0.5 }, catGridLine: { style: "none" },
+  });
+  stat(s, 9.1, 1.45, 3.7, "+" + impLookup("sonnet", "S4b").dF1.toFixed(1), "F1: Sonnet 5.5 với refine theo validator (71.8 → " + pick("sonnet", "S4b").toFixed(1) + ")", HEX.teal);
+  stat(s, 9.1, 3.05, 3.7, "+" + impLookup("haiku", "S5c").dF1.toFixed(1), "F1: Haiku 5.5 với align-first + vote + validator (64.7 → " + pick("haiku", "S5c").toFixed(1) + ")", HEX.brick);
+  s.addText(bullets(["Mỗi cải tiến hiệu quả ở loại mô hình khác nhau", "CI 95 % của hiệu số cặp loại trừ 0 cho hai kết quả trên", "Không cải tiến nào sửa được lỗi “sai ngữ nghĩa” (35.5 %)"], 14), { ...TX, x: 9.1, y: 4.75, w: 3.7, h: 2.0, valign: "top" });
 }
 
 // ------------------------------------------------------------------ 22. Related work
@@ -500,10 +525,11 @@ const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
     ["Bổ sung KB cho prover", "Yoshikawa et al. 2019 (ComplEx); Chen et al. 2021 (NeuralLog)", "Mô hình nhúng / ngôn ngữ sinh tri thức từ vựng cho prover"],
     ["LLM sinh tiên đề", "Noble et al. 2025 (logic bậc nhất + LLM)", "Gần nhất: LLM sinh tiên đề cho prover; bài này dùng quan hệ LEX"],
     ["Logic tự nhiên + LLM", "Aly et al. 2023 (QA-NatVer); Strong et al. 2024", "LLM dự đoán quan hệ cụm từ ngắn cho kiểm chứng sự thật"],
+    ["Cơ sở cải tiến của nhóm", "CRITIC; Self-Refine; Self-Consistency; Noble et al. 2025; MonaLog", "Thiết kế validator, refine, bỏ phiếu, align-first (MonaLog: hướng tiếp theo)"],
   ];
   s.addTable(rows.map((r, i) => r.map((c) => ({ text: c, options: { bold: i === 0, color: i === 0 ? "FFFFFF" : HEX.ink, fill: { color: i === 0 ? HEX.ink : (i % 2 ? "FFFFFF" : HEX.mist) }, fontFace: "Calibri", fontSize: 13, valign: "middle" } }))),
-    { x: 0.6, y: 1.4, w: 12.15, colW: [2.3, 4.45, 5.4], rowH: [0.5, 0.78, 0.7, 0.85, 0.85, 0.78], border: { type: "solid", pt: 0.5, color: "DDE5EC" }, margin: [0.04, 0.1, 0.04, 0.1] });
-  s.addText("Bài báo tham chiếu tới bài này: chưa tìm thấy (công bố 09/2026). Chưa tra được số trích dẫn Scholar/DBLP từ môi trường làm việc.", { ...TX, x: 0.6, y: 6.2, w: 12.15, h: 0.6, fontSize: 13, italic: true, color: C.text2 });
+    { x: 0.6, y: 1.4, w: 12.15, colW: [2.3, 4.45, 5.4], rowH: [0.5, 0.7, 0.6, 0.75, 0.75, 0.7, 0.75], border: { type: "solid", pt: 0.5, color: "DDE5EC" }, margin: [0.04, 0.1, 0.04, 0.1] });
+  s.addText("Bài báo tham chiếu tới bài này: chưa tìm thấy (công bố 09/2026). Chưa tra được số trích dẫn Scholar/DBLP từ môi trường làm việc.", { ...TX, x: 0.6, y: 6.35, w: 12.15, h: 0.55, fontSize: 13, italic: true, color: C.text2 });
 }
 
 // ------------------------------------------------------------------ 23. Link to group research
@@ -529,9 +555,10 @@ const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
   s.addText(bullets([
     "Bài báo: LEX-NLI – tác vụ giải thích có cấu trúc; LLM tốt nhất vẫn kém người 11.8 điểm F1; KB do LLM sinh giúp LangPro nhưng nhiều quan hệ không hợp lý.",
     "Tái hiện: scorer/parse tự viết khớp Table 2, 3, 5 (6/8 mô hình khớp từng chữ số, 2/8 lệch ≤ 0.2); Claude 5.5 cùng mặt bằng; xu hướng ngoại tại tái hiện được.",
+    "Cải tiến: validator + refine + align-first + bỏ phiếu cho +3.3…+8.0 F1 (validator, 8 LLM), Sonnet 5.5 +4.5, Haiku 5.5 +3.9; ngoại tại +5/+6 bài (chưa đáng kể).",
     "Hạn chế của tái hiện: baseline WordNet và LangPro cục bộ lệch paper (127 vs 157); Sonnet chỉ 3 lượt; mô hình khác thế hệ; một mô hình cho ngoại tại.",
     "Hạn chế của paper: chỉ nhãn entailment; 362 bài; tham chiếu chưa phủ hết; LEX bỏ qua cú pháp, lượng từ, đồng tham chiếu.",
-  ].map((b) => b), 20).map((b) => ({ text: b.text, options: { ...b.options, color: "FFFFFF", paraSpaceAfter: 14 } })), { ...TX, x: 0.8, y: 1.6, w: 11.8, h: 4.6, valign: "top" });
+  ].map((b) => b), 17).map((b) => ({ text: b.text, options: { ...b.options, color: "FFFFFF", paraSpaceAfter: 10 } })), { ...TX, x: 0.8, y: 1.6, w: 11.8, h: 4.6, valign: "top" });
   s.addText("Xin cảm ơn – Hỏi đáp", { ...TX, x: 0.8, y: 6.3, w: 8, h: 0.5, fontFace: "Cambria", fontSize: 22, color: HEX.amber, italic: true });
   s.addNotes("Tổng kết. ~45s + hỏi đáp.");
   n++;

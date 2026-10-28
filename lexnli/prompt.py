@@ -71,6 +71,13 @@ input:
 correct output:'''
 
 
+ALIGN_INSTRUCTION = (
+    'First, on one line starting with "alignment:", list the premise phrases that correspond to differently worded '
+    'hypothesis phrases as "premise phrase -> hypothesis phrase", separated by semicolons (write "alignment: none" '
+    "if there are none).\nThen output exactly in one of the following formats:"
+)
+
+
 def _examples_block() -> str:
     out = ["Examples:"]
     for i, (p, h, good, bad) in enumerate(EXAMPLES, 1):
@@ -81,12 +88,20 @@ def _examples_block() -> str:
     return "\n".join(out)
 
 
-def build_prompt(premise: str, hypothesis: str, *, few_shot: bool = True, calibration: bool = True) -> str:
+def build_prompt(premise: str, hypothesis: str, *, few_shot: bool = True, calibration: bool = True,
+                 align_first: bool = False, given_entailment: bool = False) -> str:
     """few_shot=False -> 'zero-shot constrained' ; both False -> still contains formatting rules (HEADER)."""
     parts = [HEADER]
     if few_shot:
         parts.append(_examples_block())
     if calibration:
         parts.append(CALIBRATION)
-    parts.append(FOOTER.replace("{premise}", premise).replace("{hypothesis}", hypothesis))
+    footer = FOOTER
+    if align_first:   # meta-prompting (Noble et al. 2025): write an intermediate alignment before answering
+        footer = footer.replace("Output exactly in one of the following formats:", ALIGN_INSTRUCTION)
+    if given_entailment:   # the pair is known to be an entailment problem (extrinsic setting: SNLI entailment sample)
+        footer = footer.replace(
+            "Output exactly in one of the following formats:\n\tanswer: entailment\n\trelations: { ... }\n\tor\n\tanswer: non-entailment",
+            "The premise is known to entail the hypothesis. Output exactly:\n\tanswer: entailment\n\trelations: { ... }")
+    parts.append(footer.replace("{premise}", premise).replace("{hypothesis}", hypothesis))
     return "\n".join(parts)

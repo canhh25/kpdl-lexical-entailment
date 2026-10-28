@@ -43,7 +43,8 @@ def call_claude(prompt: str, model: str, timeout: float = 180.0, retries: int = 
     return {"raw": "", "cost": 0.0, "served_model": "", "error": last}
 
 
-def run_model(items: list[Item], model: str, runs: list[int], out_path: Path, workers: int = 8, limit: int | None = None):
+def run_model(items: list[Item], model: str, runs: list[int], out_path: Path, workers: int = 8, limit: int | None = None,
+              prompt_fn=None):
     """Run all (run, item) calls not yet present in out_path. Appends one JSON line per call."""
     done = set()
     if out_path.exists():
@@ -55,7 +56,7 @@ def run_model(items: list[Item], model: str, runs: list[int], out_path: Path, wo
     print(f"[{model}] {len(done)} cached, {len(todo)} to run", flush=True)
 
     def work(run, it):
-        res = call_claude(build_prompt(it.premise, it.hypothesis), model)
+        res = call_claude((prompt_fn or build_prompt)(it.premise, it.hypothesis), model)
         return {"run": run, "id": it.id, "model": model, **res}
 
     n = 0
