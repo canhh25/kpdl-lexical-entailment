@@ -80,8 +80,8 @@ Mỗi script là một **thí nghiệm hoàn chỉnh**: đọc phần đầu (n�
 | Buổi | Việc |
 |---|---|
 | 1 (2 giờ) | Đọc `data.py`, `prompt.py`, `parse.py`, `scoring.py`; chạy đoạn thử ở mục 2 |
-| 2 (2 giờ) | Đọc `lemma.py`, `baselines.py`; chạy `scripts/01`, `02`, `03` và so với slide 15–17 |
-| 3 (2 giờ) | Đọc `langpro.py`, `extrinsic.py`; chạy ví dụ Figure 1; đọc slide 19 |
+| 2 (2 giờ) | Đọc `lemma.py`, `baselines.py`; chạy `scripts/01`, `02`, `03` và so với slide 13–15 |
+| 3 (2 giờ) | Đọc `langpro.py`, `extrinsic.py`; chạy ví dụ Figure 1; đọc slide 17 |
 | 4 (2 giờ) | Đọc `validate.py`, `vote.py`, `evalx.py`; chạy `scripts/08`, `09`; đọc `docs/CAI_TIEN.md` |
 
 Sau mỗi buổi, thử tự giải thích lại bằng lời cho một người khác (hoặc nhờ mình hỏi bạn): ai nói trôi chảy được thì đã hiểu.

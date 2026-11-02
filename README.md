@@ -39,6 +39,6 @@ python scripts/08_calibrate_validator.py && python scripts/09_offline_improvemen
 * Tự viết: toàn bộ `lexnli/` trừ `third_party/`. `third_party/local_easyccg.py` là bộ chuyển CCG→Prolog của tác giả (MIT).
 * Dữ liệu, 14.480 câu trả lời thô của 8 LLM và 1.000 bài SNLI: lấy từ repo tác giả.
 * Không có GPT-5.4/Gemini/... ở đây; LLM mới là hai mô hình cỡ nhỏ/vừa (5 lượt và 3 lượt), gọi qua CLI với tham số mặc định.
-* Baseline WordNet và LangPro cục bộ lệch paper (xem slide 17, 19).
+* Baseline WordNet và LangPro cục bộ lệch paper (xem slide 15, 17).
 
 > Lưu ý: các script đang dùng đường dẫn tuyệt đối `/home/user/kpdl/...`; khi clone về máy khác hãy thay bằng đường dẫn thư mục của bạn (hoặc đặt repo tại đó).
