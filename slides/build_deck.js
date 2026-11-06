@@ -130,7 +130,7 @@ const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
   s.addText(bullets([
     "Công bố: AKBC 2026, 11th Workshop on Automated Knowledge Base Construction (ACL Anthology); arXiv:2609.32491v1, cs.CL",
     "Tài trợ NWO: “Towards Explainable Natural Language Reasoning for AI”",
-    "Phát triển từ đồ án môn Reasoning with Natural Language (Utrecht), sau đó thành bài báo cùng giảng viên; công bố đầu tiên của ba sinh viên",
+    "Bài báo “phát triển từ đồ án sinh viên” trong môn Reasoning with Natural Language (TLMV25020, Utrecht); công bố đầu tiên của ba sinh viên, tác giả liên hệ là L. Abzianidze",
     "Mã & dữ liệu: github.com/jorrytdejong/kbprojection (MIT)",
     "Bài mới nên chưa có số trích dẫn để so sánh",
   ], 14).map((b) => ({ text: b.text, options: { ...b.options, color: "FFFFFF" } })), { ...TX, x: 8.8, y: 2.1, w: 3.75, h: 4.5, valign: "top" });
