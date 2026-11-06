@@ -103,11 +103,11 @@ const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
 
 // ------------------------------------------------------------------ 3. Authors
 {
-  const s = content("Tác giả và công bố", "Ba tác giả đầu là sinh viên Utrecht (dự án trong môn Reasoning with Natural Language, TLMV25020), Lasha Abzianidze là tác giả LangPro. Số trích dẫn cần tra Google Scholar/DBLP (không truy cập được từ môi trường làm việc).", "I. Phân tích bài báo");
+  const s = content("Tác giả và công bố", "Ba tác giả đầu là sinh viên Utrecht (dự án trong môn Reasoning with Natural Language, TLMV25020), Lasha Abzianidze là tác giả LangPro. Bài công bố tại AKBC 2026 (ACL Anthology); trên ACL Anthology ba sinh viên chỉ có đúng bài này, Lasha Abzianidze có nhiều công bố. Số trích dẫn: tra Google Scholar.", "I. Phân tích bài báo");
   const people = [
-    ["Jorryt de Jong", "Utrecht University", "Tác giả 1 · tác giả repo kbprojection"],
-    ["Stefan Morača", "Utrecht University", "Tác giả 2 · pipeline agentic"],
-    ["Ettore Cesari", "Utrecht University", "Tác giả 3 · thư viện kbprojection (MIT)"],
+    ["Jorryt de Jong", "Utrecht University", "Tác giả 1 · tác giả repo kbprojection · ACL Anthology: 1 bài"],
+    ["Stefan Morača", "Utrecht University", "Tác giả 2 · pipeline agentic · ACL Anthology: 1 bài"],
+    ["Ettore Cesari", "Utrecht University", "Tác giả 3 · thư viện kbprojection (MIT) · ACL Anthology: 1 bài"],
   ];
   people.forEach((p, i) => {
     const x = 0.6 + i * 2.62;
@@ -122,15 +122,16 @@ const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
     "Assistant Professor, Linguistics – Institute for Language Sciences, Utrecht University",
     "Tác giả LangPro (EMNLP 2017 demo); PhD Tilburg 2017: “A natural proof system for natural language”",
     "Learning as Abduction (2020); SpaceNLI (2023); sách “Semantics and Deep Learning” (Cambridge, 2025)",
+    "Gần đây (ACL Anthology): NLI tiếng Pháp kết hợp LLM và prover (2025), MERGE (2026); đồng tác giả nhiều nhất: Johan Bos (15), Rik van Noord (6), Hessel Haagsma (5)",
   ], 14), { ...TX, x: 0.8, y: 4.3, w: 7.3, h: 2.3, valign: "top" });
   card(s, 8.55, 1.45, 4.2, 5.3, "paper meta card", HEX.ink);
   s.addText("Về bài báo", { ...TX, x: 8.8, y: 1.6, w: 3.7, h: 0.4, fontFace: "Cambria", fontSize: 19, bold: true, color: HEX.amber });
   s.addText(bullets([
-    "arXiv:2609.32491v1, cs.CL, 26/09/2026",
+    "Công bố: AKBC 2026, 11th Workshop on Automated Knowledge Base Construction (ACL Anthology); arXiv:2609.32491v1, cs.CL",
     "Tài trợ NWO: “Towards Explainable Natural Language Reasoning for AI”",
     "Xuất phát từ đồ án môn Reasoning with Natural Language (Utrecht)",
     "Mã & dữ liệu: github.com/jorrytdejong/kbprojection (MIT)",
-    "Bài rất mới (09/2026): chưa tra được số trích dẫn",
+    "Bài rất mới: chưa có số trích dẫn đáng kể để so sánh",
   ], 14).map((b) => ({ text: b.text, options: { ...b.options, color: "FFFFFF" } })), { ...TX, x: 8.8, y: 2.1, w: 3.75, h: 4.5, valign: "top" });
 }
 
