@@ -10,10 +10,10 @@ const THEME = {
   name: "LexNLI",
   headFontFace: "Cambria",
   bodyFontFace: "Calibri",
-  colors: { dk1: "1B2A41", lt1: "FFFFFF", dk2: "324A5F", lt2: "EEF3F7", accent1: "0F8B8D", accent2: "F2A541",
-            accent3: "C8553D", accent4: "6C8EAD", accent5: "7A9E7E", accent6: "8A5A83", hlink: "0F8B8D", folHlink: "6C8EAD" },
+  colors: { dk1: "262B33", lt1: "FFFFFF", dk2: "4B5563", lt2: "F3F4F6", accent1: "0072B2", accent2: "E69F00",
+            accent3: "D55E00", accent4: "7F8FA3", accent5: "009E73", accent6: "CC79A7", hlink: "0072B2", folHlink: "7F8FA3" },
 };
-const HEX = { ink: "1B2A41", teal: "0F8B8D", amber: "F2A541", brick: "C8553D", slate: "6C8EAD", sage: "7A9E7E", mist: "EEF3F7", mid: "324A5F", grey: "8A9BB0" };
+const HEX = { ink: "262B33", teal: "0072B2", amber: "E69F00", brick: "D55E00", slate: "7F8FA3", sage: "009E73", mist: "F3F4F6", mid: "4B5563", grey: "9CA3AF" };
 
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13.33 x 7.5
@@ -25,7 +25,7 @@ const C = pres.SchemeColor;
 pres.defineSlideMaster({
   title: "DARK", background: { color: HEX.ink },
   objects: [],
-  slideNumber: { x: 12.3, y: 7.0, w: 0.5, h: 0.3, fontFace: "Calibri", fontSize: 11, color: "CADCFC" },
+  slideNumber: { x: 12.3, y: 7.0, w: 0.5, h: 0.3, fontFace: "Calibri", fontSize: 11, color: "C9CED6" },
 });
 pres.defineSlideMaster({
   title: "CONTENT", background: { color: "FFFFFF" },
@@ -67,12 +67,12 @@ const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
 // ------------------------------------------------------------------ 1. Title
 {
   const s = pres.addSlide({ masterName: "DARK" });
-  s.addText("TRƯỜNG ĐẠI HỌC CÔNG NGHỆ · ĐẠI HỌC QUỐC GIA HÀ NỘI", { ...TX, x: 0.8, y: 0.6, w: 11.5, h: 0.4, fontSize: 14, color: "CADCFC", charSpacing: 2 });
+  s.addText("TRƯỜNG ĐẠI HỌC CÔNG NGHỆ · ĐẠI HỌC QUỐC GIA HÀ NỘI", { ...TX, x: 0.8, y: 0.6, w: 11.5, h: 0.4, fontSize: 14, color: "C9CED6", charSpacing: 2 });
   s.addText("Explaining Textual Entailment with Lexical Entailments", { ...TX, x: 0.8, y: 1.7, w: 11.8, h: 1.5, fontFace: "Cambria", fontSize: 44, bold: true, color: "FFFFFF", valign: "top" });
   s.addText("Dùng LLM cung cấp quan hệ từ vựng cho chứng minh hình thức", { ...TX, x: 0.8, y: 3.35, w: 11.8, h: 0.6, fontFace: "Cambria", fontSize: 26, color: HEX.amber, italic: true });
-  s.addText("de Jong, Morača, Cesari, Abzianidze · arXiv:2609.32491 [cs.CL], 09/2026", { ...TX, x: 0.8, y: 4.25, w: 11.8, h: 0.4, fontSize: 16, color: "CADCFC" });
+  s.addText("de Jong, Morača, Cesari, Abzianidze · arXiv:2609.32491 [cs.CL], 09/2026", { ...TX, x: 0.8, y: 4.25, w: 11.8, h: 0.4, fontSize: 16, color: "C9CED6" });
   s.addText([{ text: "Báo cáo tiểu luận giữa kỳ – Khai phá dữ liệu", options: { bold: true, breakLine: true } },
-             { text: "Học kỳ 1, năm học 2026–2027 · Nhóm: [Họ tên SV 1] – [Họ tên SV 2]" }],
+             { text: "Học kỳ 1, năm học 2026–2027 · Nhóm: Nguyễn Hữu Cảnh – Đinh Tuấn Phong" }],
     { ...TX, x: 0.8, y: 5.6, w: 11.8, h: 0.9, fontSize: 18, color: "FFFFFF" });
   s.addNotes("Giới thiệu đề tài: bài báo mới (09/2026) về giải thích suy diễn văn bản bằng quan hệ từ vựng và dùng LLM làm nguồn tri thức cho bộ chứng minh LangPro. ~20 giây.");
   n++;
@@ -200,7 +200,7 @@ const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
     x: 7.2, y: 3.4, w: 5.6, h: 3.4, barDir: "col", chartColors: [HEX.teal], showTitle: true, title: "Phân bố kích thước LEX (%)", titleFontFace: "Calibri", titleFontSize: 14, titleColor: HEX.ink,
     showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 12, dataLabelColor: HEX.ink, dataLabelFontFace: "Calibri", dataLabelFormatCode: "0.0", showLegend: false,
     catAxisLabelColor: HEX.mid, catAxisLabelFontSize: 12, catAxisLabelFontFace: "Calibri", valAxisLabelColor: HEX.mid, valAxisLabelFontSize: 11, valAxisLabelFontFace: "Calibri", valAxisMaxVal: 60,
-    valGridLine: { color: "DDE5EC", size: 0.5 }, catGridLine: { style: "none" },
+    valGridLine: { color: "E1E4E8", size: 0.5 }, catGridLine: { style: "none" },
   });
 }
 
@@ -238,7 +238,7 @@ const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
     x: 7.3, y: 1.45, w: 5.5, h: 5.3, barDir: "col", chartColors: [HEX.teal], showTitle: true, title: "Chọn prompt (Appendix C): micro-F1 trung bình 4 mô hình", titleFontSize: 14, titleFontFace: "Calibri", titleColor: HEX.ink,
     showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 12, dataLabelColor: HEX.ink, dataLabelFontFace: "Calibri", dataLabelFormatCode: "0.0", showLegend: false,
     catAxisLabelColor: HEX.mid, catAxisLabelFontSize: 12, catAxisLabelFontFace: "Calibri", valAxisLabelColor: HEX.mid, valAxisLabelFontSize: 11, valAxisLabelFontFace: "Calibri", valAxisMaxVal: 80, valAxisMinVal: 0,
-    valGridLine: { color: "DDE5EC", size: 0.5 }, catGridLine: { style: "none" },
+    valGridLine: { color: "E1E4E8", size: 0.5 }, catGridLine: { style: "none" },
   });
 }
 
@@ -269,7 +269,7 @@ const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
   const labels = S.t3.map((r) => short[r.model]);
   const s = content("Kết quả của paper: LLM kém người, KB từ LLM giúp prover", "Trái: Table 3 (nội tại). Phải: Table 4 (ngoại tại; LangPro+WordNet chứng minh 157/1000). Phát hiện tinh tế: chỉ 1/14 (one-shot) và 3/15 (agentic) bài thêm là nhờ quan hệ hợp lý; còn lại bù lỗi parser. ~75s", "I. Phân tích bài báo");
   const common = { barDir: "bar", showTitle: true, titleFontSize: 13, titleFontFace: "Calibri", titleColor: HEX.ink, showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 11, dataLabelColor: HEX.ink, dataLabelFontFace: "Calibri", dataLabelFormatCode: "0.0", catAxisOrientation: "maxMin",
-    catAxisLabelColor: HEX.mid, catAxisLabelFontSize: 11, catAxisLabelFontFace: "Calibri", valAxisLabelColor: HEX.mid, valAxisLabelFontSize: 10, valAxisLabelFontFace: "Calibri", valGridLine: { color: "DDE5EC", size: 0.5 }, catGridLine: { style: "none" } };
+    catAxisLabelColor: HEX.mid, catAxisLabelFontSize: 11, catAxisLabelFontFace: "Calibri", valAxisLabelColor: HEX.mid, valAxisLabelFontSize: 10, valAxisLabelFontFace: "Calibri", valGridLine: { color: "E1E4E8", size: 0.5 }, catGridLine: { style: "none" } };
   s.addChart(pres.charts.BAR, [{ name: "micro-F1 raw (%)", labels, values: S.t3.map((r) => r.paper_F1) }], { ...common, x: 0.6, y: 1.3, w: 6.0, h: 4.1, chartColors: [HEX.slate], title: "Nội tại: micro-F1 (Table 3)", showLegend: false, valAxisMaxVal: 100, valAxisMinVal: 0 });
   const m5 = ["Gem 3.1 FL", "Haiku 4.5", "GPT-5.4 mini", "GPT-OSS 20B", "Gemma 3 4B"];
   s.addChart(pres.charts.BAR, [{ name: "LLM₁ (one-shot)", labels: m5, values: [165, 165, 162, 158, 163] }, { name: "LLMₐ + WordNet (agentic)", labels: m5, values: [193, 190, 199, 212, 182] }],
@@ -298,7 +298,7 @@ const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
     ["LLM", "Claude Haiku 5.5, Sonnet 5.5 (CLI claude -p); 8 LLM khác: chỉ chấm lại output tác giả đã lưu", "Không chạy lại các LLM khác"],
   ];
   s.addTable(rows.map((r, i) => r.map((c) => ({ text: c, options: { bold: i === 0, color: i === 0 ? "FFFFFF" : HEX.ink, fill: { color: i === 0 ? HEX.ink : (i % 2 ? "FFFFFF" : HEX.mist) }, fontFace: "Calibri", fontSize: 13, valign: "middle" } }))),
-    { x: 0.6, y: 2.6, w: 12.15, colW: [1.9, 6.65, 3.6], rowH: [0.45, 0.6, 0.75, 0.6, 0.75, 0.75], border: { type: "solid", pt: 0.5, color: "DDE5EC" }, margin: [0.04, 0.1, 0.04, 0.1] });
+    { x: 0.6, y: 2.6, w: 12.15, colW: [1.9, 6.65, 3.6], rowH: [0.45, 0.6, 0.75, 0.6, 0.75, 0.75], border: { type: "solid", pt: 0.5, color: "E1E4E8" }, margin: [0.04, 0.1, 0.04, 0.1] });
 }
 
 // ------------------------------------------------------------------ 14. Scenarios
@@ -313,7 +313,7 @@ const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
     ["S5", "LangPro + KB: WordNet-only, LLM₁, LLMₐ (± WN)", "Cùng 1000 bài, cùng cấu hình", "Haiku 5.5; parser/prover chạy cục bộ; critic/refine tự viết"],
   ];
   s.addTable(rows.map((r, i) => r.map((c, j) => ({ text: c, options: { bold: i === 0 || j === 0, color: i === 0 ? "FFFFFF" : HEX.ink, fill: { color: i === 0 ? HEX.ink : (i % 2 ? "FFFFFF" : HEX.mist) }, fontFace: "Calibri", fontSize: 14, valign: "middle" } }))),
-    { x: 0.6, y: 1.4, w: 12.15, colW: [0.7, 4.65, 3.3, 3.5], rowH: [0.5, 0.85, 0.85, 0.85, 0.85, 0.95], border: { type: "solid", pt: 0.5, color: "DDE5EC" }, margin: [0.05, 0.1, 0.05, 0.1] });
+    { x: 0.6, y: 1.4, w: 12.15, colW: [0.7, 4.65, 3.3, 3.5], rowH: [0.5, 0.85, 0.85, 0.85, 0.85, 0.95], border: { type: "solid", pt: 0.5, color: "E1E4E8" }, margin: [0.05, 0.1, 0.05, 0.1] });
 }
 
 // ------------------------------------------------------------------ 15. S1
@@ -325,13 +325,13 @@ const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
   const stats = [["Tổng số bài", 362, t2.total_problems], ["SNLI / SICK", "280 / 82", t2.snli + " / " + t2.sick], ["Bài có LEX duy nhất", 223, 223], ["Bài có LEX thứ 4", 22, t2.alt_lex_problems], ["Tổng số LEX", 1108, t2.total_lex], ["Kích thước 0/1/2/3+ (%)", "29/51/14/6", [t2.size0_pct, t2.size1_pct, t2.size2_pct, t2.size3plus_pct].map((v) => Math.round(v)).join("/")]];
   s.addText("Thống kê dữ liệu", { ...TX, x: 0.6, y: 1.35, w: 6, h: 0.4, fontFace: "Cambria", fontSize: 18, bold: true });
   s.addTable([[hdr("Chỉ số"), hdr("Paper"), hdr("Nhóm")]].concat(stats.map((r, i) => [cell(r[0], { align: "left", fill: { color: i % 2 ? "FFFFFF" : HEX.mist } }), cell(r[1], { fill: { color: i % 2 ? "FFFFFF" : HEX.mist } }), cell(r[2], { bold: true, color: HEX.teal, fill: { color: i % 2 ? "FFFFFF" : HEX.mist } })])),
-    { x: 0.6, y: 1.85, w: 5.9, colW: [2.9, 1.5, 1.5], rowH: 0.55, border: { type: "solid", pt: 0.5, color: "DDE5EC" } });
+    { x: 0.6, y: 1.85, w: 5.9, colW: [2.9, 1.5, 1.5], rowH: 0.55, border: { type: "solid", pt: 0.5, color: "E1E4E8" } });
   s.addText("Annotator vs rest (EM / micro-F1, %)", { ...TX, x: 6.9, y: 1.35, w: 6, h: 0.4, fontFace: "Cambria", fontSize: 18, bold: true });
   const names = { Ettore: "Annotator-1", Jorryt: "Annotator-2", Lasha: "Annotator-3", Stefan: "Annotator-4" };
   s.addTable([[hdr("Người gán"), hdr("n"), hdr("EM paper"), hdr("EM nhóm"), hdr("F1 paper"), hdr("F1 nhóm")]].concat(ia.map((r, i) => {
     const f = { fill: { color: i % 2 ? "FFFFFF" : HEX.mist } };
     return [cell(names[r.annotator], Object.assign({ align: "left" }, f)), cell(r.n, f), cell(f1(r.paper_EM), f), cell(f1(r.EM), Object.assign({ bold: true, color: HEX.teal }, f)), cell(f1(r.paper_microF1), f), cell(f1(r.microF1), Object.assign({ bold: true, color: HEX.teal }, f))];
-  })), { x: 6.9, y: 1.85, w: 5.85, colW: [1.55, 0.6, 0.9, 0.9, 0.95, 0.95], rowH: 0.55, border: { type: "solid", pt: 0.5, color: "DDE5EC" } });
+  })), { x: 6.9, y: 1.85, w: 5.85, colW: [1.55, 0.6, 0.9, 0.9, 0.95, 0.95], rowH: 0.55, border: { type: "solid", pt: 0.5, color: "E1E4E8" } });
   s.addText("Thống kê dữ liệu khớp tuyệt đối. IAA: EM lệch ≤ 0.4 điểm, micro-F1 cao hơn 0.6–1.2 điểm (khả năng do luật chọn tham chiếu khi hoà / phiên bản annotation).", { ...TX, x: 6.9, y: 4.9, w: 5.85, h: 1.2, fontSize: 14, color: HEX.mid, valign: "top" });
   s.addText("Phát hiện nhỏ: tập 362 bài có 2 bài gán nhãn gốc không phải entailment (1 contradiction, 1 neutral).", { ...TX, x: 0.6, y: 5.8, w: 5.9, h: 0.8, fontSize: 13, color: C.text2, valign: "top" });
 }
@@ -344,7 +344,7 @@ const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
   s.addChart(pres.charts.BAR, [{ name: "Paper (Table 3)", labels, values: S.t3.map((r) => r.paper_F1) }, { name: "Nhóm (replay)", labels, values: S.t3.map((r) => Math.round(r.F1 * 10) / 10) }], {
     x: 0.6, y: 1.35, w: 8.2, h: 5.4, barDir: "col", chartColors: [HEX.grey, HEX.teal], showTitle: true, title: "micro-F1 raw (%)", titleFontSize: 14, titleFontFace: "Calibri", titleColor: HEX.ink,
     showLegend: true, legendPos: "b", legendFontSize: 12, legendFontFace: "Calibri", legendColor: HEX.mid, catAxisLabelColor: HEX.mid, catAxisLabelFontSize: 11, catAxisLabelFontFace: "Calibri",
-    valAxisLabelColor: HEX.mid, valAxisLabelFontSize: 11, valAxisLabelFontFace: "Calibri", valAxisMinVal: 0, valAxisMaxVal: 90, valGridLine: { color: "DDE5EC", size: 0.5 }, catGridLine: { style: "none" },
+    valAxisLabelColor: HEX.mid, valAxisLabelFontSize: 11, valAxisLabelFontFace: "Calibri", valAxisMinVal: 0, valAxisMaxVal: 90, valGridLine: { color: "E1E4E8", size: 0.5 }, catGridLine: { style: "none" },
   });
   stat(s, 9.1, 1.45, 3.7, "6 / 8", "mô hình khớp Table 3 từng chữ số (EM, F1, P, R, Δ); 2 còn lại lệch ≤ 0.2", HEX.teal);
   s.addText(bullets([
@@ -361,7 +361,7 @@ const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
   const cell = (t, o) => ({ text: String(t), options: Object.assign({ fontFace: "Calibri", fontSize: 14, color: HEX.ink, align: "center", valign: "middle" }, o || {}) });
   const rows = [[hdr("Hệ thống"), hdr("EM paper"), hdr("EM nhóm"), hdr("F1 paper"), hdr("F1 nhóm"), hdr("P paper | nhóm"), hdr("R paper | nhóm")]];
   S.base.forEach((r, i) => { const f = { fill: { color: i % 2 ? "FFFFFF" : HEX.mist } }; rows.push([cell(r.system, Object.assign({ align: "left", bold: true }, f)), cell(f1(r.paper_EM), f), cell(f1(r.EM), Object.assign({ bold: true, color: HEX.teal }, f)), cell(f1(r.paper_F1), f), cell(f1(r.F1), Object.assign({ bold: true, color: HEX.teal }, f)), cell(f1(r.paper_P) + " | " + f1(r.P), f), cell(f1(r.paper_R) + " | " + f1(r.R), f)]); });
-  s.addTable(rows, { x: 0.6, y: 1.5, w: 12.15, colW: [2.6, 1.3, 1.3, 1.3, 1.3, 2.2, 2.15], rowH: 0.7, border: { type: "solid", pt: 0.5, color: "DDE5EC" } });
+  s.addTable(rows, { x: 0.6, y: 1.5, w: 12.15, colW: [2.6, 1.3, 1.3, 1.3, 1.3, 2.2, 2.15], rowH: 0.7, border: { type: "solid", pt: 0.5, color: "E1E4E8" } });
   card(s, 0.6, 4.5, 12.15, 2.2, "reading card");
   s.addText(bullets([
     "Empty LEX: 37.0 % bài có tham chiếu rỗng – khớp tuyệt đối.",
@@ -383,7 +383,7 @@ const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
     row("Sonnet 5.5 – nhóm (" + sn.runs + ")", f1(sn.EM), f1(sn.F1), f1(sn.P), f1(sn.R), f1(sn.non_ent), f1(sn.t5_F1), true, "FFFFFF"),
     row("Haiku 4.5 – paper (5)", "50.6", "67.2", "57.1", "81.8", "10.8", "72.1", false, HEX.mist),
     row("Haiku 5.5 – nhóm (" + hk.runs + ")", f1(hk.EM), f1(hk.F1), f1(hk.P), f1(hk.R), f1(hk.non_ent), f1(hk.t5_F1), true, "FFFFFF")];
-  s.addTable(rows, { x: 0.6, y: 1.4, w: 12.15, colW: [3.1, 1.2, 1.5, 1.2, 1.2, 1.95, 2.0], rowH: 0.6, border: { type: "solid", pt: 0.5, color: "DDE5EC" } });
+  s.addTable(rows, { x: 0.6, y: 1.4, w: 12.15, colW: [3.1, 1.2, 1.5, 1.2, 1.2, 1.95, 2.0], rowH: 0.6, border: { type: "solid", pt: 0.5, color: "E1E4E8" } });
   s.addText(bullets([
     "Sonnet 5.5 đạt EM 61.6 (+3.4 so với Sonnet 4.5) nhưng micro-F1 thấp hơn 1.3 do precision thấp hơn.",
     "Haiku 5.5 trả “non-entailment” 23 % số bài (paper: Haiku 4.5 10.8 %) → bị phạt ở Table 3; khi loại các bài đó (Table 5) F1 = 79.8 – cao hơn mọi mô hình trong paper (≤ 77.8), nhưng chỉ phủ 76.6 % bài.",
@@ -405,7 +405,7 @@ const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
       x: 0.6, y: 1.35, w: 8.0, h: 5.4, barDir: "col", chartColors: [HEX.grey, HEX.teal], showTitle: true, title: "Số bài chứng minh được trên 1000 bài SNLI", titleFontSize: 14, titleFontFace: "Calibri", titleColor: HEX.ink,
       showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 11, dataLabelColor: HEX.ink, dataLabelFontFace: "Calibri", dataLabelFormatCode: "0",
       showLegend: true, legendPos: "b", legendFontSize: 12, legendFontFace: "Calibri", legendColor: HEX.mid, catAxisLabelColor: HEX.mid, catAxisLabelFontSize: 12, catAxisLabelFontFace: "Calibri",
-      valAxisLabelColor: HEX.mid, valAxisLabelFontSize: 11, valAxisLabelFontFace: "Calibri", valAxisMinVal: 0, valAxisMaxVal: 240, valGridLine: { color: "DDE5EC", size: 0.5 }, catGridLine: { style: "none" },
+      valAxisLabelColor: HEX.mid, valAxisLabelFontSize: 11, valAxisLabelFontFace: "Calibri", valAxisMinVal: 0, valAxisMaxVal: 240, valGridLine: { color: "E1E4E8", size: 0.5 }, catGridLine: { style: "none" },
     });
     stat(s, 8.9, 1.45, 3.9, "+" + (e.proved.LLMa_WN - wn), "bài thêm so với WordNet-only (paper: +33)", HEX.teal);
     s.addText(bullets([
@@ -422,7 +422,7 @@ const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
 const impLookup = (model, prefix) => S.imp_claude.find((r) => r.model === model && r.system.startsWith(prefix));
 const sg = (v) => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(1);
 const SEC3 = "III. Cải tiến";
-const chartBase = { titleFontFace: "Calibri", titleFontSize: 13, titleColor: HEX.ink, dataLabelFontFace: "Calibri", dataLabelColor: HEX.ink, dataLabelFontSize: 11, catAxisLabelColor: HEX.mid, catAxisLabelFontSize: 11, catAxisLabelFontFace: "Calibri", valAxisLabelColor: HEX.mid, valAxisLabelFontSize: 10, valAxisLabelFontFace: "Calibri", valGridLine: { color: "DDE5EC", size: 0.5 }, catGridLine: { style: "none" } };
+const chartBase = { titleFontFace: "Calibri", titleFontSize: 13, titleColor: HEX.ink, dataLabelFontFace: "Calibri", dataLabelColor: HEX.ink, dataLabelFontSize: 11, catAxisLabelColor: HEX.mid, catAxisLabelFontSize: 11, catAxisLabelFontFace: "Calibri", valAxisLabelColor: HEX.mid, valAxisLabelFontSize: 10, valAxisLabelFontFace: "Calibri", valGridLine: { color: "E1E4E8", size: 0.5 }, catGridLine: { style: "none" } };
 const hdrC = (t, fs) => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: HEX.ink }, fontFace: "Calibri", fontSize: fs || 13, align: "center", valign: "middle" } });
 const cellC = (t, o) => ({ text: String(t), options: Object.assign({ fontFace: "Calibri", fontSize: 13, color: HEX.ink, align: "center", valign: "middle" }, o || {}) });
 
@@ -442,10 +442,10 @@ const cellC = (t, o) => ({ text: String(t), options: Object.assign({ fontFace: "
     ["② Prompt align-first", "Noble et al.", sg(h("haiku", "S5 ").dF1), sg(h("sonnet", "S5 ").dF1), "–"],
     ["Bỏ phiếu đa lượt", "Self-Consistency", sg(S.imp_offline_claude.find((r) => r.model === "haiku" && r.system.startsWith("S2")).dF1), sg(S.imp_offline_claude.find((r) => r.model === "sonnet" && r.system.startsWith("S2")).dF1), "≤ +0.7 (mini +3.4)"]];
   const fills = ["", HEX.mist, HEX.mist, HEX.mist, "FFFFFF"];
-  s.addTable([rows[0]].concat(rows.slice(1).map((r, i) => r.map((c, j) => cellC(c, { align: j < 2 ? "left" : "center", fill: { color: i < 3 ? "DCEFEF" : "FFFFFF" }, bold: i < 3 && j === 0, color: i === 3 ? C.text2 : HEX.ink })))),
-    { x: 6.2, y: 1.3, w: 6.55, colW: [2.35, 1.35, 0.9, 0.95, 1.0], rowH: [0.5, 0.62, 0.62, 0.62, 0.62], border: { type: "solid", pt: 0.5, color: "DDE5EC" }, fontSize: 12 });
+  s.addTable([rows[0]].concat(rows.slice(1).map((r, i) => r.map((c, j) => cellC(c, { align: j < 2 ? "left" : "center", fill: { color: i < 3 ? "E3EEF7" : "FFFFFF" }, bold: i < 3 && j === 0, color: i === 3 ? C.text2 : HEX.ink })))),
+    { x: 6.2, y: 1.3, w: 6.55, colW: [2.35, 1.35, 0.9, 0.95, 1.0], rowH: [0.5, 0.62, 0.62, 0.62, 0.62], border: { type: "solid", pt: 0.5, color: "E1E4E8" }, fontSize: 12 });
   card(s, 6.2, 4.4, 6.55, 1.5, "chosen", HEX.ink);
-  s.addText([{ text: "Giữ 2 cải tiến: ", options: { bold: true, color: HEX.amber } }, { text: "① validator + refine (hiệu quả ở mô hình hay vi phạm luật) và ② align-first (hiệu quả ở mô hình nhỏ). ΔF1 = micro-F1 sau − trước, trên 362 bài.", options: { color: "FFFFFF", breakLine: true } }, { text: "Bỏ phiếu chỉ đáng kể ở mô hình yếu nên không giữ.", options: { color: "CADCFC" } }], { ...TX, x: 6.45, y: 4.48, w: 6.1, h: 1.35, fontSize: 13, valign: "middle" });
+  s.addText([{ text: "Giữ 2 cải tiến: ", options: { bold: true, color: HEX.amber } }, { text: "① validator + refine (hiệu quả ở mô hình hay vi phạm luật) và ② align-first (hiệu quả ở mô hình nhỏ). ΔF1 = micro-F1 sau − trước, trên 362 bài.", options: { color: "FFFFFF", breakLine: true } }, { text: "Bỏ phiếu chỉ đáng kể ở mô hình yếu nên không giữ.", options: { color: "C9CED6" } }], { ...TX, x: 6.45, y: 4.48, w: 6.1, h: 1.35, fontSize: 13, valign: "middle" });
 }
 
 // ------------------------------------------------------------------ 19. Improvement 1 - validator mechanism
@@ -455,8 +455,8 @@ const cellC = (t, o) => ({ text: String(t), options: Object.assign({ fontFace: "
   const s = content("Cải tiến 1: bộ kiểm tra luật (validator) – cách hoạt động", "Mỗi luật là một quy tắc của chính prompt. Hiệu chuẩn: luật nào hiếm khi gắn cờ nhầm quan hệ vàng thì được ép. 5/7 luật được ép; R_lemma và R_ground bỏ vì gắn cờ 7-9% quan hệ vàng. Dựa trên CRITIC: phản hồi từ công cụ ngoài. ~90s", SEC3);
   const R = [["R_det", "Mạo từ", "entails(a dog, animal)", true], ["R_aux", "Trợ động từ / “to”", "entails(is red, colored)", true], ["R_pp", "Giới ngữ trong cụm", "entails(dog with spots, animal)", true], ["R_trivial", "Chỉ bỏ từ bổ nghĩa", "entails(old woman, woman)", true], ["R_self", "Hai đối số trùng", "entails(run, run)", true], ["R_lemma", "Chưa lemma hoá", "entails(starts up, run)", false], ["R_ground", "Đối số không có trong câu", "entails(canine, animal)", false]];
   const rows = [[hdrC("Luật"), hdrC("Kiểm tra"), hdrC("Ví dụ vi phạm"), hdrC("Quan hệ vàng bị gắn cờ"), hdrC("Quan hệ bị gắn cờ mà là sai"), hdrC("Ép?")]];
-  R.forEach((r, i) => rows.push([cellC(r[0], { bold: true, align: "left" }), cellC(r[1], { align: "left" }), cellC(r[2], { align: "left", fontFace: "Courier New", fontSize: 11 }), cellC(gold[r[0]].toFixed(1) + " %"), cellC(fp[r[0]].toFixed(0) + " %"), cellC(r[3] ? "Có" : "Không", { bold: true, color: r[3] ? HEX.teal : HEX.brick })].map((c) => ({ text: c.text, options: Object.assign({}, c.options, { fill: { color: r[3] ? "FFFFFF" : "F6E7E3" } }) }))));
-  s.addTable(rows, { x: 0.6, y: 1.3, w: 12.15, colW: [1.3, 2.4, 3.3, 2.0, 2.15, 1.0], rowH: [0.62, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45], border: { type: "solid", pt: 0.5, color: "DDE5EC" }, margin: [0.03, 0.08, 0.03, 0.08] });
+  R.forEach((r, i) => rows.push([cellC(r[0], { bold: true, align: "left" }), cellC(r[1], { align: "left" }), cellC(r[2], { align: "left", fontFace: "Courier New", fontSize: 11 }), cellC(gold[r[0]].toFixed(1) + " %"), cellC(fp[r[0]].toFixed(0) + " %"), cellC(r[3] ? "Có" : "Không", { bold: true, color: r[3] ? HEX.teal : HEX.brick })].map((c) => ({ text: c.text, options: Object.assign({}, c.options, { fill: { color: r[3] ? "FFFFFF" : "FBEBE0" } }) }))));
+  s.addTable(rows, { x: 0.6, y: 1.3, w: 12.15, colW: [1.3, 2.4, 3.3, 2.0, 2.15, 1.0], rowH: [0.62, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45], border: { type: "solid", pt: 0.5, color: "E1E4E8" }, margin: [0.03, 0.08, 0.03, 0.08] });
   const boxes = [["Đầu ra của LLM", HEX.mist, HEX.ink], ["Validator: kiểm tra 5 luật", HEX.teal, "FFFFFF"], ["Bỏ quan hệ vi phạm (hoặc gửi phản hồi: slide sau)", HEX.mist, HEX.ink]];
   boxes.forEach((b, i) => { const x = 0.6 + i * 4.2; card(s, x, 5.45, 3.7, 0.85, "flow " + i, b[1]); s.addText(b[0], { ...TX, x: x + 0.1, y: 5.45, w: 3.5, h: 0.85, fontSize: 13, bold: true, align: "center", valign: "middle", color: b[2] }); if (i < 2) arrow(s, x + 3.7, 5.87, x + 4.2, 5.87); });
   s.addText("Quy tắc chọn luật (đặt trước khi đo F1): chỉ ép luật gắn cờ ≤ 3.5 % quan hệ vàng. Cột “bị gắn cờ mà là sai”: tính trên đầu ra thô của 8 LLM trong paper (tỉ lệ sai nền: 41 %).", { ...TX, x: 0.6, y: 6.4, w: 12.15, h: 0.5, fontSize: 12, italic: true, color: C.text2 });
@@ -486,7 +486,7 @@ const cellC = (t, o) => ({ text: String(t), options: Object.assign({ fontFace: "
   s.addText([{ text: "Phản hồi gửi cho mô hình (ví dụ)", options: { bold: true, color: HEX.amber, breakLine: true, fontFace: "Calibri", fontSize: 13 } },
     { text: "- entails(a dog, animal): contains a determiner (a/an/the/...)", options: { color: "FFFFFF", breakLine: true, fontFace: "Courier New", fontSize: 11 } },
     { text: "- entails(old woman, woman): only drops a modifier (the second phrase is contained in the first)", options: { color: "FFFFFF", breakLine: true, fontFace: "Courier New", fontSize: 11 } },
-    { text: "Revise: remove or correct only the relations listed above, keep all other relations.", options: { color: "CADCFC", fontFace: "Courier New", fontSize: 11 } }], { x: 0.8, y: 3.05, w: 5.7, h: 2.0, margin: 0, isTextBox: true, valign: "top" });
+    { text: "Revise: remove or correct only the relations listed above, keep all other relations.", options: { color: "C9CED6", fontFace: "Courier New", fontSize: 11 } }], { x: 0.8, y: 3.05, w: 5.7, h: 2.0, margin: 0, isTextBox: true, valign: "top" });
   s.addText(bullets(["Phản hồi do công cụ tạo, không phải mô hình tự nhận xét (CRITIC)", "Chỉ sửa đầu ra có vi phạm: 4.3 % (Haiku) và 15.1 % (Sonnet)", "Tổng ~240 lời gọi, chỉ ≈ 1.8 USD"], 13), { ...TX, x: 0.6, y: 5.3, w: 6.1, h: 1.5, valign: "top" });
   s.addChart(pres.charts.BAR, [
     { name: "Haiku 5.5", labels: ["Baseline", "Chỉ bỏ quan hệ", "Refine"], values: [hk("S0").F1, hk("S1").F1, hk("S4 ").F1].map((v) => Math.round(v * 10) / 10) },
@@ -549,7 +549,7 @@ const cellC = (t, o) => ({ text: String(t), options: Object.assign({ fontFace: "
     ["Cơ sở cải tiến của nhóm", "CRITIC; Self-Refine; Noble et al.", "Validator + refine (CRITIC, Self-Refine); align-first (Noble)"],
   ];
   s.addTable(rows.map((r, i) => r.map((c) => ({ text: c, options: { bold: i === 0, color: i === 0 ? "FFFFFF" : HEX.ink, fill: { color: i === 0 ? HEX.ink : (i % 2 ? "FFFFFF" : HEX.mist) }, fontFace: "Calibri", fontSize: 13, valign: "middle" } }))),
-    { x: 0.6, y: 1.3, w: 12.15, colW: [2.5, 3.65, 6.0], rowH: [0.45, 0.58, 0.5, 0.58, 0.58, 0.58], border: { type: "solid", pt: 0.5, color: "DDE5EC" }, margin: [0.04, 0.1, 0.04, 0.1] });
+    { x: 0.6, y: 1.3, w: 12.15, colW: [2.5, 3.65, 6.0], rowH: [0.45, 0.58, 0.5, 0.58, 0.58, 0.58], border: { type: "solid", pt: 0.5, color: "E1E4E8" }, margin: [0.04, 0.1, 0.04, 0.1] });
   card(s, 0.6, 4.75, 12.15, 1.65, "link to group", HEX.mist);
   s.addText([{ text: "Liên hệ với nghiên cứu của nhóm", options: { bold: true, color: HEX.teal, fontFace: "Cambria", fontSize: 16, breakLine: true } },
     { text: "Khai phá tri thức từ LLM · giải thích được (đạo đức TTNT) · thiết kế thí nghiệm và độ đo (best-match, bootstrap) · chất lượng dữ liệu (chuẩn hoá lemma/định dạng quyết định điểm số).", options: { breakLine: true } },
