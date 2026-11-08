@@ -89,7 +89,7 @@ const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
   ], 18), { ...TX, x: 0.6, y: 1.45, w: 6.1, h: 5.0, valign: "top" });
   // Figure 1 of the paper (original image)
   s.addImage({ path: "/home/user/kpdl/slides/assets/figure1.png", x: 7.95, y: 1.35, w: 4.4, h: 5.016, altText: "Figure 1 của paper: bài toán NLI, LEX do LLM sinh ra, đánh giá nội tại và ngoại tại với LangPro" });
-  s.addText("Figure 1 của paper (de Jong et al., 2026). Nhóm kiểm chứng: không có KB thì LangPro trả neutral.", { ...TX, x: 7.1, y: 6.45, w: 5.65, h: 0.45, fontSize: 11, color: C.text2, align: "center", valign: "top" });
+  s.addText("Nguồn: Figure 1, de Jong et al. (2026).", { ...TX, x: 7.1, y: 6.45, w: 5.65, h: 0.45, fontSize: 11, color: C.text2, align: "center", valign: "top" });
 }
 
 // ------------------------------------------------------------------ 3. Authors
