@@ -30,7 +30,7 @@ pres.defineSlideMaster({
 pres.defineSlideMaster({
   title: "CONTENT", background: { color: "FFFFFF" },
   objects: [
-    { text: { text: "Khai phá dữ liệu · Báo cáo tiểu luận giữa kỳ", options: { x: 0.6, y: 7.0, w: 8, h: 0.3, fontFace: "Calibri", fontSize: 11, color: C.text2 } } },
+    { text: { text: "Khai phá dữ liệu · Báo cáo giữa kỳ", options: { x: 0.6, y: 7.0, w: 8, h: 0.3, fontFace: "Calibri", fontSize: 11, color: C.text2 } } },
     { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.3, w: 12.1, h: 0.85, fontFace: "Cambria", fontSize: 28, bold: true, color: C.text1, align: "left", valign: "middle", margin: 0 }, text: "" } },
   ],
   slideNumber: { x: 12.3, y: 7.0, w: 0.5, h: 0.3, fontFace: "Calibri", fontSize: 11, color: C.text2 },
@@ -71,7 +71,7 @@ const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
   s.addText("Explaining Textual Entailment with Lexical Entailments", { ...TX, x: 0.8, y: 1.7, w: 11.8, h: 1.5, fontFace: "Cambria", fontSize: 44, bold: true, color: "FFFFFF", valign: "top" });
   s.addText("Dùng LLM cung cấp quan hệ từ vựng cho chứng minh hình thức", { ...TX, x: 0.8, y: 3.35, w: 11.8, h: 0.6, fontFace: "Cambria", fontSize: 26, color: HEX.amber, italic: true });
   s.addText("de Jong, Morača, Cesari, Abzianidze · arXiv:2609.32491 [cs.CL], 09/2026", { ...TX, x: 0.8, y: 4.25, w: 11.8, h: 0.4, fontSize: 16, color: "C9CED6" });
-  s.addText([{ text: "Báo cáo tiểu luận giữa kỳ – Khai phá dữ liệu", options: { bold: true, breakLine: true } },
+  s.addText([{ text: "Báo cáo giữa kỳ – Khai phá dữ liệu", options: { bold: true, breakLine: true } },
              { text: "Học kỳ 1, năm học 2026–2027 · Nhóm: Nguyễn Hữu Cảnh – Đinh Tuấn Phong" }],
     { ...TX, x: 0.8, y: 5.6, w: 11.8, h: 0.9, fontSize: 18, color: "FFFFFF" });
   s.addNotes("Giới thiệu đề tài: bài báo mới (09/2026) về giải thích suy diễn văn bản bằng quan hệ từ vựng và dùng LLM làm nguồn tri thức cho bộ chứng minh LangPro. ~20 giây.");
@@ -122,7 +122,6 @@ const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
     "Assistant Professor, Linguistics – Institute for Language Sciences, Utrecht University",
     "Tác giả LangPro (EMNLP 2017 demo); PhD Tilburg 2017: “A natural proof system for natural language”",
     "Learning as Abduction (2020); SpaceNLI (2023); sách “Semantics and Deep Learning” (Cambridge, 2025)",
-    "Gần đây: NLI tiếng Pháp kết hợp LLM và prover (2025), MERGE (2026); đồng tác giả nhiều nhất: Johan Bos (15), Rik van Noord (6)",
     "Google Scholar (11/2026): 1107 trích dẫn (793 từ 2021) · h-index 15 · i10-index 19",
   ], 13), { ...TX, x: 0.8, y: 4.3, w: 7.3, h: 2.35, valign: "top" });
   card(s, 8.55, 1.45, 4.2, 5.3, "paper meta card", HEX.ink);
