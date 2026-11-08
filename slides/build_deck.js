@@ -87,18 +87,9 @@ const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
     "Hệ logic (LangPro) chứng minh minh bạch, nhưng thiếu tri thức từ vựng (WordNet không phủ hết).",
     "Ý tưởng: LLM chỉ đề xuất quan hệ kéo theo từ vựng; LangPro làm phần suy luận.",
   ], 18), { ...TX, x: 0.6, y: 1.45, w: 6.1, h: 5.0, valign: "top" });
-  // example card
-  card(s, 7.1, 1.45, 5.65, 5.1, "example card");
-  s.addText("Ví dụ (Figure 1 của paper)", { ...TX, x: 7.35, y: 1.6, w: 5.2, h: 0.35, fontSize: 14, bold: true, color: HEX.teal });
-  s.addText([{ text: "P: ", options: { bold: true, color: HEX.teal } }, { text: "A zoo keeper holds a chinchilla.", options: { breakLine: true } },
-             { text: "H: ", options: { bold: true, color: HEX.teal } }, { text: "A person holds a small animal." }], { ...TX, x: 7.35, y: 2.0, w: 5.2, h: 0.9, fontSize: 16 });
-  arrow(s, 9.9, 3.0, 9.9, 3.45);
-  s.addText("LLM sinh LEX (quan hệ từ vựng)", { ...TX, x: 7.35, y: 3.5, w: 5.2, h: 0.3, fontSize: 14, bold: true, color: HEX.mid, align: "center" });
-  s.addText([{ text: "zoo keeper ⊑ person", options: { breakLine: true } }, { text: "chinchilla ⊑ small animal" }],
-    { ...TX, x: 7.55, y: 3.9, w: 4.8, h: 0.8, fontSize: 18, fontFace: "Cambria", bold: true, align: "center", color: HEX.ink });
-  arrow(s, 9.9, 4.8, 9.9, 5.25);
-  s.addText("LangPro + KB  →  tableau đóng  →  entailment", { ...TX, x: 7.35, y: 5.3, w: 5.2, h: 0.6, fontSize: 15, bold: true, align: "center", color: HEX.brick });
-  s.addText("Không có KB: LangPro trả neutral (kiểm chứng trong thực nghiệm của nhóm)", { ...TX, x: 7.35, y: 5.9, w: 5.2, h: 0.5, fontSize: 12, color: C.text2, align: "center" });
+  // Figure 1 of the paper (original image)
+  s.addImage({ path: "/home/user/kpdl/slides/assets/figure1.png", x: 7.95, y: 1.35, w: 4.4, h: 5.016, altText: "Figure 1 của paper: bài toán NLI, LEX do LLM sinh ra, đánh giá nội tại và ngoại tại với LangPro" });
+  s.addText("Figure 1 của paper (de Jong et al., 2026). Nhóm kiểm chứng: không có KB thì LangPro trả neutral.", { ...TX, x: 7.1, y: 6.45, w: 5.65, h: 0.45, fontSize: 11, color: C.text2, align: "center", valign: "top" });
 }
 
 // ------------------------------------------------------------------ 3. Authors
