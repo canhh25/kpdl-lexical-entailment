@@ -67,11 +67,11 @@ function step(s, i, o, label, fn) {
   fn();
   CUR = prev;
 }
-function slide(title, section, script) {
+function slide(title, section, script, optional) {
   if (section && !seen.has(section)) { pres.addSection({ title: section }); seen.add(section); }
   const raw = pres.addSlide({ masterName: "CONTENT", sectionTitle: section });
   raw.addText(title, { placeholder: "title" });
-  const meta = { events: {}, script: script || "", raw };
+  const meta = { events: {}, script: script || "", raw, optional: !!optional };
   METAS.push(meta);
   nSlides++;
   return wrap(raw, meta);
@@ -111,8 +111,9 @@ function code(s, x, y, w, h, lines, size) {
 function table(s, rows, x, y, colW, o) {
   o = o || {};
   const data = rows.map((r, i) => r.map((c, j) => {
-    const base = { fontFace: "Calibri", fontSize: o.fs || 13, valign: "middle", bold: i === 0 || (o.boldFirstCol && j === 0), color: i === 0 ? "FFFFFF" : HEX.ink,
-      fill: { color: i === 0 ? HEX.ink : (i % 2 ? "FFFFFF" : HEX.mist) }, align: (o.align && o.align[j]) || (j === 0 ? "left" : "center") };
+    const hd = i === 0 && !o.noHeader, z = i + (o.shift || 0);
+    const base = { fontFace: "Calibri", fontSize: o.fs || 13, valign: "middle", bold: hd || (o.boldFirstCol && j === 0), color: hd ? "FFFFFF" : HEX.ink,
+      fill: { color: hd ? HEX.ink : (z % 2 ? "FFFFFF" : HEX.mist) }, align: (o.align && o.align[j]) || (j === 0 ? "left" : "center") };
     return (c !== null && typeof c === "object") ? { text: String(c.text), options: { ...base, ...(c.options || {}) } } : { text: String(c), options: base };
   }));
   s.addTable(data, { x, y, colW, rowH: o.rowH || 0.5, border: { type: "solid", pt: 0.5, color: HEX.line }, margin: [0.04, 0.1, 0.04, 0.1] });
@@ -120,7 +121,7 @@ function table(s, rows, x, y, colW, o) {
 const chartBase = { titleFontFace: "Calibri", titleFontSize: 13, titleColor: HEX.ink, dataLabelFontFace: "Calibri", dataLabelColor: HEX.ink, dataLabelFontSize: 11, catAxisLabelColor: HEX.mid, catAxisLabelFontSize: 11, catAxisLabelFontFace: "Calibri", valAxisLabelColor: HEX.mid, valAxisLabelFontSize: 10, valAxisLabelFontFace: "Calibri", valGridLine: { color: HEX.line, size: 0.5 }, catGridLine: { style: "none" }, showTitle: true };
 const short = { "anthropic/claude-sonnet-4.5": "Sonnet 4.5", "google/gemini-3.1-flash-lite": "Gem 3.1 FL", "google/gemini-3.5-flash": "Gem 3.5 Fl", "openai/gpt-5.4": "GPT-5.4", "anthropic/claude-haiku-4.5": "Haiku 4.5", "openai/gpt-5.4-mini": "GPT-5.4 mini", "openai/gpt-oss-20b": "GPT-OSS 20B", "google/gemma-3-4b-it": "Gemma 3 4B" };
 const impLookup = (model, prefix) => S.imp_claude.find((r) => r.model === model && r.system.startsWith(prefix));
-const SEC1 = "I. Phân tích bài báo", SEC2 = "II. Thực nghiệm của nhóm", SEC3 = "III. Cải tiến", SEC4 = "IV. Mở rộng và liên hệ";
+const SEC1 = "I. Bài báo và cách cài đặt", SEC2 = "II. Thực nghiệm của nhóm", SEC3 = "III. Cải tiến", SEC4 = "IV. Mở rộng và liên hệ";
 
 // ================================================================== 1. Title
 {
@@ -256,6 +257,32 @@ const SEC1 = "I. Phân tích bài báo", SEC2 = "II. Thực nghiệm của nhóm
     showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 12, dataLabelFormatCode: "0.0", showLegend: false, catAxisLabelFontSize: 12, valAxisMaxVal: 60 }));
 }
 
+// ================================================================== N4. Data in code (data.py)
+{
+  const s = slide("Dữ liệu trong code: từ ô CSV đến tập quan hệ (data.py)", SEC1, "Một bài thật: hai người gán rỗng, một người gán field ⊑ grass, hai cột để trống.", true);
+  const cols = ["Ettore", "Jorryt", "Lasha", "Stefan", "Alternative"], cw = [1.5, 1.6, 1.6, 1.6, 1.3], al = ["center", "center", "center", "center", "center"];
+  step(s, 1, 0, "Ô CSV của một bài thật", () => {
+    H(s, "CSV: bài “A dog in a field.” / “A dog is in grass.”", 0.6, 1.3, 7.6);
+    table(s, [cols, ["(ô trống)", "NO_RELATION", "NO_RELATION", "(field, grass)", "(ô trống)"]], 0.6, 1.8, cw, { fs: 14, rowH: [0.5, 0.6], align: al });
+  });
+  step(s, 2, 0, "parse_lex_cell: ô thành tập", () => {
+    arrow(s, 3.2, 2.95, 3.2, 3.45);
+    T(s, "parse_lex_cell", 3.4, 2.97, 3.5, 0.45, { fontFace: "Courier New", fontSize: 14, color: HEX.teal, bold: true, valign: "middle" });
+    table(s, [cols, ["None", "frozenset()", "frozenset()", "{(field, grass)}", "None"]], 0.6, 3.55, cw, { fs: 13, rowH: [0.5, 0.6], align: al });
+  });
+  const cards = [["(ô trống) → None", "Người đó không gán bài này: bỏ khỏi refs, không dùng để so sánh."], ["NO_RELATION → frozenset()", "Đáp án hợp lệ: bài suy ra được mà không cần quan hệ từ vựng nào."], ["“(a, b); (c, d)” → {(a,b), (c,d)}", "Regex tách từng cặp; norm_text: chữ thường, bỏ “?”, gọn khoảng trắng."]];
+  step(s, 3, 0, "Ba kiểu nội dung của một ô", () => cards.forEach((c, k) => {
+    const y = 1.35 + k * 1.7;
+    card(s, 8.5, y, 4.25, 1.55);
+    T(s, c[0], 8.7, y + 0.08, 3.9, 0.45, { fontSize: 15, bold: true, color: HEX.teal, valign: "middle" });
+    T(s, c[1], 8.7, y + 0.55, 3.9, 0.95, { fontSize: 14 });
+  }));
+  step(s, 4, 0, "Item và frozenset", () => {
+    code(s, 0.6, 4.85, 7.6, 1.4, ["Item(id, premise, hypothesis, gold_label,", "     refs = {Jorryt: ∅, Lasha: ∅, Stefan: {(field, grass)}})", "load_items() → 362 Item · dataset_statistics() → Table 2"], 12);
+    T(s, "frozenset: băm được (làm phần tử của set, như trong dataset_statistics) và không sửa được, nên đáp án không bị đổi nhầm.", 0.6, 6.35, 7.6, 0.55, { fontSize: 13, color: HEX.mid });
+  });
+}
+
 // ================================================================== 7. Method: pipeline, two evaluations
 {
   const s = slide("Phương pháp: một pipeline, hai cách đánh giá", SEC1, "Sơ đồ rồi biến mất để nhường chỗ cho bảng so sánh nội tại và ngoại tại.");
@@ -306,6 +333,26 @@ const SEC1 = "I. Phân tích bài báo", SEC2 = "II. Thực nghiệm của nhóm
     ...chartBase, x: 7.3, y: 1.4, w: 5.5, h: 4.2, barDir: "col", chartColors: [HEX.teal], title: "Chọn prompt (Appendix C): micro-F1 trung bình 4 mô hình", titleFontSize: 14,
     showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 12, dataLabelFormatCode: "0.0", showLegend: false, catAxisLabelFontSize: 12, valAxisMaxVal: 80, valAxisMinVal: 0 }));
   step(s, 6, 0, "Chọn mức cuối, đối chiếu prompt", () => darkCard(s, 7.3, 5.75, 5.5, 1.0, [{ text: "Chọn mức cuối ", options: { bold: true, color: HEX.amber } }, { text: "(few-shot + calibration). Nhóm chép tay prompt và đối chiếu với bản tác giả dùng: giống từng dòng (129/129).", options: { color: "FFFFFF" } }], 13));
+}
+
+// ================================================================== N3. One problem through the pipeline
+{
+  const s = slide("Một bài đi qua toàn bộ pipeline (ví dụ thật)", SEC1, "Bài có thật trong dữ liệu; câu trả lời là lượt 1 thật của Haiku 5.5.");
+  const rows = [
+    ["data.py · load_items", [{ text: "P: The lady is slicing a tomato · H: Someone is cutting a tomato", options: { breakLine: true } }, { text: "Đáp án: Jorryt, Lasha, Stefan đều { lady ⊑ someone, slice ⊑ cut }", options: { color: HEX.mid } }]],
+    ["prompt.py · build_prompt", [{ text: "Prompt 6.931 ký tự = luật + 9 ví dụ + calibration + khuôn đầu ra. Đuôi prompt:", options: { breakLine: true } }, { text: "premise: The lady is slicing a tomato / hypothesis: Someone is cutting a tomato / correct output:", options: { fontFace: "Courier New", fontSize: 11, color: HEX.mid } }]],
+    ["llm.py · call_claude", [{ text: "Một lời gọi độc lập, không công cụ, không lưu phiên → câu trả lời thô (lượt 1):", options: { breakLine: true } }, { text: "answer: entailment   relations: { entails(lady, person), entails(slice, cut) }", options: { fontFace: "Courier New", fontSize: 11, color: HEX.mid } }]],
+    ["parse.py · parse_response", [{ text: "('entailment',  { (lady, person), (slice, cut) })", options: { fontFace: "Courier New", fontSize: 13 } }]],
+    ["scoring.py · score_item", [{ text: "So với 3 đáp án: TP = 1, FP = 1, FN = 1, EM sai (lady ⊑ person khác lady ⊑ someone)", options: {} }]],
+  ];
+  rows.forEach((r, k) => step(s, k + 1, 0, r[0], () => {
+    const y = 1.3 + k * 0.97;
+    card(s, 0.6, y, 12.15, 0.87);
+    badge(s, 0.75, y + 0.22, 0.42, String(k + 1), k === 4 ? HEX.brick : HEX.teal);
+    T(s, r[0], 1.35, y, 2.9, 0.87, { fontFace: "Courier New", fontSize: 12, bold: true, color: HEX.teal, valign: "middle" });
+    T(s, r[1], 4.35, y, 8.2, 0.87, { fontSize: 14, valign: "middle" });
+  }));
+  step(s, 6, 0, "Lượt khác của cùng bài", () => darkCard(s, 0.6, 6.2, 12.15, 0.7, [{ text: "Lượt 2–5 của cùng bài: ", options: { bold: true, color: HEX.amber } }, { text: "entails(lady, someone) → TP = 2, EM đúng. LLM không ổn định giữa các lượt, nên paper chạy 5 lượt và nhóm thử bỏ phiếu.", options: { color: "FFFFFF" } }], 14));
 }
 
 // ================================================================== 9. Metrics (scoring.py)
@@ -373,6 +420,56 @@ const SEC1 = "I. Phân tích bài báo", SEC2 = "II. Thực nghiệm của nhóm
   });
 }
 
+// ================================================================== N1. LangPro and KB through Figure 1
+{
+  const s = slide("LangPro và KB qua ví dụ Figure 1: chứng minh bằng phản chứng", SEC1, "Bốn bước ở bên trái, kết quả chạy thật ở bên phải.");
+  const L = [["KB là gì?", "Kho quan hệ LangPro được tin: các dòng isa_wn(a, b) = “a là một loại b”. Nguồn: WordNet và/hoặc LLM."], ["Giả sử ngược lại", "P đúng và H sai: có người trông thú giữ một chinchilla, nhưng không ai giữ một con vật nhỏ."], ["Dùng KB suy ra thêm", "Có zoo keeper ⊑ person và chinchilla ⊑ small animal ⇒ có một người giữ một con vật nhỏ."], ["Mâu thuẫn ⇒ entailment", "Trái với “H sai” ở mọi nhánh: tableau đóng ⇒ entailment. Còn nhánh mở ⇒ neutral."]];
+  L.forEach((r, k) => step(s, k + 1, 0, r[0], () => {
+    if (k === 0) { card(s, 0.6, 1.3, 12.15, 0.95, HEX.pale); T(s, [{ text: "P: ", options: { bold: true, color: HEX.teal } }, { text: "A zoo keeper holds a chinchilla.   ", options: {} }, { text: "H: ", options: { bold: true, color: HEX.teal } }, { text: "A person holds a small animal." }], 0.85, 1.32, 11.65, 0.9, { fontSize: 17, valign: "middle" }); }
+    const y = 2.45 + k * 1.1;
+    card(s, 0.6, y, 6.0, 0.97);
+    T(s, r[0], 0.8, y + 0.04, 5.6, 0.36, { fontSize: 15, bold: true, color: HEX.teal, valign: "middle" });
+    T(s, r[1], 0.8, y + 0.4, 5.6, 0.55, { fontSize: 13.5 });
+  }));
+  step(s, 5, 0, "Kết quả LangPro với 4 KB", () => {
+    H(s, "Kết quả chạy thật (langpro.prove_batch)", 6.9, 2.4, 5.85);
+    table(s, [["KB", "WordNet tắt", "WordNet bật"], ["A · không có", "neutral", "neutral"], ["B · đủ hai quan hệ", { text: "entailment", options: { bold: true, color: HEX.teal } }, { text: "entailment", options: { bold: true, color: HEX.teal } }], ["C · thiếu chinchilla ⊑ small animal", "neutral", "neutral"], ["D · thiếu zoo keeper ⊑ person", "neutral", "neutral"]], 6.9, 2.9, [2.85, 1.5, 1.5], { fs: 13, rowH: [0.5, 0.55, 0.55, 0.75, 0.7] });
+  });
+  step(s, 6, 0, "Cần đủ cả hai; neutral khác H sai", () => darkCard(s, 6.9, 6.05, 5.85, 0.85, [{ text: "Cần đủ cả hai quan hệ. ", options: { bold: true, color: HEX.amber } }, { text: "neutral không có nghĩa H sai: chỉ là chưa đủ căn cứ.", options: { color: "FFFFFF" } }], 13));
+}
+
+// ================================================================== N2. From LLM relations to LangPro's verdict
+{
+  const s = slide("Ngoại tại trong code: từ quan hệ của LLM đến kết luận", SEC1, "Bộ lọc và LangPro biến mất để nhường chỗ cho vòng agentic và bảng năm cấu hình.", true);
+  step(s, 1, 0, "Luồng code ngoại tại", () => [["LLM viết quan hệ", "run_model"], ["Đọc câu trả lời", "relations_from_raw"], ["Lọc quan hệ", "filter_kb"], ["Câu → cây CCG, KB → Prolog", "parse_sentences, kb_atom"], ["Chứng minh", "_run_slice → _extract"]].forEach((b, i) => {
+    const x = 0.6 + i * 2.47;
+    card(s, x, 1.3, 2.2, 1.2, i === 2 ? HEX.teal : HEX.mist);
+    T(s, b[0], x + 0.08, 1.33, 2.04, 0.7, { fontSize: 13, bold: true, align: "center", valign: "middle", color: i === 2 ? "FFFFFF" : HEX.ink });
+    T(s, b[1], x + 0.08, 2.05, 2.04, 0.4, { fontFace: "Courier New", fontSize: 10, align: "center", color: i === 2 ? "FFFFFF" : HEX.mid });
+    if (i > 0) arrow(s, x - 0.27, 1.9, x, 1.9);
+  }));
+  step(s, 2, 4, "filter_kb: 5 quan hệ, giữ 2", () => {
+    H(s, "filter_kb: LLM viết 5 quan hệ, giữ 2", 0.6, 2.65, 6.4);
+    table(s, [["Quan hệ LLM viết", "Kết quả", "Lý do"], ["zoo keeper ⊑ person", { text: "giữ", options: { bold: true, color: HEX.teal } }, "đúng P và H"], ["chinchilla ⊑ small animal", { text: "giữ", options: { bold: true, color: HEX.teal } }, "đúng P và H"], ["dog ⊑ animal", "bỏ", "“dog” không có trong P"], ["holds ⊑ holds", "bỏ", "hai đối số trùng"], ["zoo keeper ⊑ mammal", "bỏ", "“mammal” không có trong H"]], 0.6, 3.1, [2.6, 0.9, 2.9], { fs: 12.5, rowH: 0.55, align: ["left", "center", "left"] });
+  });
+  step(s, 3, 4, "EasyCCG, LangPro, kết luận", () => [["EasyCCG", "Câu → cây CCG; lỗi do dấu , : ; thì bỏ dấu rồi thử lại (47 → 2 bài lỗi)."], ["LangPro", "online_demo, tối đa 30 giây mỗi bài; [ral(200), mwe, aall, allInt], thêm no_kb, no_wn khi tắt WordNet."], ["Kết luận", "Tableau entailment đóng → entailment. Lỗi parse/prover tính riêng, không đổi thành neutral."]].forEach((c, k) => {
+    const y = 2.65 + k * 1.35;
+    card(s, 7.3, y, 5.45, 1.22);
+    T(s, c[0], 7.5, y + 0.05, 5.05, 0.38, { fontSize: 14, bold: true, color: HEX.teal, valign: "middle" });
+    T(s, c[1], 7.5, y + 0.43, 5.05, 0.78, { fontSize: 12.5 });
+  }));
+  step(s, 5, 0, "Vòng agentic", () => {
+    [["LLM₁ + LangPro", HEX.mist, HEX.ink], ["Chứng minh được?", HEX.mist, HEX.ink], ["Critic chẩn đoán", HEX.teal, "FFFFFF"], ["Refine viết KB mới", HEX.teal, "FFFFFF"], ["filter_kb → LangPro lần 2", HEX.mist, HEX.ink]].forEach((b, i) => {
+      const x = 0.6 + i * 2.47;
+      card(s, x, 2.65, 2.2, 0.9, b[1]);
+      T(s, b[0], x + 0.08, 2.65, 2.04, 0.9, { fontSize: 13, bold: true, align: "center", valign: "middle", color: b[2] });
+      if (i > 0) arrow(s, x - 0.27, 3.1, x, 3.1);
+    });
+    T(s, "Bài đã chứng minh được ở lần đầu giữ nguyên. Lời gọi critic và refine được lưu cache.", 0.6, 3.65, 12.15, 0.45, { fontSize: 13, color: HEX.mid });
+  });
+  step(s, 6, 0, "Năm cấu hình ngoại tại", () => table(s, [["Cấu hình", "Nguồn KB", "WordNet", "Agentic"], ["WordNet-only", "WordNet", "bật", "không"], ["LLM₁", "LLM", "tắt", "không"], ["LLM₁ + WN", "LLM", "bật", "không"], ["LLMₐ", "LLM", "tắt", "có"], ["LLMₐ + WN", "LLM", "bật", "có"]], 0.6, 4.3, [3.0, 3.0, 3.0, 3.15], { fs: 13, rowH: 0.42, boldFirstCol: true, align: ["left", "center", "center", "center"] }));
+}
+
 // ================================================================== 11. Paper results
 {
   const labels = S.t3.map((r) => short[r.model]);
@@ -385,7 +482,7 @@ const SEC1 = "I. Phân tích bài báo", SEC2 = "II. Thực nghiệm của nhóm
   step(s, 3, 0, "Hai nhận xét chính", () => {
     card(s, 0.6, 5.55, 12.2, 1.25);
     T(s, "Tốt nhất 73.1 F1 / 58.2 EM, kém người (84.9 / 80.9); recall ≫ precision: sinh thừa quan hệ", 0.85, 5.62, 11.7, 0.36, { fontSize: 13, bullet: true, valign: "middle" });
-    T(s, "LangPro + WordNet: 157 bài; thêm KB của LLM: tối đa 212 (GPT-OSS-20B, agentic)", 0.85, 6.0, 11.7, 0.36, { fontSize: 13, bullet: true, valign: "middle" });
+    T(s, "LangPro + WordNet: 157 bài; thêm KB của LLM (LLMₐ + WN): tối đa 212 = +55 (GPT-OSS-20B); Haiku 4.5: 190 = +33", 0.85, 6.0, 11.7, 0.36, { fontSize: 13, bullet: true, valign: "middle" });
   });
   step(s, 4, 0, "Phát hiện tinh tế: 1/14 và 3/15", () => T(s, "Nhưng chỉ 1/14 (one-shot) và 3/15 (agentic) bài được “cứu” nhờ quan hệ hợp lý: nhiều bài chỉ bù lỗi parser", 0.85, 6.38, 11.7, 0.36, { fontSize: 13, bullet: true, bold: true, color: HEX.brick, valign: "middle" }));
 }
@@ -417,6 +514,20 @@ const SEC1 = "I. Phân tích bài báo", SEC2 = "II. Thực nghiệm của nhóm
   ], 0.6, 2.55, [0.7, 4.65, 3.3, 3.5], { fs: 14, rowH: [0.5, 0.7, 0.7, 0.7, 0.7, 0.8], boldFirstCol: true }));
 }
 
+// ================================================================== N6. Replication map
+{
+  const s = slide("Bản đồ tái hiện: chạy script nào để ra kết quả nào", SEC2, "Ba nhóm script xuất hiện lần lượt: không gọi LLM, chạy LLM, cải tiến.", true);
+  const cw = [1.5, 4.9, 1.1, 3.9, 0.75], al = ["left", "left", "center", "left", "center"];
+  const g1 = [["01", "Thống kê dữ liệu + độ đồng thuận giữa người gán (Table 2)", "không", "table2_ours.json", "18"], ["02, 02b", "Chấm lại 14.480 output của tác giả (Table 3, 5)", "không", "table3_replay_authors_outputs.csv", "18"], ["03, 03b", "Baseline Empty / Rules / Oracle và độ nhạy", "không", "table3_baselines.csv, baseline_sensitivity.csv", "18"]];
+  const g2 = [["04, 04b", "Chạy Haiku 5.5, Sonnet 5.5 trên 362 bài rồi chấm", "có", "llm_*_intrinsic.jsonl", "19"], ["05a, 05b, 05c", "LangPro: mốc WordNet, LLM sinh KB, LLM₁ và agentic", "05b, 05c", "extrinsic_haiku.json", "19"]];
+  const g3 = [["06", "Phân tích lỗi trên output đã lưu", "không", "bảng loại lỗi", "20"], ["08", "Hiệu chuẩn validator trên quan hệ vàng", "không", "validator_calibration.csv", "21"], ["09", "Validator + bỏ phiếu trên output đã lưu (cả 8 LLM)", "không", "improve_*.csv", "21"], ["09b, 10, 10b", "Refine theo phản hồi và align-first", "có", "llm_*_refine/align_intrinsic.jsonl", "21, 23"], ["11a, 11b", "Cải tiến ở ngoại tại (prompt biết nhãn, validator)", "có", "extrinsic_improve_haiku.json", "23"], ["12", "Kiểm tra chia đôi cho validator", "không", "validator_split_half.csv", "21"]];
+  table(s, [["Script", "Việc làm", "Gọi LLM", "Đầu ra (results/)", "Slide"]], 0.6, 1.3, cw, { fs: 12.5, rowH: 0.45, align: al });
+  step(s, 1, 0, "Nhóm 1: không gọi LLM", () => table(s, g1, 0.6, 1.75, cw, { fs: 12, rowH: 0.5, noHeader: true, shift: 1, align: al, boldFirstCol: true }));
+  step(s, 2, 0, "Nhóm 2: chạy LLM và ngoại tại", () => table(s, g2, 0.6, 3.25, cw, { fs: 12, rowH: 0.5, noHeader: true, shift: 0, align: al, boldFirstCol: true }));
+  step(s, 3, 0, "Nhóm 3: cải tiến", () => table(s, g3, 0.6, 4.25, cw, { fs: 12, rowH: 0.4, noHeader: true, shift: 1, align: al, boldFirstCol: true }));
+  step(s, 4, 0, "Cách chạy và chi phí", () => T(s, "Chạy: python scripts/<tên>.py. Script không gọi LLM chạy được ngay vì data/ có sẵn output của tác giả. Phần cải tiến gọi LLM tốn khoảng 10,5 USD.", 0.6, 6.7, 12.15, 0.3, { fontSize: 11.5, color: HEX.mid }));
+}
+
 // ================================================================== 13. S1-S3: replication checks
 {
   const t2 = S.table2.stats, ia = S.table2.iaa;
@@ -436,7 +547,7 @@ const SEC1 = "I. Phân tích bài báo", SEC2 = "II. Thực nghiệm của nhóm
     })), { x: 6.9, y: 1.85, w: 5.85, colW: [1.55, 0.6, 0.9, 0.9, 0.95, 0.95], rowH: 0.55, border: { type: "solid", pt: 0.5, color: HEX.line } });
   });
   step(s, 2, 3, "S1: nhận xét", () => {
-    T(s, "Thống kê dữ liệu khớp tuyệt đối. IAA: EM lệch ≤ 0.4 điểm, micro-F1 cao hơn 0.6–1.2 điểm (khả năng do luật chọn tham chiếu khi hoà / phiên bản annotation).", 6.9, 4.9, 5.85, 1.1, { fontSize: 14, color: HEX.mid });
+    T(s, "Thống kê dữ liệu khớp tuyệt đối. IAA: EM lệch ≤ 0.4 điểm nhưng micro-F1 của nhóm cao hơn 0.6–1.2 điểm. Giới hạn của tái hiện: chưa xác định được nguyên nhân (giả thuyết chưa kiểm chứng: luật chọn tham chiếu khi hoà, phiên bản annotation).", 6.9, 4.9, 5.85, 1.5, { fontSize: 13, color: HEX.mid });
     T(s, "Phát hiện nhỏ: tập 362 bài có 2 bài gán nhãn gốc không phải entailment (1 contradiction, 1 neutral).", 0.6, 5.6, 5.9, 0.9, { fontSize: 13, color: C.text2 });
   });
   const labels = S.t3.map((r) => short[r.model]);
@@ -453,7 +564,7 @@ const SEC1 = "I. Phân tích bài báo", SEC2 = "II. Thực nghiệm của nhóm
     H(s, "S3 · Baseline", 0.6, 1.35, 6);
     s.addTable(rows, { x: 0.6, y: 1.85, w: 12.15, colW: [2.6, 1.3, 1.3, 1.3, 1.3, 2.2, 2.15], rowH: 0.6, border: { type: "solid", pt: 0.5, color: HEX.line } });
     card(s, 0.6, 4.5, 12.15, 2.2);
-    T(s, bulletsArr(["Empty LEX: 37.0 % bài có tham chiếu rỗng – khớp tuyệt đối.", "WordNet & Oracle: EM khớp 64.1; recall 57.4 vs 54.4 – ~57 % quan hệ vàng có trong WordNet.", "WordNet & Rules: precision gần (69.0 vs 70.2), recall cao hơn 10 điểm. Paper chỉ nêu cụm chỉ có ở P/H, lemma + POS của spaCy, bao đóng hypernym/entailment/similar; không nêu độ dài tối đa của cụm → nhóm chọn 3.", "Thử đổi cách đóng và độ dài cụm (1–3 từ): recall Rules vẫn 45.5–50.3 (> 40.0); Oracle chỉ hypernym: F1 70.6, R 54.6 (gần paper) nhưng EM 62.4 (paper 64.1) → chưa giải thích hết khoảng cách."], 13), 0.85, 4.55, 11.7, 2.1, { valign: "middle" });
+    T(s, bulletsArr(["Empty LEX: 37.0 % bài có tham chiếu rỗng – khớp tuyệt đối.", "WordNet & Oracle: EM khớp 64.1; recall 57.4 vs 54.4 – ~57 % quan hệ vàng có trong WordNet.", "WordNet & Rules: precision gần (69.0 vs 70.2), recall cao hơn 10 điểm. Paper không nêu độ dài tối đa của cụm, loại từ được xét, cách ghép loại từ → nhóm tự chọn (3 từ).", "Giới hạn của tái hiện: chênh lệch recall (+10) chưa giải thích được. Thử đổi cách đóng WordNet và độ dài cụm (1–3 từ): recall Rules vẫn 45.5–50.3 (> 40.0); Oracle chỉ hypernym: F1 70.6, R 54.6 (gần paper) nhưng EM 62.4 (paper 64.1)."], 13), 0.85, 4.55, 11.7, 2.1, { valign: "middle" });
   });
 }
 
@@ -475,7 +586,7 @@ const SEC1 = "I. Phân tích bài báo", SEC2 = "II. Thực nghiệm của nhóm
   step(s, 2, 3, "S4: nhận xét", () => T(s, bulletsArr([
     "Sonnet 5.5 đạt EM 61.6 (+3.4 so với Sonnet 4.5) nhưng micro-F1 thấp hơn 1.3 do precision thấp hơn.",
     "Haiku 5.5 trả “non-entailment” 23 % số bài (paper: Haiku 4.5 10.8 %) → bị phạt ở Table 3; khi loại các bài đó (Table 5) F1 = 79.8 – cao hơn mọi mô hình trong paper (≤ 77.8), nhưng chỉ phủ 76.6 % bài.",
-    "Lưu ý: Claude 5.5 ≠ mô hình trong paper; không điều khiển được temperature/seed qua CLI; Sonnet chỉ 3 lượt.",
+    "Lưu ý: Claude 5.5 ≠ mô hình trong paper; không điều khiển được temperature/seed qua CLI; số lượt: Haiku 5.5 chạy 5, Sonnet 5.5 chạy 3 (riêng align-first của Sonnet chỉ 2).",
   ], 14), 0.6, 4.6, 12.15, 2.2));
   step(s, 4, 0, "S5: số bài chứng minh được", () => {
     const labels = ["WordNet-only", "LLM₁", "LLMₐ", "LLM₁ + WN", "LLMₐ + WN"];
@@ -484,7 +595,7 @@ const SEC1 = "I. Phân tích bài báo", SEC2 = "II. Thực nghiệm của nhóm
       showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0", showLegend: true, legendPos: "b", legendFontSize: 12, catAxisLabelFontSize: 12, valAxisMinVal: 0, valAxisMaxVal: 240 });
   });
   step(s, 5, 0, "S5: +42 bài và xu hướng", () => {
-    stat(s, 8.9, 1.45, 3.9, "+" + (e.proved.LLMa_WN - wn), "bài thêm so với WordNet-only (paper: +33)", HEX.teal);
+    stat(s, 8.9, 1.45, 3.9, "+" + (e.proved.LLMa_WN - wn), "bài thêm (LLMₐ + WN so với WordNet-only). Paper: Haiku 4.5 +33; tốt nhất GPT-OSS-20B +55", HEX.teal);
     T(s, bulletsArr(["Cùng xu hướng: LLM+WN > LLM > WordNet; agentic > one-shot", "KB lọc còn khá ít: chỉ 316/1000 bài có KB khác rỗng sau lọc"], 14), 8.9, 3.1, 3.9, 1.8);
   });
   step(s, 6, 0, "Vì sao số tuyệt đối thấp hơn paper", () => darkCard(s, 8.9, 4.95, 3.9, 1.8, [{ text: "Vì sao thấp hơn paper? ", options: { bold: true, color: HEX.amber } }, { text: "Mốc WordNet-only đã là " + wn + " so với 157 dù không dùng LLM (" + S.wn_only.parse_error + " lỗi parse, " + S.wn_only.prover_error + " lỗi prover): do parser/prover cục bộ khác tác giả.", options: { color: "FFFFFF" } }], 13));
@@ -522,25 +633,26 @@ const SEC1 = "I. Phân tích bài báo", SEC2 = "II. Thực nghiệm của nhóm
   const cellC = (t, o) => ({ text: String(t), options: Object.assign({ fontFace: "Calibri", fontSize: 13, color: HEX.ink, align: "center", valign: "middle" }, o || {}) });
   const hk = (p) => impLookup("haiku", p), sn = (p) => impLookup("sonnet", p);
   const s = slide("Cải tiến 1: validator và refine theo phản hồi", SEC3, "Cơ chế → kết quả → refine; mỗi phần biến mất trước khi sang phần sau.");
-  step(s, 1, 3, "Bảy luật của validator", () => {
+  step(s, 1, 3, "7 luật được đánh giá, 5 luật được ép", () => {
+    H(s, "7 luật được đánh giá · 5 luật được ép (chọn trước khi đo F1)", 0.6, 1.25, 12.1);
     const R = [["R_det", "Mạo từ", "entails(a dog, animal)", true], ["R_aux", "Trợ động từ / “to”", "entails(is red, colored)", true], ["R_pp", "Giới ngữ trong cụm", "entails(dog with spots, animal)", true], ["R_trivial", "Chỉ bỏ từ bổ nghĩa", "entails(old woman, woman)", true], ["R_self", "Hai đối số trùng", "entails(run, run)", true], ["R_lemma", "Chưa lemma hoá", "entails(starts up, run)", false], ["R_ground", "Đối số không có trong câu", "entails(canine, animal)", false]];
     const rows = [[hdrC("Luật"), hdrC("Kiểm tra"), hdrC("Ví dụ vi phạm"), hdrC("Quan hệ vàng bị gắn cờ"), hdrC("Quan hệ gắn cờ mà là sai"), hdrC("Ép?")]];
     R.forEach((r) => rows.push([cellC(r[0], { bold: true, align: "left" }), cellC(r[1], { align: "left" }), cellC(r[2], { align: "left", fontFace: "Courier New", fontSize: 11 }), cellC(gold[r[0]].toFixed(1) + " %"), cellC(fp[r[0]].toFixed(0) + " %"), cellC(r[3] ? "Có" : "Không", { bold: true, color: r[3] ? HEX.teal : HEX.brick })].map((c) => ({ text: c.text, options: Object.assign({}, c.options, { fill: { color: r[3] ? "FFFFFF" : "FBEBE0" } }) }))));
-    s.addTable(rows, { x: 0.6, y: 1.3, w: 12.15, colW: [1.3, 2.4, 3.3, 2.0, 2.15, 1.0], rowH: [0.62, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45], border: { type: "solid", pt: 0.5, color: HEX.line }, margin: [0.03, 0.08, 0.03, 0.08] });
+    s.addTable(rows, { x: 0.6, y: 1.75, w: 12.15, colW: [1.3, 2.4, 3.3, 2.0, 2.15, 1.0], rowH: [0.55, 0.42, 0.42, 0.42, 0.42, 0.42, 0.42, 0.42], border: { type: "solid", pt: 0.5, color: HEX.line }, margin: [0.03, 0.08, 0.03, 0.08] });
   });
   step(s, 2, 3, "Luồng validator và quy tắc chọn luật", () => {
-    [["Đầu ra của LLM", HEX.mist, HEX.ink], ["Validator: kiểm tra 5 luật", HEX.teal, "FFFFFF"], ["Bỏ quan hệ vi phạm (hoặc gửi phản hồi để sửa)", HEX.mist, HEX.ink]].forEach((b, i) => {
-      const x = 0.6 + i * 4.2; card(s, x, 5.4, 3.7, 0.8, b[1]); T(s, b[0], x + 0.1, 5.4, 3.5, 0.8, { fontSize: 13, bold: true, align: "center", valign: "middle", color: b[2] }); if (i < 2) arrow(s, x + 3.7, 5.8, x + 4.2, 5.8);
+    [["Đầu ra của LLM", HEX.mist, HEX.ink], ["Validator: ép 5 trong 7 luật", HEX.teal, "FFFFFF"], ["Bỏ quan hệ vi phạm (hoặc gửi phản hồi để sửa)", HEX.mist, HEX.ink]].forEach((b, i) => {
+      const x = 0.6 + i * 4.2; card(s, x, 5.55, 3.7, 0.75, b[1]); T(s, b[0], x + 0.1, 5.55, 3.5, 0.75, { fontSize: 13, bold: true, align: "center", valign: "middle", color: b[2] }); if (i < 2) arrow(s, x + 3.7, 5.92, x + 4.2, 5.92);
     });
-    T(s, "Quy tắc chọn luật (đặt trước khi đo F1): chỉ ép luật gắn cờ ≤ 3.5 % quan hệ vàng. Cột “gắn cờ mà là sai”: tính trên đầu ra thô của 8 LLM trong paper (tỉ lệ sai nền: 41 %).", 0.6, 6.3, 12.15, 0.55, { fontSize: 12, italic: true, color: C.text2 });
+    T(s, "Quy tắc chọn luật (đặt trước khi đo F1): chỉ ép luật gắn cờ ≤ 3.5 % quan hệ vàng. Cột “gắn cờ mà là sai”: tính trên đầu ra thô của 8 LLM trong paper (tỉ lệ sai nền: 41 %).", 0.6, 6.38, 12.15, 0.5, { fontSize: 12, italic: true, color: C.text2 });
   });
-  step(s, 4, 5, "Kết quả: ΔF1 trên 10 mô hình", () => {
+  step(s, 4, 5, "Kết quả: ΔF1 trên 8 LLM paper và 2 Claude 5.5", () => {
     const a8 = S.imp_auth8.filter((r) => r.system.startsWith("S1 +")).map((r) => ({ l: short[r.model] + " *", v: r.dF1 }));
     const all = a8.concat([{ l: "Sonnet 5.5", v: sn("S1").dF1 }, { l: "Haiku 5.5", v: hk("S1").dF1 }]).sort((x, y) => y.v - x.v);
     s.addChart(pres.charts.BAR, [{ name: "ΔF1", labels: all.map((x) => x.l), values: all.map((x) => Math.round(x.v * 10) / 10) }], {
-      ...chartBase, x: 0.6, y: 1.3, w: 7.6, h: 5.2, barDir: "bar", chartColors: [HEX.teal], title: "ΔF1 (điểm) khi lọc bằng validator; * = output do tác giả lưu, nhóm chỉ chấm lại", showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "+0.0;−0.0", showLegend: false, catAxisOrientation: "maxMin", catAxisLabelPos: "low", valAxisMinVal: -2, valAxisMaxVal: 10 });
+      ...chartBase, x: 0.6, y: 1.3, w: 7.6, h: 5.2, barDir: "bar", chartColors: [HEX.teal], title: "ΔF1 khi lọc bằng validator: 8 LLM paper (*, chấm lại) + 2 Claude 5.5 (nhóm chạy)", showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "+0.0;−0.0", showLegend: false, catAxisOrientation: "maxMin", catAxisLabelPos: "low", valAxisMinVal: -2, valAxisMaxVal: 10 });
     stat(s, 8.5, 1.4, 4.3, "+3.3 … +8.0", "ΔF1 trên 8 LLM của paper (CI 95 % đều loại trừ 0); ΔEM +5 … +17", HEX.teal);
-    stat(s, 8.5, 3.0, 4.3, "19 / 20", "phép đo dương khi chọn luật trên nửa dữ liệu, đo trên nửa còn lại (ΔF1 TB +3.4)", HEX.mid);
+    stat(s, 8.5, 3.0, 4.3, "19 / 20", "phép đo dương (10 mô hình = 8 LLM paper + 2 Claude 5.5, 2 chiều): chọn luật trên nửa dữ liệu, đo nửa còn lại; ΔF1 TB +3.4", HEX.mid);
     T(s, bulletsArr(["Sonnet 5.5: " + sg(sn("S1").dF1) + " F1 [2.0; 5.4]", "Haiku 5.5: " + sg(hk("S1").dF1) + " (ít vi phạm: 4.3 % đầu ra)", "Đổi lại recall giảm 1.7–2.5 điểm"], 13), 8.5, 4.65, 4.3, 1.9);
   });
   step(s, 6, 0, "Refine: luồng và phản hồi mẫu", () => {
@@ -561,6 +673,39 @@ const SEC1 = "I. Phân tích bài báo", SEC2 = "II. Thực nghiệm của nhóm
       ...chartBase, x: 6.95, y: 1.3, w: 5.85, h: 3.9, barDir: "col", chartColors: [HEX.teal, HEX.mid], title: "micro-F1 (%), trục bắt đầu từ 50", showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.0", showLegend: true, legendPos: "b", legendFontSize: 11, valAxisMinVal: 50, valAxisMaxVal: 80 });
     card(s, 6.95, 5.35, 5.85, 1.45);
     T(s, [{ text: "Sonnet 5.5: " + sg(sn("S4 ").dF1) + " F1 [" + sn("S4 ").dF1_CI.replace(/[\[\]]/g, "").replace(", ", "; ") + "]", options: { bold: true, color: HEX.teal, breakLine: true } }, { text: "hơn chỉ bỏ quan hệ (" + sg(sn("S1").dF1) + "), vì giữ được recall (82.6 vs 80.8). Haiku 5.5: không đổi vì hầu như không vi phạm." }], 7.15, 5.4, 5.5, 1.35, { fontSize: 13, valign: "middle" });
+  });
+}
+
+// ================================================================== N5. Improvements in code
+{
+  const s = slide("Cải tiến trong code: validator, bỏ phiếu và đo bằng bootstrap", SEC3, "Ba hàm nhỏ: violations/filter_lex, vote, compare. Mỗi phần biến mất trước khi sang phần sau.", true);
+  step(s, 1, 2, "validate.py: violations và filter_lex", () => {
+    H(s, "validate.py: mỗi luật là một phép kiểm tra", 0.6, 1.3, 7.2);
+    table(s, [["Quan hệ (bài lady / someone)", "violations(rel, item)"], ["the lady ⊑ someone", "R_det"], ["lady is ⊑ someone", "R_aux, R_lemma"], ["slicing ⊑ cutting", "R_lemma"], ["lady ⊑ someone", "(không vi phạm)"]], 0.6, 1.8, [3.7, 3.5], { fs: 14, rowH: 0.55, align: ["left", "left"] });
+    code(s, 8.1, 1.8, 4.65, 2.75, [{ t: "filter_lex(lex, item, enforce)", c: HEX.amber }, "vào : {the lady ⊑ someone,", "       slice ⊑ cut}", "giữ : {slice ⊑ cut}", "bỏ  : the lady ⊑ someone", "      (R_det)"], 12);
+    code(s, 0.6, 4.75, 12.15, 1.0, [{ t: "feedback_text → gửi cho LLM sửa (refine):", c: HEX.amber }, "entails(the lady, someone): contains a determiner (a/an/the/...)"], 13);
+    T(s, "Hiệu chuẩn (script 08): luật nào gắn cờ ≤ 3,5 % quan hệ vàng thì được ép; 5 trong 7 luật.", 0.6, 5.9, 12.15, 0.6, { fontSize: 14, color: HEX.mid });
+  });
+  step(s, 3, 4, "vote.py: bỏ phiếu từng quan hệ", () => {
+    H(s, "vote.py: bỏ phiếu theo từng quan hệ (3 lượt thật của Haiku 5.5)", 0.6, 1.3, 12);
+    const ok = (t) => ({ text: t, options: { color: t === "✓" ? HEX.teal : HEX.brick, bold: true } });
+    table(s, [["Quan hệ", "Lượt 1", "Lượt 2", "Lượt 3", "Số phiếu", "Kết quả"], ["slice ⊑ cut", ok("✓"), ok("✓"), ok("✓"), "3", { text: "giữ", options: { bold: true, color: HEX.teal } }], ["lady ⊑ someone", ok("✗"), ok("✓"), ok("✓"), "2", { text: "giữ", options: { bold: true, color: HEX.teal } }], ["lady ⊑ person", ok("✓"), ok("✗"), ok("✗"), "1", "bỏ"]], 0.6, 1.8, [3.4, 1.3, 1.3, 1.3, 1.5, 1.6], { fs: 15, rowH: 0.6 });
+    T(s, "Giữ quan hệ nếu có ít nhất k // 2 + 1 phiếu (đa số tuyệt đối); nhãn = nhãn chiếm đa số; nếu là non-entailment thì trả rỗng.", 0.6, 4.4, 12.15, 0.7, { fontSize: 15 });
+    darkCard(s, 0.6, 5.3, 12.15, 0.95, [{ text: "Kết quả: ", options: { bold: true, color: HEX.amber } }, { text: "{ slice ⊑ cut, lady ⊑ someone }: đúng đáp án, dù lượt 1 sai.", options: { color: "FFFFFF" } }], 15);
+  });
+  step(s, 5, 0, "evalx.py: bootstrap theo bài", () => {
+    H(s, "evalx.py: khoảng tin cậy bằng bootstrap theo bài", 0.6, 1.3, 12);
+    [["362 bài", ""], ["Lấy mẫu có hoàn lại 362 bài", "cùng mẫu cho mọi hệ thống"], ["Tính F1 trước và sau", "trên mẫu đó"], ["ΔF1 của mẫu", "sau trừ trước"], ["Lặp 1000 lần", "CI 95 % = phân vị 2,5 %–97,5 %"]].forEach((b, i) => {
+      const x = 0.6 + i * 2.47;
+      card(s, x, 1.85, 2.2, 1.35, i === 4 ? HEX.teal : HEX.mist);
+      T(s, b[0], x + 0.08, 1.9, 2.04, 0.75, { fontSize: 13, bold: true, align: "center", valign: "middle", color: i === 4 ? "FFFFFF" : HEX.ink });
+      T(s, b[1], x + 0.08, 2.65, 2.04, 0.5, { fontSize: 11.5, align: "center", color: i === 4 ? "FFFFFF" : HEX.mid });
+      if (i > 0) arrow(s, x - 0.27, 2.52, x, 2.52);
+    });
+  });
+  step(s, 6, 0, "Kết quả mẫu của bootstrap", () => {
+    table(s, [["Hệ thống", "ΔF1", "CI 95 %", "Kết luận"], ["Sonnet 5.5 + validator", "+3,6", "[2,0; 5,4]", { text: "loại trừ 0: cải thiện đáng kể", options: { bold: true, color: HEX.teal } }], ["Haiku 5.5 + validator", "−0,3", "[−1,3; 0,5]", "chứa 0: không đáng kể"]], 0.6, 3.6, [3.6, 1.5, 2.2, 4.85], { fs: 15, rowH: 0.65 });
+    T(s, "compare() còn trả P(ΔF1 > 0): tỉ lệ mẫu mà hệ thống sau tốt hơn hệ thống trước.", 0.6, 5.75, 12.15, 0.6, { fontSize: 14, color: HEX.mid });
   });
 }
 
@@ -585,7 +730,7 @@ const SEC1 = "I. Phân tích bài báo", SEC2 = "II. Thực nghiệm của nhóm
       { name: "Align-first", labels: ["Haiku 5.5", "Sonnet 5.5"], values: [hk("S5 ").F1, sn("S5 ").F1].map((v) => Math.round(v * 10) / 10) }], {
       ...chartBase, x: 0.6, y: 1.3, w: 5.6, h: 4.0, barDir: "col", chartColors: [HEX.grey, HEX.teal], title: "micro-F1 (%), trục bắt đầu từ 50", showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.0", showLegend: true, legendPos: "b", legendFontSize: 11, valAxisMinVal: 50, valAxisMaxVal: 80 });
     stat(s, 0.6, 5.35, 2.7, sg(hk("S5 ").dF1), "F1 Haiku 5.5 [0.9; 4.6], 5 lượt", HEX.teal);
-    stat(s, 3.5, 5.35, 2.7, sg(sn("S5 ").dF1), "F1 Sonnet 5.5 [−3.2; 2.2], không đáng kể", HEX.brick);
+    stat(s, 3.5, 5.35, 2.7, sg(sn("S5 ").dF1), "F1 Sonnet 5.5 [−3.2; 2.2], không đáng kể (align-first 2 lượt, baseline 3)", HEX.brick);
   });
   step(s, 7, 0, "Độ tin cậy và giới hạn", () => {
     H(s, "Độ tin cậy và giới hạn", 6.6, 1.35, 6.2);
@@ -594,7 +739,7 @@ const SEC1 = "I. Phân tích bài báo", SEC2 = "II. Thực nghiệm của nhóm
       "Hiệu quả phụ thuộc mô hình: mô hình nhỏ được lợi, mô hình mạnh không",
       "Kết hợp với validator không cộng dồn (Haiku: " + hk("S5b").F1.toFixed(1) + " so với " + hk("S5 ").F1.toFixed(1) + ")",
       "Ngoại tại (LangPro): prompt biết nhãn entailment +6 / +5 bài (McNemar p = 0.07 / 0.18): chưa đáng kể",
-      "Hạn chế: chỉ hai mô hình Claude 5.5; Sonnet 2 lượt; luật validator chọn trên dữ liệu đánh giá (đã kiểm tra chia đôi); chưa sửa được lỗi “sai ngữ nghĩa” (35.5 %)",
+      "Hạn chế: chỉ hai mô hình Claude 5.5; Sonnet: baseline 3 lượt nhưng align-first chỉ 2 lượt; luật validator chọn trên dữ liệu đánh giá (đã kiểm tra chia đôi); chưa sửa được lỗi “sai ngữ nghĩa” (35.5 %)",
     ], 14), 6.6, 1.85, 6.2, 4.9);
   });
 }
@@ -623,11 +768,13 @@ const SEC1 = "I. Phân tích bài báo", SEC2 = "II. Thực nghiệm của nhóm
 {
   const s = darkSlide("Kết luận: năm ý, mỗi ý một lần bấm.");
   T(s, "Kết luận và hạn chế", 0.8, 0.5, 11.7, 0.8, { fontFace: "Cambria", fontSize: 34, bold: true, color: "FFFFFF", valign: "middle" });
+  const v8 = S.imp_auth8.filter((r) => r.system.startsWith("S1 +")).map((r) => r.dF1);
+  const sn4 = impLookup("sonnet", "S4 "), hk5 = impLookup("haiku", "S5 ");
   const pts = [
     "Bài báo: LEX-NLI – tác vụ giải thích có cấu trúc; LLM tốt nhất vẫn kém người 11.8 điểm F1; KB do LLM sinh giúp LangPro nhưng nhiều quan hệ không hợp lý.",
     "Tái hiện: scorer/parse tự viết, khi chấm lại output tác giả đã lưu (8 LLM), khớp Table 2, 3, 5 (6/8 mô hình từng chữ số, 2/8 lệch ≤ 0.2); nhóm tự chạy Claude 5.5 (cùng mặt bằng); xu hướng ngoại tại tái hiện được.",
-    "Cải tiến: (1) validator + refine theo phản hồi: +3.3…+8.0 F1 trên 8 LLM (output đã lưu), Sonnet 5.5 +4.5; (2) align-first: Haiku 5.5 +2.9 (Sonnet không đổi). Ngoại tại +5/+6 bài, chưa đáng kể.",
-    "Hạn chế của tái hiện: baseline WordNet và LangPro cục bộ lệch paper (127 vs 157); Sonnet chỉ 3 lượt; mô hình khác thế hệ; một mô hình cho ngoại tại.",
+    `Cải tiến: (1) validator + refine theo phản hồi: +${Math.min(...v8).toFixed(1)}…+${Math.max(...v8).toFixed(1)} F1 trên 8 LLM của paper (output đã lưu), Sonnet 5.5 ${sg(sn4.dF1)} [${sn4.dF1_CI.replace(/[\[\]]/g, "").replace(", ", "; ")}]; (2) align-first: Haiku 5.5 ${sg(hk5.dF1)} (Sonnet không đổi). Ngoại tại +5/+6 bài, chưa đáng kể.`,
+    "Hạn chế của tái hiện: baseline WordNet/LangPro cục bộ lệch paper (127 vs 157); IAA micro-F1 cao hơn 0.6–1.2 và recall WordNet & Rules cao hơn 10 điểm chưa giải thích được; Sonnet 3 lượt (align-first: 2); mô hình khác thế hệ; ngoại tại chỉ một mô hình.",
     "Hạn chế của paper: chỉ nhãn entailment; 362 bài; tham chiếu chưa phủ hết; LEX bỏ qua cú pháp, lượng từ, đồng tham chiếu.",
   ];
   pts.forEach((t, i) => step(s, i + 1, 0, "Ý " + (i + 1), () => T(s, t, 0.8, 1.5 + i * 0.95, 11.8, 0.9, { fontSize: 17, bullet: true, color: "FFFFFF", valign: "middle" })));
@@ -635,19 +782,19 @@ const SEC1 = "I. Phân tích bài báo", SEC2 = "II. Thực nghiệm của nhóm
 }
 
 // ------------------------------------------------------------------ notes (script + click list + time estimate)
-let totalSec = 0, totalClicks = 0;
+let totalSec = 0, totalClicks = 0, optSec = 0;
 METAS.forEach((m, idx) => {
   const ks = Object.keys(m.events).map(Number).sort((a, b) => a - b);
   let appear = 0, exitOnly = 0;
   const lines = ks.map((k) => { const evs = m.events[k]; if (evs.some((e) => e.startsWith("hiện"))) appear++; else exitOnly++; return `Click ${k}: ` + evs.join(" · "); });
   const est = (ks.length ? 4 : 8) + appear * 10 + exitOnly * 2;
-  totalSec += est; totalClicks += ks.length;
-  m.raw.addNotes((m.script ? m.script + "\n\n" : "") + (lines.length ? "CÁC LẦN BẤM (Appear/Disappear):\n" + lines.join("\n") + "\n\n" : "") + `Ước lượng: ~${est} giây.`);
+  totalSec += est; totalClicks += ks.length; if (m.optional) optSec += est;
+  m.raw.addNotes((m.optional ? "[CÓ THỂ BỎ QUA NẾU THIẾU GIỜ] " : "") + (m.script ? m.script + "\n\n" : "") + (lines.length ? "CÁC LẦN BẤM (Appear/Disappear):\n" + lines.join("\n") + "\n\n" : "") + `Ước lượng: ~${est} giây.`);
 });
 
 (async () => {
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);
   if (PREVIEW === null) execFileSync("python3", ["/home/user/kpdl/slides/add_animations.py", OUT], { stdio: "inherit" });
-  console.log(`slides: ${nSlides} | clicks: ${totalClicks} | estimated talk time: ${(totalSec / 60).toFixed(1)} min | ${OUT}`);
+  console.log(`slides: ${nSlides} | clicks: ${totalClicks} | estimated talk time: ${(totalSec / 60).toFixed(1)} min (bỏ các slide dự phòng: ${((totalSec - optSec) / 60).toFixed(1)} min) | ${OUT}`);
 })();
