@@ -56,7 +56,7 @@ Trích `answer` và tập quan hệ từ văn bản thô — **không sửa ch�
 ## 7. Baseline (`lexnli/baselines.py`)
 
 * **Empty LEX:** luôn rỗng.
-* **WordNet & Rules:** spaCy lemma + POS; ứng viên là các đoạn từ (≤3 từ nội dung) chỉ xuất hiện trong P (đối số 1) / chỉ trong H (đối số 2); giữ `s_p ⊑ s_h` nếu WordNet xác nhận (bao đóng bắc cầu của hypernym, entailment, similar-to; POS chọn sense).
+* **WordNet & Rules:** spaCy lemma + POS; ứng viên là các đoạn từ chỉ xuất hiện trong P (đối số 1) / chỉ trong H (đối số 2); giữ `s_p ⊑ s_h` nếu WordNet xác nhận (bao đóng bắc cầu của hypernym, entailment, similar-to; POS chọn sense). **Paper không nêu độ dài tối đa của cụm** (chỉ nói "single- or multi-word spans"), cũng không nêu loại từ nào được xét; nhóm tự chọn: tối đa 3 từ, toàn từ nội dung, hai cụm cùng loại từ. Kiểm tra độ nhạy (`scripts/03b_baseline_sensitivity.py` → `results/baseline_sensitivity.csv`): độ dài 3 cho kết quả giống hệt độ dài 2; đổi cách đóng (chỉ hypernym; thêm entailment; thêm similar-to) hay độ dài 1–3 đều cho recall Rules 45,5–50,3, vẫn cao hơn 40,0 của paper. Với Oracle, chỉ hypernym cho F1 70,6 / recall 54,6 (gần paper: 70,5 / 54,4) nhưng EM 62,4 (paper 64,1), còn đóng đầy đủ cho EM 64,1 (khớp) nhưng F1 72,9 / recall 57,4: không biến thể nào khớp trọn số của paper, nên khoảng cách **chưa được giải thích hết**.
 * **WordNet & Oracle:** nhìn trước tham chiếu, chỉ giữ các quan hệ WordNet xác nhận → precision 100 %, recall bị chặn bởi độ phủ WordNet.
 
 ## 8. Đánh giá ngoại tại với LangPro (`lexnli/langpro.py`, `lexnli/extrinsic.py`)
