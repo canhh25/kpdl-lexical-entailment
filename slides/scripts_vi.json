@@ -51,16 +51,10 @@
  {
   "o": "Khâu một: dữ liệu.",
   "1": "362 bài, 280 từ SNLI và 82 từ SICK, kèm 1108 tập quan hệ.",
-  "2": "Mốc: người so với người đạt EM 80,9 và F1 84,9.",
-  "3": "Mỗi bài có hai người gán độc lập rồi thống nhất; 22 bài có đáp án thứ tư.",
-  "4": "Khoảng 29 phần trăm bài có đáp án rỗng, điều này quan trọng cho cách chấm."
- },
- {
-  "o": "Dự phòng: dữ liệu trong code.",
-  "1": "Một ô CSV thật: có ô trống, có NO_RELATION, có cặp field nhỏ hơn grass.",
-  "2": "parse_lex_cell đổi ô trống thành None, NO_RELATION thành tập rỗng, còn lại thành tập cặp.",
-  "3": "Ô trống nghĩa là người đó không gán bài này; NO_RELATION là đáp án hợp lệ.",
-  "4": "Kết quả là Item, dùng frozenset để băm được và không bị sửa nhầm."
+  "2": "Điểm quan trọng: mọi bài trong tập đều có nhãn gốc là entailment. Vì vậy nếu LLM trả lời non-entailment thì là sai nhãn, và bị tính là sai khi chấm.",
+  "3": "Mốc: người so với người đạt EM 80,9 và F1 84,9.",
+  "4": "Mỗi bài có hai người gán độc lập rồi thống nhất; 22 bài có đáp án thứ tư.",
+  "5": "Khoảng 29 phần trăm bài có đáp án rỗng, điều này quan trọng cho cách chấm."
  },
  {
   "o": "Khâu hai: prompt gồm bốn khối.",
@@ -73,10 +67,10 @@
  },
  {
   "o": "Theo một bài thật đi hết pipeline: bài thái cà chua, câu trả lời là của Haiku 5.5.",
-  "1": "data.py: ba người đều viết lady nhỏ hơn someone và slice nhỏ hơn cut.",
-  "2": "prompt.py ghép luật, ví dụ, hiệu chỉnh và khuôn, khoảng 6900 ký tự.",
+  "1": "Bài toán: ba người đều viết lady nhỏ hơn someone và slice nhỏ hơn cut.",
+  "2": "Prompt ghép luật, ví dụ, hiệu chỉnh và khuôn đầu ra, khoảng 6900 ký tự.",
   "3": "Một lời gọi độc lập; LLM trả entailment, lady nhỏ hơn person, slice nhỏ hơn cut.",
-  "4": "Parser đọc thành nhãn và hai cặp.",
+  "4": "Đọc câu trả lời thành nhãn và hai cặp quan hệ.",
   "5": "Chấm: đúng một, thừa một, thiếu một; EM sai vì lady person khác lady someone.",
   "6": "Lượt khác viết lady someone nên đúng hết; LLM không ổn định giữa các lượt, nên paper chạy năm lượt."
  },
@@ -87,7 +81,7 @@
   "3": "Ví dụ ẩn đi.",
   "4": "Ba: micro, cộng dồn mọi bài rồi mới tính: precision 75, recall 100, F1 85,7, EM 66,7.",
   "5": "Ví dụ ẩn đi.",
-  "6": "Bốn: trả lời non-entailment bị coi là một quan hệ giả, cộng một FP và EM sai.",
+  "6": "Bốn: vì mọi bài đều là entailment, trả lời non-entailment bị coi là một quan hệ giả, cộng một FP và EM sai.",
   "7": "Vì nếu coi là tập rỗng thì 37 phần trăm bài có đáp án rỗng được điểm tuyệt đối dù sai nhãn. Nhóm kiểm chứng cách này bằng cách chấm lại 14.480 output của tác giả."
  },
  {
@@ -109,8 +103,8 @@
   "6": "Và neutral không có nghĩa H sai, chỉ là chưa đủ căn cứ."
  },
  {
-  "o": "Dự phòng: ngoại tại trong code.",
-  "1": "Năm khâu: LLM viết, đọc câu trả lời, lọc, đổi sang CCG và Prolog, chứng minh.",
+  "o": "Dự phòng: ngoại tại, từ quan hệ đến kết luận.",
+  "1": "Năm khâu: LLM viết quan hệ, đọc câu trả lời, lọc, chuẩn bị cho LangPro, chứng minh.",
   "2": "Bộ lọc giữ quan hệ có vế trái từ P và vế phải từ H; dog nhỏ hơn animal bị bỏ vì dog không có trong P.",
   "3": "LangPro chạy tối đa 30 giây mỗi bài; lỗi được đếm riêng, không đổi thành neutral.",
   "4": "Hai khung ẩn đi.",
@@ -119,11 +113,9 @@
  },
  {
   "o": "Thực nghiệm của nhóm.",
-  "1": "Nhóm code lại theo sáu bước, từ môi trường đến ngoại tại.",
-  "2": "Mã nhóm là gói lexnli khoảng 1060 dòng tự viết; LangPro, EasyCCG, spaCy, WordNet cài cục bộ.",
-  "3": "Nói thẳng: nhóm chỉ chạy thật Haiku 5.5 và Sonnet 5.5; tám LLM của paper chỉ được chấm lại từ output tác giả.",
-  "4": "Bảng ẩn đi.",
-  "5": "Năm kịch bản S1 đến S5, kèm script tạo ra từng kết quả."
+  "1": "Nhóm chạy hai mô hình: Haiku 5.5 với năm lượt nội tại, ngoại tại trên 1000 bài và các cải tiến; Sonnet 5.5 với ba lượt nội tại và các cải tiến, không chạy ngoại tại.",
+  "2": "Tám LLM của paper không chạy lại, chỉ chấm lại output tác giả đã lưu. Hai mô hình chạy qua CLI với cùng prompt và độ đo; công cụ gồm LangPro, EasyCCG, spaCy và WordNet.",
+  "3": "Năm kịch bản S1 đến S5, kèm script tạo ra từng kết quả."
  },
  {
   "o": "Kết quả, nhóm trình bày gọn.",
@@ -162,12 +154,12 @@
   "7": "Sonnet cộng 4,4 F1, khoảng tin cậy từ 2,6 đến 6,6, hơn cách chỉ bỏ quan hệ vì giữ được recall."
  },
  {
-  "o": "Dự phòng: cải tiến trong code.",
-  "1": "validate.py: mỗi luật là một phép kiểm tra; filter_lex bỏ the lady nhỏ hơn someone vì có mạo từ.",
+  "o": "Dự phòng: ba thành phần của phần cải tiến, qua ví dụ.",
+  "1": "Validator: mỗi luật là một phép kiểm tra. Bộ lọc bỏ quan hệ the lady nhỏ hơn someone vì có mạo từ, giữ slice nhỏ hơn cut. Quan hệ vi phạm cũng được gửi lại cho LLM để sửa.",
   "2": "Ẩn.",
-  "3": "vote.py: giữ quan hệ nếu có ít nhất k chia hai cộng một phiếu.",
+  "3": "Bỏ phiếu: giữ quan hệ nếu được đa số phiếu qua các lượt.",
   "4": "Ẩn.",
-  "5": "evalx.py: bootstrap theo bài, lấy mẫu có hoàn lại, lặp 1000 lần.",
+  "5": "Bootstrap: lấy mẫu có hoàn lại theo bài, lặp 1000 lần để có khoảng tin cậy.",
   "6": "Sonnet loại trừ không nên đáng kể; Haiku chứa không nên không đáng kể."
  },
  {

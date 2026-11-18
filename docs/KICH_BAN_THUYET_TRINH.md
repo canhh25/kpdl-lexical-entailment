@@ -2,7 +2,7 @@
 
 Quy ước: đoạn đầu là lời mở slide; mỗi `[Click k]` là một lần bấm (hiện/ẩn đối tượng), kèm lời nói cho lần bấm đó. Thời lượng ước tính theo ~180 từ (âm tiết)/phút cộng 1,5 giây mỗi lần bấm; hãy tập đọc thật để đo lại.
 
-Tổng ước tính: 15.6 phút đầy đủ; 13.9 phút nếu bỏ các slide dự phòng (đánh dấu *dự phòng*).
+Tổng ước tính: 15.6 phút đầy đủ; 14.2 phút nếu bỏ các slide dự phòng (đánh dấu *dự phòng*).
 
 | # | Slide | Số click | Từ | Giây | |
 |---|---|---|---|---|---|
@@ -13,24 +13,23 @@ Tổng ước tính: 15.6 phút đầy đủ; 13.9 phút nếu bỏ các slide d
 | 5 | Phát biểu bài toán LEX-NLI | 5 | 96 | 40 |  |
 | 6 | Đóng góp chính và bố cục bài báo | 4 | 52 | 23 |  |
 | 7 | Phương pháp: một pipeline, hai cách đánh giá | 7 | 164 | 65 |  |
-| 8 | Dữ liệu: 362 bài entailment, nhiều tham chiếu LEX | 4 | 63 | 27 |  |
-| 9 | Dữ liệu trong code: từ ô CSV đến tập quan hệ (data.py) | 4 | 66 | 28 | dự phòng |
-| 10 | Prompt: quy tắc định dạng + 9 ví dụ + hiệu chỉnh độ chính xác | 6 | 67 | 31 |  |
-| 11 | Một bài đi qua toàn bộ pipeline (ví dụ thật) | 6 | 103 | 43 |  |
-| 12 | Độ đo: chấm một bài rồi cộng dồn | 7 | 136 | 56 |  |
-| 13 | Lemma hoá và baseline: hai thứ phục vụ so sánh | 6 | 117 | 48 |  |
-| 14 | LangPro và KB qua ví dụ Figure 1: chứng minh bằng phản chứng | 6 | 96 | 41 |  |
-| 15 | Ngoại tại trong code: từ quan hệ của LLM đến kết luận | 6 | 97 | 41 | dự phòng |
-| 16 | Thực nghiệm: công cụ, kịch bản và script tương ứng | 5 | 72 | 32 |  |
-| 17 | Kết quả 1: kiểm chứng cài đặt với paper (S1–S3) | 3 | 79 | 31 |  |
-| 18 | Kết quả 2: Claude 5.5 và ngoại tại (S4–S5) | 3 | 76 | 30 |  |
-| 19 | Giới hạn của thực nghiệm so với paper | 4 | 110 | 43 |  |
-| 20 | Từ lỗi đến cải tiến: chọn 2 hướng hiệu quả nhất | 4 | 54 | 24 |  |
-| 21 | Cải tiến 1: validator và refine theo phản hồi | 7 | 136 | 56 |  |
-| 22 | Cải tiến trong code: validator, bỏ phiếu và đo bằng bootstrap | 6 | 67 | 31 | dự phòng |
-| 23 | Cải tiến 2: prompt “căn chỉnh trước” (align-first) | 7 | 102 | 45 |  |
-| 24 | Mở rộng tài liệu và liên hệ với nghiên cứu của nhóm | 3 | 60 | 25 |  |
-| 25 | Kết luận và hạn chế | 6 | 105 | 44 |  |
+| 8 | Dữ liệu: 362 bài entailment, nhiều tham chiếu LEX | 5 | 94 | 39 |  |
+| 9 | Prompt: quy tắc định dạng + 9 ví dụ + hiệu chỉnh độ chính xác | 6 | 67 | 31 |  |
+| 10 | Một bài đi qua toàn bộ pipeline (ví dụ thật) | 6 | 110 | 46 |  |
+| 11 | Độ đo: chấm một bài rồi cộng dồn | 7 | 142 | 58 |  |
+| 12 | Lemma hoá và baseline: hai thứ phục vụ so sánh | 6 | 117 | 48 |  |
+| 13 | LangPro và KB qua ví dụ Figure 1: chứng minh bằng phản chứng | 6 | 96 | 41 |  |
+| 14 | Ngoại tại: từ quan hệ của LLM đến kết luận | 6 | 102 | 43 | dự phòng |
+| 15 | Thực nghiệm: hai mô hình Claude 5.5 và năm kịch bản | 3 | 88 | 34 |  |
+| 16 | Kết quả 1: kiểm chứng cài đặt với paper (S1–S3) | 3 | 79 | 31 |  |
+| 17 | Kết quả 2: Claude 5.5 và ngoại tại (S4–S5) | 3 | 76 | 30 |  |
+| 18 | Giới hạn của thực nghiệm so với paper | 4 | 110 | 43 |  |
+| 19 | Từ lỗi đến cải tiến: chọn 2 hướng hiệu quả nhất | 4 | 54 | 24 |  |
+| 20 | Cải tiến 1: validator và refine theo phản hồi | 7 | 136 | 56 |  |
+| 21 | Cải tiến: validator, bỏ phiếu và bootstrap qua ví dụ | 6 | 96 | 41 | dự phòng |
+| 22 | Cải tiến 2: prompt “căn chỉnh trước” (align-first) | 7 | 102 | 45 |  |
+| 23 | Mở rộng tài liệu và liên hệ với nghiên cứu của nhóm | 3 | 60 | 25 |  |
+| 24 | Kết luận và hạn chế | 6 | 105 | 44 |  |
 
 ## Slide 1: Trang bìa
 
@@ -165,36 +164,21 @@ Khâu một: dữ liệu.
 [Click 1: hiện: 362 bài, 1108 tập LEX]
 362 bài, 280 từ SNLI và 82 từ SICK, kèm 1108 tập quan hệ.
 
-[Click 2: hiện: IAA: người so với người]
+[Click 2: hiện: Mọi bài đều là entailment]
+Điểm quan trọng: mọi bài trong tập đều có nhãn gốc là entailment. Vì vậy nếu LLM trả lời non-entailment thì là sai nhãn, và bị tính là sai khi chấm.
+
+[Click 3: hiện: IAA: người so với người]
 Mốc: người so với người đạt EM 80,9 và F1 84,9.
 
-[Click 3: hiện: Quy trình xây dựng]
+[Click 4: hiện: Quy trình xây dựng]
 Mỗi bài có hai người gán độc lập rồi thống nhất; 22 bài có đáp án thứ tư.
 
-[Click 4: hiện: Phân bố kích thước LEX]
+[Click 5: hiện: Phân bố kích thước LEX]
 Khoảng 29 phần trăm bài có đáp án rỗng, điều này quan trọng cho cách chấm.
 
-*Ước lượng: ~27 giây.*
+*Ước lượng: ~39 giây.*
 
-## Slide 9: Dữ liệu trong code: từ ô CSV đến tập quan hệ (data.py) *(dự phòng)*
-
-Dự phòng: dữ liệu trong code.
-
-[Click 1: hiện: Ô CSV của một bài thật]
-Một ô CSV thật: có ô trống, có NO_RELATION, có cặp field nhỏ hơn grass.
-
-[Click 2: hiện: parse_lex_cell: ô thành tập]
-parse_lex_cell đổi ô trống thành None, NO_RELATION thành tập rỗng, còn lại thành tập cặp.
-
-[Click 3: hiện: Ba kiểu nội dung của một ô]
-Ô trống nghĩa là người đó không gán bài này; NO_RELATION là đáp án hợp lệ.
-
-[Click 4: hiện: Item và frozenset]
-Kết quả là Item, dùng frozenset để băm được và không bị sửa nhầm.
-
-*Ước lượng: ~28 giây.*
-
-## Slide 10: Prompt: quy tắc định dạng + 9 ví dụ + hiệu chỉnh độ chính xác
+## Slide 9: Prompt: quy tắc định dạng + 9 ví dụ + hiệu chỉnh độ chính xác
 
 Khâu hai: prompt gồm bốn khối.
 
@@ -218,31 +202,31 @@ Nhóm chép tay prompt và đối chiếu với bản tác giả, giống 129 tr
 
 *Ước lượng: ~31 giây.*
 
-## Slide 11: Một bài đi qua toàn bộ pipeline (ví dụ thật)
+## Slide 10: Một bài đi qua toàn bộ pipeline (ví dụ thật)
 
 Theo một bài thật đi hết pipeline: bài thái cà chua, câu trả lời là của Haiku 5.5.
 
-[Click 1: hiện: data.py · load_items]
-data.py: ba người đều viết lady nhỏ hơn someone và slice nhỏ hơn cut.
+[Click 1: hiện: 1. Bài toán và đáp án người]
+Bài toán: ba người đều viết lady nhỏ hơn someone và slice nhỏ hơn cut.
 
-[Click 2: hiện: prompt.py · build_prompt]
-prompt.py ghép luật, ví dụ, hiệu chỉnh và khuôn, khoảng 6900 ký tự.
+[Click 2: hiện: 2. Prompt]
+Prompt ghép luật, ví dụ, hiệu chỉnh và khuôn đầu ra, khoảng 6900 ký tự.
 
-[Click 3: hiện: llm.py · call_claude]
+[Click 3: hiện: 3. LLM trả lời]
 Một lời gọi độc lập; LLM trả entailment, lady nhỏ hơn person, slice nhỏ hơn cut.
 
-[Click 4: hiện: parse.py · parse_response]
-Parser đọc thành nhãn và hai cặp.
+[Click 4: hiện: 4. Đọc câu trả lời]
+Đọc câu trả lời thành nhãn và hai cặp quan hệ.
 
-[Click 5: hiện: scoring.py · score_item]
+[Click 5: hiện: 5. Chấm điểm]
 Chấm: đúng một, thừa một, thiếu một; EM sai vì lady person khác lady someone.
 
 [Click 6: hiện: Lượt khác của cùng bài]
 Lượt khác viết lady someone nên đúng hết; LLM không ổn định giữa các lượt, nên paper chạy năm lượt.
 
-*Ước lượng: ~43 giây.*
+*Ước lượng: ~46 giây.*
 
-## Slide 12: Độ đo: chấm một bài rồi cộng dồn
+## Slide 11: Độ đo: chấm một bài rồi cộng dồn
 
 Khâu ba: cách chấm nội tại.
 
@@ -262,14 +246,14 @@ Ba: micro, cộng dồn mọi bài rồi mới tính: precision 75, recall 100, 
 Ví dụ ẩn đi.
 
 [Click 6: hiện: Dự đoán non-entailment bị phạt · hiện: Ví dụ non-entailment]
-Bốn: trả lời non-entailment bị coi là một quan hệ giả, cộng một FP và EM sai.
+Bốn: vì mọi bài đều là entailment, trả lời non-entailment bị coi là một quan hệ giả, cộng một FP và EM sai.
 
 [Click 7: hiện: Vì sao dùng quan hệ giả]
 Vì nếu coi là tập rỗng thì 37 phần trăm bài có đáp án rỗng được điểm tuyệt đối dù sai nhãn. Nhóm kiểm chứng cách này bằng cách chấm lại 14.480 output của tác giả.
 
-*Ước lượng: ~56 giây.*
+*Ước lượng: ~58 giây.*
 
-## Slide 13: Lemma hoá và baseline: hai thứ phục vụ so sánh
+## Slide 12: Lemma hoá và baseline: hai thứ phục vụ so sánh
 
 Hai thành phần để so sánh.
 
@@ -293,7 +277,7 @@ Trên bài cà chua: Rules chỉ tìm được slice nhỏ hơn cut vì someone 
 
 *Ước lượng: ~48 giây.*
 
-## Slide 14: LangPro và KB qua ví dụ Figure 1: chứng minh bằng phản chứng
+## Slide 13: LangPro và KB qua ví dụ Figure 1: chứng minh bằng phản chứng
 
 Khâu bốn: ngoại tại, quay lại ví dụ Figure 1.
 
@@ -317,20 +301,20 @@ Và neutral không có nghĩa H sai, chỉ là chưa đủ căn cứ.
 
 *Ước lượng: ~41 giây.*
 
-## Slide 15: Ngoại tại trong code: từ quan hệ của LLM đến kết luận *(dự phòng)*
+## Slide 14: Ngoại tại: từ quan hệ của LLM đến kết luận *(dự phòng)*
 
-Dự phòng: ngoại tại trong code.
+Dự phòng: ngoại tại, từ quan hệ đến kết luận.
 
-[Click 1: hiện: Luồng code ngoại tại]
-Năm khâu: LLM viết, đọc câu trả lời, lọc, đổi sang CCG và Prolog, chứng minh.
+[Click 1: hiện: Luồng ngoại tại]
+Năm khâu: LLM viết quan hệ, đọc câu trả lời, lọc, chuẩn bị cho LangPro, chứng minh.
 
-[Click 2: hiện: filter_kb: 5 quan hệ, giữ 2]
+[Click 2: hiện: Bộ lọc: 5 quan hệ, giữ 2]
 Bộ lọc giữ quan hệ có vế trái từ P và vế phải từ H; dog nhỏ hơn animal bị bỏ vì dog không có trong P.
 
 [Click 3: hiện: EasyCCG, LangPro, kết luận]
 LangPro chạy tối đa 30 giây mỗi bài; lỗi được đếm riêng, không đổi thành neutral.
 
-[Click 4: ẩn: filter_kb: 5 quan hệ, giữ 2 · ẩn: EasyCCG, LangPro, kết luận]
+[Click 4: ẩn: Bộ lọc: 5 quan hệ, giữ 2 · ẩn: EasyCCG, LangPro, kết luận]
 Hai khung ẩn đi.
 
 [Click 5: hiện: Vòng agentic]
@@ -339,30 +323,24 @@ Vòng agentic: critic chẩn đoán, refine viết kho mới, chạy lại; bài
 [Click 6: hiện: Năm cấu hình ngoại tại]
 Từ đó có năm cấu hình, với hoặc không có WordNet.
 
-*Ước lượng: ~41 giây.*
+*Ước lượng: ~43 giây.*
 
-## Slide 16: Thực nghiệm: công cụ, kịch bản và script tương ứng
+## Slide 15: Thực nghiệm: hai mô hình Claude 5.5 và năm kịch bản
 
 Thực nghiệm của nhóm.
 
-[Click 1: hiện: Sáu bước code lại paper]
-Nhóm code lại theo sáu bước, từ môi trường đến ngoại tại.
+[Click 1: hiện: Hai mô hình đã chạy]
+Nhóm chạy hai mô hình: Haiku 5.5 với năm lượt nội tại, ngoại tại trên 1000 bài và các cải tiến; Sonnet 5.5 với ba lượt nội tại và các cải tiến, không chạy ngoại tại.
 
-[Click 2: hiện: Bảng công cụ và dữ liệu]
-Mã nhóm là gói lexnli khoảng 1060 dòng tự viết; LangPro, EasyCCG, spaCy, WordNet cài cục bộ.
+[Click 2: hiện: Cách chạy và công cụ]
+Tám LLM của paper không chạy lại, chỉ chấm lại output tác giả đã lưu. Hai mô hình chạy qua CLI với cùng prompt và độ đo; công cụ gồm LangPro, EasyCCG, spaCy và WordNet.
 
-[Click 3: hiện: Trung thực về LLM đã chạy]
-Nói thẳng: nhóm chỉ chạy thật Haiku 5.5 và Sonnet 5.5; tám LLM của paper chỉ được chấm lại từ output tác giả.
-
-[Click 4: ẩn: Bảng công cụ và dữ liệu · ẩn: Trung thực về LLM đã chạy]
-Bảng ẩn đi.
-
-[Click 5: hiện: Năm kịch bản S1–S5 và script]
+[Click 3: ẩn: Hai mô hình đã chạy · ẩn: Cách chạy và công cụ · hiện: Năm kịch bản S1–S5 và script]
 Năm kịch bản S1 đến S5, kèm script tạo ra từng kết quả.
 
-*Ước lượng: ~32 giây.*
+*Ước lượng: ~34 giây.*
 
-## Slide 17: Kết quả 1: kiểm chứng cài đặt với paper (S1–S3)
+## Slide 16: Kết quả 1: kiểm chứng cài đặt với paper (S1–S3)
 
 Kết quả, nhóm trình bày gọn.
 
@@ -377,7 +355,7 @@ S3: Empty và Oracle khớp ở EM; Rules có recall cao hơn khoảng 10 điể
 
 *Ước lượng: ~31 giây.*
 
-## Slide 18: Kết quả 2: Claude 5.5 và ngoại tại (S4–S5)
+## Slide 17: Kết quả 2: Claude 5.5 và ngoại tại (S4–S5)
 
 Hai kết quả do nhóm tự chạy.
 
@@ -392,7 +370,7 @@ Tăng 42 bài so với WordNet-only; paper là 33. Nhưng mốc của nhóm là 
 
 *Ước lượng: ~30 giây.*
 
-## Slide 19: Giới hạn của thực nghiệm so với paper
+## Slide 18: Giới hạn của thực nghiệm so với paper
 
 Giới hạn so với paper, nhóm nêu rõ.
 
@@ -410,7 +388,7 @@ Kết luận an toàn: xu hướng tái hiện được, con số tuyệt đối
 
 *Ước lượng: ~43 giây.*
 
-## Slide 20: Từ lỗi đến cải tiến: chọn 2 hướng hiệu quả nhất
+## Slide 19: Từ lỗi đến cải tiến: chọn 2 hướng hiệu quả nhất
 
 Sang cải tiến, bắt đầu từ lỗi.
 
@@ -428,7 +406,7 @@ Giữ hai hướng hiệu quả nhất: validator cùng refine, và align-first.
 
 *Ước lượng: ~24 giây.*
 
-## Slide 21: Cải tiến 1: validator và refine theo phản hồi
+## Slide 20: Cải tiến 1: validator và refine theo phản hồi
 
 Cải tiến một: validator và refine.
 
@@ -455,31 +433,31 @@ Sonnet cộng 4,4 F1, khoảng tin cậy từ 2,6 đến 6,6, hơn cách chỉ b
 
 *Ước lượng: ~56 giây.*
 
-## Slide 22: Cải tiến trong code: validator, bỏ phiếu và đo bằng bootstrap *(dự phòng)*
+## Slide 21: Cải tiến: validator, bỏ phiếu và bootstrap qua ví dụ *(dự phòng)*
 
-Dự phòng: cải tiến trong code.
+Dự phòng: ba thành phần của phần cải tiến, qua ví dụ.
 
-[Click 1: hiện: validate.py: violations và filter_lex]
-validate.py: mỗi luật là một phép kiểm tra; filter_lex bỏ the lady nhỏ hơn someone vì có mạo từ.
+[Click 1: hiện: Validator: từng luật và bộ lọc]
+Validator: mỗi luật là một phép kiểm tra. Bộ lọc bỏ quan hệ the lady nhỏ hơn someone vì có mạo từ, giữ slice nhỏ hơn cut. Quan hệ vi phạm cũng được gửi lại cho LLM để sửa.
 
-[Click 2: ẩn: validate.py: violations và filter_lex]
+[Click 2: ẩn: Validator: từng luật và bộ lọc]
 Ẩn.
 
-[Click 3: hiện: vote.py: bỏ phiếu từng quan hệ]
-vote.py: giữ quan hệ nếu có ít nhất k chia hai cộng một phiếu.
+[Click 3: hiện: Bỏ phiếu từng quan hệ]
+Bỏ phiếu: giữ quan hệ nếu được đa số phiếu qua các lượt.
 
-[Click 4: ẩn: vote.py: bỏ phiếu từng quan hệ]
+[Click 4: ẩn: Bỏ phiếu từng quan hệ]
 Ẩn.
 
-[Click 5: hiện: evalx.py: bootstrap theo bài]
-evalx.py: bootstrap theo bài, lấy mẫu có hoàn lại, lặp 1000 lần.
+[Click 5: hiện: Bootstrap theo bài]
+Bootstrap: lấy mẫu có hoàn lại theo bài, lặp 1000 lần để có khoảng tin cậy.
 
 [Click 6: hiện: Kết quả mẫu của bootstrap]
 Sonnet loại trừ không nên đáng kể; Haiku chứa không nên không đáng kể.
 
-*Ước lượng: ~31 giây.*
+*Ước lượng: ~41 giây.*
 
-## Slide 23: Cải tiến 2: prompt “căn chỉnh trước” (align-first)
+## Slide 22: Cải tiến 2: prompt “căn chỉnh trước” (align-first)
 
 Cải tiến hai: căn chỉnh trước.
 
@@ -506,7 +484,7 @@ Hiệu quả phụ thuộc mô hình, và không cộng dồn với validator. H
 
 *Ước lượng: ~45 giây.*
 
-## Slide 24: Mở rộng tài liệu và liên hệ với nghiên cứu của nhóm
+## Slide 23: Mở rộng tài liệu và liên hệ với nghiên cứu của nhóm
 
 Liên hệ.
 
@@ -521,7 +499,7 @@ Chưa tìm thấy bài nào trích dẫn bài này vì mới công bố.
 
 *Ước lượng: ~25 giây.*
 
-## Slide 25: Kết luận và hạn chế
+## Slide 24: Kết luận và hạn chế
 
 Kết luận.
 
