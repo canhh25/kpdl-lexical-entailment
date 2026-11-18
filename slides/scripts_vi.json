@@ -1,0 +1,198 @@
+[
+ {
+  "o": "Chào thầy cô và các bạn. Nhóm em là Cảnh và Phong. Hôm nay nhóm trình bày bài báo về giải thích suy diễn văn bản bằng quan hệ từ vựng: hiểu phương pháp, cài đặt lại và kiểm chứng, rồi hai cải tiến của nhóm."
+ },
+ {
+  "o": "Bắt đầu từ bối cảnh.",
+  "1": "NLI: cho tiền đề P và giả thuyết H, hỏi P có kéo theo H không.",
+  "2": "LLM làm rất tốt nhưng là hộp đen: ta không biết nó dùng kiến thức từ vựng nào, đúng hay sai.",
+  "3": "LangPro, bộ chứng minh, thì minh bạch từng bước nhưng thiếu kiến thức từ vựng.",
+  "4": "Ý tưởng của paper là phân vai: LLM đề xuất quan hệ từ vựng, LangPro suy luận và kết luận.",
+  "5": "Figure 1 của paper tóm tắt cả bài, gồm hai cách đánh giá mà lát nữa nhóm sẽ giải thích."
+ },
+ {
+  "o": "Về tác giả.",
+  "1": "Ba tác giả đầu là sinh viên Utrecht; đây là công bố đầu của họ.",
+  "2": "Tác giả liên hệ là cô Lasha Abzianidze, tác giả của LangPro, 1107 trích dẫn theo Google Scholar tháng 11 năm 2026.",
+  "3": "Bài đăng ở AKBC 2026, phát triển từ đồ án môn học, mã và dữ liệu mở trên GitHub."
+ },
+ {
+  "o": "Nhóm dùng một ví dụ duy nhất để giải thích toàn bộ trực giác.",
+  "1": "P: người trông thú giữ một con chinchilla. H: một người giữ một con vật nhỏ. Để chứng minh, máy phải biết người trông thú là người, và chinchilla là vật nhỏ.",
+  "2": "LLM biết hai điều đó nhưng không chứng minh được và có thể nói sai. LangPro chứng minh chặt chẽ nhưng nếu WordNet thiếu chinchilla thì trả neutral.",
+  "3": "Ghép lại: LLM viết hai quan hệ, LangPro nhận làm giả thiết rồi tự chứng minh.",
+  "4": "Nếu LLM viết chinchilla là xe hơi thì H không chứng minh được. Nhưng quan hệ sai cũng có thể dẫn tới chứng minh sai, nên phải đo hai thứ: quan hệ có đúng không, gọi là nội tại, và có giúp giải bài không, gọi là ngoại tại."
+ },
+ {
+  "o": "Bài toán LEX-NLI.",
+  "1": "Đầu vào là cặp P, H có nhãn entailment. Đầu ra là nhãn cùng tập quan hệ a nhỏ hơn b nhỏ nhất giải thích vì sao H suy ra từ P.",
+  "2": "Tính chất một: tối thiểu, không viết thừa; câu chỉ khác cú pháp thì tập rỗng.",
+  "3": "Hai: lemma hoá, không mạo từ, không trợ động từ.",
+  "4": "Ba: đúng hướng, vế trái cụ thể hơn vế phải, và câu phủ định đảo hướng.",
+  "5": "Bốn: định dạng cố định để chấm tự động. Bốn tính chất này chính là các luật trong prompt."
+ },
+ {
+  "o": "Ba đóng góp của paper.",
+  "1": "Một: tập kiểm thử 362 bài kèm đáp án người.",
+  "2": "Hai: đánh giá nội tại tám LLM bằng EM và F1.",
+  "3": "Ba: đánh giá ngoại tại, dùng LLM sinh kho tri thức cho LangPro trên 1000 bài SNLI.",
+  "4": "Bố cục bài đi theo đúng thứ tự đó."
+ },
+ {
+  "o": "Đây là phần trọng tâm: phương pháp.",
+  "1": "Điểm nhấn: LLM không dự đoán nhãn, không dịch sang logic; nó chỉ đề xuất tri thức từ vựng, còn LangPro quyết định tri thức đó có đủ chứng minh không.",
+  "2": "Pipeline: cặp P, H vào LLM cùng prompt chín ví dụ và sáu luật, ra nhãn và tập quan hệ.",
+  "3": "Rẽ nhánh nội tại: so quan hệ của LLM với quan hệ người viết, bằng EM và F1, trên 362 bài.",
+  "4": "Nhánh ngoại tại: đổi quan hệ thành kho cho LangPro, đếm số bài chứng minh được, trên 1000 bài SNLI; có chế độ one-shot và agentic.",
+  "5": "Tám LLM năm lượt cho nội tại; năm LLM nhỏ cho ngoại tại vì ngân sách.",
+  "6": "Sơ đồ ẩn đi.",
+  "7": "Tóm lại: nội tại hỏi có giống người không, nên cần đáp án người; ngoại tại hỏi có giúp giải bài không, nên chuẩn là LangPro. Bốn chip phía trên mỗi slide cho biết ta đang ở khâu nào."
+ },
+ {
+  "o": "Khâu một: dữ liệu.",
+  "1": "362 bài, 280 từ SNLI và 82 từ SICK, kèm 1108 tập quan hệ.",
+  "2": "Mốc: người so với người đạt EM 80,9 và F1 84,9.",
+  "3": "Mỗi bài có hai người gán độc lập rồi thống nhất; 22 bài có đáp án thứ tư.",
+  "4": "Khoảng 29 phần trăm bài có đáp án rỗng, điều này quan trọng cho cách chấm."
+ },
+ {
+  "o": "Dự phòng: dữ liệu trong code.",
+  "1": "Một ô CSV thật: có ô trống, có NO_RELATION, có cặp field nhỏ hơn grass.",
+  "2": "parse_lex_cell đổi ô trống thành None, NO_RELATION thành tập rỗng, còn lại thành tập cặp.",
+  "3": "Ô trống nghĩa là người đó không gán bài này; NO_RELATION là đáp án hợp lệ.",
+  "4": "Kết quả là Item, dùng frozenset để băm được và không bị sửa nhầm."
+ },
+ {
+  "o": "Khâu hai: prompt gồm bốn khối.",
+  "1": "Định nghĩa và sáu luật.",
+  "2": "Chín ví dụ, kèm cả đầu ra không mong muốn.",
+  "3": "Hiệu chỉnh: chỉ xuất quan hệ cần thiết.",
+  "4": "Khuôn đầu ra cố định để parser đọc được.",
+  "5": "Ablation của paper: từ 43,8 lên 69,2 F1; mỗi khối đều có ích.",
+  "6": "Nhóm chép tay prompt và đối chiếu với bản tác giả, giống 129 trên 129 dòng."
+ },
+ {
+  "o": "Theo một bài thật đi hết pipeline: bài thái cà chua, câu trả lời là của Haiku 5.5.",
+  "1": "data.py: ba người đều viết lady nhỏ hơn someone và slice nhỏ hơn cut.",
+  "2": "prompt.py ghép luật, ví dụ, hiệu chỉnh và khuôn, khoảng 6900 ký tự.",
+  "3": "Một lời gọi độc lập; LLM trả entailment, lady nhỏ hơn person, slice nhỏ hơn cut.",
+  "4": "Parser đọc thành nhãn và hai cặp.",
+  "5": "Chấm: đúng một, thừa một, thiếu một; EM sai vì lady person khác lady someone.",
+  "6": "Lượt khác viết lady someone nên đúng hết; LLM không ổn định giữa các lượt, nên paper chạy năm lượt."
+ },
+ {
+  "o": "Khâu ba: cách chấm nội tại.",
+  "1": "Một: so với mọi đáp án, lấy đáp án khớp nhất. LLM viết hai quan hệ: so Ettore thì thừa một, F1 0,67; so Stefan thì đúng hết, F1 bằng một. Chọn Stefan, EM đúng.",
+  "2": "Hai: TP là đúng, FP là thừa, FN là thiếu, EM là bằng hệt một đáp án.",
+  "3": "Ví dụ ẩn đi.",
+  "4": "Ba: micro, cộng dồn mọi bài rồi mới tính: precision 75, recall 100, F1 85,7, EM 66,7.",
+  "5": "Ví dụ ẩn đi.",
+  "6": "Bốn: trả lời non-entailment bị coi là một quan hệ giả, cộng một FP và EM sai.",
+  "7": "Vì nếu coi là tập rỗng thì 37 phần trăm bài có đáp án rỗng được điểm tuyệt đối dù sai nhãn. Nhóm kiểm chứng cách này bằng cách chấm lại 14.480 output của tác giả."
+ },
+ {
+  "o": "Hai thành phần để so sánh.",
+  "1": "Lemma hoá đưa từ về dạng gốc để không phạt LLM vì khác dạng từ.",
+  "2": "Năm bước: gán loại từ, tìm cụm trong P và H, kiểm tra loại từ, giữ nguyên nếu không đủ căn cứ, rồi lemma từng từ.",
+  "3": "Sơ đồ ẩn đi.",
+  "4": "Baseline là hệ đơn giản làm mốc: không cần LLM thì đạt đến đâu.",
+  "5": "Ba baseline: Empty luôn trả rỗng; Rules tìm cụm chỉ có ở P hoặc H rồi giữ nếu WordNet xác nhận; Oracle nhìn trước đáp án, là trần của WordNet.",
+  "6": "Trên bài cà chua: Rules chỉ tìm được slice nhỏ hơn cut vì someone là đại từ; Oracle tìm được cả hai."
+ },
+ {
+  "o": "Khâu bốn: ngoại tại, quay lại ví dụ Figure 1.",
+  "1": "KB là kho quan hệ LangPro tin, dạng isa_wn a, b nghĩa là a là một loại b.",
+  "2": "LangPro chứng minh bằng phản chứng: giả sử P đúng và H sai.",
+  "3": "Dùng KB suy ra: có người giữ một con vật nhỏ.",
+  "4": "Mâu thuẫn với H sai ở mọi nhánh, tableau đóng, kết luận entailment; nhánh mở thì neutral.",
+  "5": "Kết quả chạy thật: chỉ khi đủ cả hai quan hệ mới ra entailment.",
+  "6": "Và neutral không có nghĩa H sai, chỉ là chưa đủ căn cứ."
+ },
+ {
+  "o": "Dự phòng: ngoại tại trong code.",
+  "1": "Năm khâu: LLM viết, đọc câu trả lời, lọc, đổi sang CCG và Prolog, chứng minh.",
+  "2": "Bộ lọc giữ quan hệ có vế trái từ P và vế phải từ H; dog nhỏ hơn animal bị bỏ vì dog không có trong P.",
+  "3": "LangPro chạy tối đa 30 giây mỗi bài; lỗi được đếm riêng, không đổi thành neutral.",
+  "4": "Hai khung ẩn đi.",
+  "5": "Vòng agentic: critic chẩn đoán, refine viết kho mới, chạy lại; bài đã chứng minh giữ nguyên.",
+  "6": "Từ đó có năm cấu hình, với hoặc không có WordNet."
+ },
+ {
+  "o": "Thực nghiệm của nhóm.",
+  "1": "Nhóm code lại theo sáu bước, từ môi trường đến ngoại tại.",
+  "2": "Mã nhóm là gói lexnli khoảng 1060 dòng tự viết; LangPro, EasyCCG, spaCy, WordNet cài cục bộ.",
+  "3": "Nói thẳng: nhóm chỉ chạy thật Haiku 5.5 và Sonnet 5.5; tám LLM của paper chỉ được chấm lại từ output tác giả.",
+  "4": "Bảng ẩn đi.",
+  "5": "Năm kịch bản S1 đến S5, kèm script tạo ra từng kết quả."
+ },
+ {
+  "o": "Kết quả, nhóm trình bày gọn.",
+  "1": "S1: thống kê dữ liệu khớp tuyệt đối. Độ đồng thuận: EM lệch không quá 0,4, nhưng F1 cao hơn 0,6 đến 1,2, chưa rõ nguyên nhân.",
+  "2": "S2: chấm lại 14.480 output của tác giả, sáu trên tám mô hình khớp từng chữ số, hai còn lại lệch không quá 0,2. Bộ chấm đúng.",
+  "3": "S3: Empty và Oracle khớp ở EM; Rules có recall cao hơn khoảng 10 điểm, chưa giải thích được."
+ },
+ {
+  "o": "Hai kết quả do nhóm tự chạy.",
+  "1": "S4: Sonnet 5.5 đạt EM 61,6, cao hơn Sonnet 4.5 trong paper 3,4 điểm; Haiku 5.5 trả non-entailment 23 phần trăm số bài nên bị phạt nặng.",
+  "2": "S5: số bài chứng minh được trên 1000 bài, cùng xu hướng với paper.",
+  "3": "Tăng 42 bài so với WordNet-only; paper là 33. Nhưng mốc của nhóm là 127 so với 157, nên ta so mức tăng, không so điểm tuyệt đối."
+ },
+ {
+  "o": "Giới hạn so với paper, nhóm nêu rõ.",
+  "1": "Chỉ hai mô hình Claude 5.5 với ba đến năm lượt, so với tám LLM năm lượt. Ngoại tại chỉ một mô hình, và mốc 127 so với 157 chưa giải thích được.",
+  "2": "Chênh lệch nhỏ ở độ đồng thuận và recall của Rules chưa giải thích được; chạy qua CLI nên không đặt được temperature và seed.",
+  "3": "Ở cải tiến: Sonnet align-first hai lượt so với ba lượt baseline; luật validator chọn trên dữ liệu đánh giá dù đã kiểm tra chia đôi.",
+  "4": "Kết luận an toàn: xu hướng tái hiện được, con số tuyệt đối thì không so trực tiếp."
+ },
+ {
+  "o": "Sang cải tiến, bắt đầu từ lỗi.",
+  "1": "Quan hệ sai nhiều nhất là thừa hoặc sai ngữ nghĩa, rồi thừa khi đáp án rỗng, rồi bỏ tính từ.",
+  "2": "Hai loại sau kiểm tra được bằng luật.",
+  "3": "Nhóm thử bốn hướng và đo ΔF1.",
+  "4": "Giữ hai hướng hiệu quả nhất: validator cùng refine, và align-first."
+ },
+ {
+  "o": "Cải tiến một: validator và refine.",
+  "1": "Validator có bảy luật, chỉ ép năm luật; hai luật còn lại gắn cờ sai quá nhiều quan hệ đúng của người.",
+  "2": "Quy tắc chọn luật đặt trước khi đo: chỉ ép luật gắn cờ không quá 3,5 phần trăm quan hệ vàng.",
+  "3": "Cơ chế ẩn đi.",
+  "4": "Trên tám LLM của paper, ΔF1 từ cộng 3,3 đến cộng 8,0; Sonnet 5.5 cộng 3,6; Haiku gần như không đổi vì ít vi phạm. Kiểm tra chia đôi: 19 trên 20 phép đo dương.",
+  "5": "Biểu đồ ẩn đi.",
+  "6": "Refine: gửi lại cho LLM đúng quan hệ nào vi phạm luật nào để sửa một vòng; phản hồi do công cụ tạo.",
+  "7": "Sonnet cộng 4,4 F1, khoảng tin cậy từ 2,6 đến 6,6, hơn cách chỉ bỏ quan hệ vì giữ được recall."
+ },
+ {
+  "o": "Dự phòng: cải tiến trong code.",
+  "1": "validate.py: mỗi luật là một phép kiểm tra; filter_lex bỏ the lady nhỏ hơn someone vì có mạo từ.",
+  "2": "Ẩn.",
+  "3": "vote.py: giữ quan hệ nếu có ít nhất k chia hai cộng một phiếu.",
+  "4": "Ẩn.",
+  "5": "evalx.py: bootstrap theo bài, lấy mẫu có hoàn lại, lặp 1000 lần.",
+  "6": "Sonnet loại trừ không nên đáng kể; Haiku chứa không nên không đáng kể."
+ },
+ {
+  "o": "Cải tiến hai: căn chỉnh trước.",
+  "1": "Trước: prompt của paper chỉ có answer và relations.",
+  "2": "Sau: thêm một dòng alignment ghép cụm trong P với cụm trong H trước khi viết quan hệ.",
+  "3": "Thay đổi chỉ là một câu cuối prompt.",
+  "4": "Vì lỗi hàng đầu là chọn sai cụm; Noble và cộng sự 2025 cũng cho thấy biểu diễn trung gian giúp ích.",
+  "5": "Ẩn.",
+  "6": "Haiku cộng 2,9 F1, khoảng tin cậy từ 0,9 đến 4,6; Sonnet không đáng kể.",
+  "7": "Hiệu quả phụ thuộc mô hình, và không cộng dồn với validator. Hạn chế: hai mô hình, Sonnet hai lượt so với ba."
+ },
+ {
+  "o": "Liên hệ.",
+  "1": "Gần nhất là Noble và cộng sự, LLM cấp tri thức cho prover; cải tiến của nhóm dựa trên CRITIC, Self-Refine và Noble.",
+  "2": "Liên hệ nghiên cứu nhóm: khai phá tri thức từ LLM, giải thích được, thiết kế độ đo, chất lượng dữ liệu.",
+  "3": "Chưa tìm thấy bài nào trích dẫn bài này vì mới công bố."
+ },
+ {
+  "o": "Kết luận.",
+  "1": "LLM tốt nhất vẫn kém người gần 12 điểm F1; kho quan hệ do LLM sinh giúp LangPro nhưng nhiều quan hệ chưa hợp lý.",
+  "2": "Bộ chấm của nhóm khớp Table 2, 3, 5; xu hướng ngoại tại tái hiện được.",
+  "3": "Validator và refine cộng 3,3 đến 8,0 F1 trên tám LLM của paper; align-first giúp Haiku cộng 2,9.",
+  "4": "Hạn chế của tái hiện: mốc 127 so với 157 chưa giải thích được; ngoại tại chỉ một mô hình.",
+  "5": "Hạn chế của paper: chỉ entailment, 362 bài, LEX bỏ qua cú pháp và lượng từ.",
+  "6": "Xin cảm ơn, nhóm xin nhận câu hỏi."
+ }
+]
