@@ -105,16 +105,9 @@
   "3": "Năm kịch bản S1 đến S5, kèm script tạo ra từng kết quả."
  },
  {
-  "o": "Kết quả, nhóm trình bày gọn.",
-  "1": "S1: thống kê dữ liệu khớp tuyệt đối. Độ đồng thuận: EM lệch không quá 0,4, nhưng F1 cao hơn 0,6 đến 1,2, chưa rõ nguyên nhân.",
-  "2": "S2: chấm lại 14.480 output của tác giả, sáu trên tám mô hình khớp từng chữ số, hai còn lại lệch không quá 0,2. Bộ chấm đúng.",
-  "3": "S3: Empty và Oracle khớp ở EM; Rules có recall cao hơn khoảng 10 điểm, chưa giải thích được."
- },
- {
-  "o": "Hai kết quả do nhóm tự chạy.",
-  "1": "S4: Sonnet 5.5 đạt EM 61,6, cao hơn Sonnet 4.5 trong paper 3,4 điểm; Haiku 5.5 trả non-entailment 23 phần trăm số bài nên bị phạt nặng.",
-  "2": "S5: số bài chứng minh được trên 1000 bài, cùng xu hướng với paper.",
-  "3": "Tăng 42 bài so với WordNet-only; paper là 33. Nhưng mốc của nhóm là 127 so với 157, nên ta so mức tăng, không so điểm tuyệt đối."
+  "o": "Kết quả, nhóm trình bày gọn, mỗi nhánh một lần bấm.",
+  "1": "Nội tại: thống kê dữ liệu khớp tuyệt đối. Chấm lại tám LLM của tác giả, sáu trên tám khớp từng chữ số, hai còn lại lệch không quá 0,2, nên bộ chấm đúng. Baseline: Oracle khớp EM, nhưng recall của Rules cao hơn khoảng 10 điểm, chưa giải thích được. Với mô hình mới, Sonnet 5.5 đạt EM 61,6, cao hơn Sonnet 4.5 trong paper; Haiku 5.5 trả non-entailment 23 phần trăm số bài nên bị phạt nặng.",
+  "2": "Ngoại tại: cùng xu hướng với paper, có LLM hơn không, agentic hơn một lượt, thêm WordNet hơn không thêm. Tăng 42 bài so với WordNet-only, paper là 33. Nhưng mốc của nhóm là 127 so với 157, nên ta so mức tăng, không so điểm tuyệt đối."
  },
  {
   "o": "Giới hạn so với paper, nhóm nêu rõ.",

@@ -2,7 +2,7 @@
 
 Quy ước: đoạn đầu là lời mở slide; mỗi `[Click k]` là một lần bấm (hiện/ẩn đối tượng), kèm lời nói cho lần bấm đó. Thời lượng ước tính theo ~180 từ (âm tiết)/phút cộng 1,5 giây mỗi lần bấm; hãy tập đọc thật để đo lại.
 
-Tổng ước tính: 15.4 phút đầy đủ; 14.0 phút nếu bỏ các slide dự phòng (đánh dấu *dự phòng*).
+Tổng ước tính: 15.2 phút đầy đủ; 13.8 phút nếu bỏ các slide dự phòng (đánh dấu *dự phòng*).
 
 | # | Slide | Số click | Từ | Giây | |
 |---|---|---|---|---|---|
@@ -20,15 +20,14 @@ Tổng ước tính: 15.4 phút đầy đủ; 14.0 phút nếu bỏ các slide d
 | 12 | LangPro và KB qua ví dụ Figure 1: chứng minh bằng phản chứng | 6 | 96 | 41 |  |
 | 13 | Ngoại tại: từ quan hệ của LLM đến kết luận | 6 | 109 | 45 | dự phòng |
 | 14 | Thực nghiệm: hai mô hình Claude 5.5 và năm kịch bản | 3 | 88 | 34 |  |
-| 15 | Kết quả 1: kiểm chứng cài đặt với paper (S1–S3) | 3 | 79 | 31 |  |
-| 16 | Kết quả 2: Claude 5.5 và ngoại tại (S4–S5) | 3 | 76 | 30 |  |
-| 17 | Giới hạn của thực nghiệm so với paper | 4 | 110 | 43 |  |
-| 18 | Từ lỗi đến cải tiến: chọn 2 hướng hiệu quả nhất | 4 | 54 | 24 |  |
-| 19 | Cải tiến 1: validator và refine theo phản hồi | 7 | 136 | 56 |  |
-| 20 | Cải tiến: validator, bỏ phiếu và bootstrap qua ví dụ | 6 | 96 | 41 | dự phòng |
-| 21 | Cải tiến 2: prompt “căn chỉnh trước” (align-first) | 7 | 102 | 45 |  |
-| 22 | Mở rộng tài liệu và liên hệ với nghiên cứu của nhóm | 3 | 60 | 25 |  |
-| 23 | Kết luận và hạn chế | 6 | 105 | 44 |  |
+| 15 | Kết quả: nội tại và ngoại tại | 2 | 138 | 49 |  |
+| 16 | Giới hạn của thực nghiệm so với paper | 4 | 110 | 43 |  |
+| 17 | Từ lỗi đến cải tiến: chọn 2 hướng hiệu quả nhất | 4 | 54 | 24 |  |
+| 18 | Cải tiến 1: validator và refine theo phản hồi | 7 | 136 | 56 |  |
+| 19 | Cải tiến: validator, bỏ phiếu và bootstrap qua ví dụ | 6 | 96 | 41 | dự phòng |
+| 20 | Cải tiến 2: prompt “căn chỉnh trước” (align-first) | 7 | 102 | 45 |  |
+| 21 | Mở rộng tài liệu và liên hệ với nghiên cứu của nhóm | 3 | 60 | 25 |  |
+| 22 | Kết luận và hạn chế | 6 | 105 | 44 |  |
 
 ## Slide 1: Trang bìa
 
@@ -303,37 +302,19 @@ Năm kịch bản S1 đến S5, kèm script tạo ra từng kết quả.
 
 *Ước lượng: ~34 giây.*
 
-## Slide 15: Kết quả 1: kiểm chứng cài đặt với paper (S1–S3)
+## Slide 15: Kết quả: nội tại và ngoại tại
 
-Kết quả, nhóm trình bày gọn.
+Kết quả, nhóm trình bày gọn, mỗi nhánh một lần bấm.
 
-[Click 1: hiện: S1: khớp Table 2 (thống kê, IAA) · hiện: S1: nhận xét]
-S1: thống kê dữ liệu khớp tuyệt đối. Độ đồng thuận: EM lệch không quá 0,4, nhưng F1 cao hơn 0,6 đến 1,2, chưa rõ nguyên nhân.
+[Click 1: hiện: Kết quả nội tại]
+Nội tại: thống kê dữ liệu khớp tuyệt đối. Chấm lại tám LLM của tác giả, sáu trên tám khớp từng chữ số, hai còn lại lệch không quá 0,2, nên bộ chấm đúng. Baseline: Oracle khớp EM, nhưng recall của Rules cao hơn khoảng 10 điểm, chưa giải thích được. Với mô hình mới, Sonnet 5.5 đạt EM 61,6, cao hơn Sonnet 4.5 trong paper; Haiku 5.5 trả non-entailment 23 phần trăm số bài nên bị phạt nặng.
 
-[Click 2: ẩn: S1: khớp Table 2 (thống kê, IAA) · ẩn: S1: nhận xét · hiện: S2: chấm lại 14.480 câu trả lời]
-S2: chấm lại 14.480 output của tác giả, sáu trên tám mô hình khớp từng chữ số, hai còn lại lệch không quá 0,2. Bộ chấm đúng.
+[Click 2: ẩn: Kết quả nội tại · hiện: Kết quả ngoại tại]
+Ngoại tại: cùng xu hướng với paper, có LLM hơn không, agentic hơn một lượt, thêm WordNet hơn không thêm. Tăng 42 bài so với WordNet-only, paper là 33. Nhưng mốc của nhóm là 127 so với 157, nên ta so mức tăng, không so điểm tuyệt đối.
 
-[Click 3: ẩn: S2: chấm lại 14.480 câu trả lời · hiện: S3: baseline so với paper]
-S3: Empty và Oracle khớp ở EM; Rules có recall cao hơn khoảng 10 điểm, chưa giải thích được.
+*Ước lượng: ~49 giây.*
 
-*Ước lượng: ~31 giây.*
-
-## Slide 16: Kết quả 2: Claude 5.5 và ngoại tại (S4–S5)
-
-Hai kết quả do nhóm tự chạy.
-
-[Click 1: hiện: S4: bảng Claude 5.5 so với paper · hiện: S4: nhận xét]
-S4: Sonnet 5.5 đạt EM 61,6, cao hơn Sonnet 4.5 trong paper 3,4 điểm; Haiku 5.5 trả non-entailment 23 phần trăm số bài nên bị phạt nặng.
-
-[Click 2: ẩn: S4: bảng Claude 5.5 so với paper · ẩn: S4: nhận xét · hiện: S5: số bài chứng minh được]
-S5: số bài chứng minh được trên 1000 bài, cùng xu hướng với paper.
-
-[Click 3: hiện: S5: +42 bài và xu hướng · hiện: Vì sao số tuyệt đối thấp hơn paper]
-Tăng 42 bài so với WordNet-only; paper là 33. Nhưng mốc của nhóm là 127 so với 157, nên ta so mức tăng, không so điểm tuyệt đối.
-
-*Ước lượng: ~30 giây.*
-
-## Slide 17: Giới hạn của thực nghiệm so với paper
+## Slide 16: Giới hạn của thực nghiệm so với paper
 
 Giới hạn so với paper, nhóm nêu rõ.
 
@@ -351,7 +332,7 @@ Kết luận an toàn: xu hướng tái hiện được, con số tuyệt đối
 
 *Ước lượng: ~43 giây.*
 
-## Slide 18: Từ lỗi đến cải tiến: chọn 2 hướng hiệu quả nhất
+## Slide 17: Từ lỗi đến cải tiến: chọn 2 hướng hiệu quả nhất
 
 Sang cải tiến, bắt đầu từ lỗi.
 
@@ -369,7 +350,7 @@ Giữ hai hướng hiệu quả nhất: validator cùng refine, và align-first.
 
 *Ước lượng: ~24 giây.*
 
-## Slide 19: Cải tiến 1: validator và refine theo phản hồi
+## Slide 18: Cải tiến 1: validator và refine theo phản hồi
 
 Cải tiến một: validator và refine.
 
@@ -396,7 +377,7 @@ Sonnet cộng 4,4 F1, khoảng tin cậy từ 2,6 đến 6,6, hơn cách chỉ b
 
 *Ước lượng: ~56 giây.*
 
-## Slide 20: Cải tiến: validator, bỏ phiếu và bootstrap qua ví dụ *(dự phòng)*
+## Slide 19: Cải tiến: validator, bỏ phiếu và bootstrap qua ví dụ *(dự phòng)*
 
 Dự phòng: ba thành phần của phần cải tiến, qua ví dụ.
 
@@ -420,7 +401,7 @@ Sonnet loại trừ không nên đáng kể; Haiku chứa không nên không đ�
 
 *Ước lượng: ~41 giây.*
 
-## Slide 21: Cải tiến 2: prompt “căn chỉnh trước” (align-first)
+## Slide 20: Cải tiến 2: prompt “căn chỉnh trước” (align-first)
 
 Cải tiến hai: căn chỉnh trước.
 
@@ -447,7 +428,7 @@ Hiệu quả phụ thuộc mô hình, và không cộng dồn với validator. H
 
 *Ước lượng: ~45 giây.*
 
-## Slide 22: Mở rộng tài liệu và liên hệ với nghiên cứu của nhóm
+## Slide 21: Mở rộng tài liệu và liên hệ với nghiên cứu của nhóm
 
 Liên hệ.
 
@@ -462,7 +443,7 @@ Chưa tìm thấy bài nào trích dẫn bài này vì mới công bố.
 
 *Ước lượng: ~25 giây.*
 
-## Slide 23: Kết luận và hạn chế
+## Slide 22: Kết luận và hạn chế
 
 Kết luận.
 

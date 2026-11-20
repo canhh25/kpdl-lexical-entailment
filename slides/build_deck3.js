@@ -492,77 +492,36 @@ const SEC1 = "I. Trực giác và bài toán", SEC2 = "II. Dữ liệu, prompt v
   });
 }
 
-// ================================================================== 13. S1-S3: replication checks
-{
-  const t2 = S.table2.stats, ia = S.table2.iaa;
-  const s = slide("Kết quả 1: kiểm chứng cài đặt với paper (S1–S3)", SEC4, "S1 (Table 2) → biến mất → S2 (Table 3) → biến mất → S3 (baseline).");
-  const hdr = (t) => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: HEX.ink }, fontFace: "Calibri", fontSize: 13, align: "center", valign: "middle" } });
-  const cell = (t, o) => ({ text: String(t), options: Object.assign({ fontFace: "Calibri", fontSize: 13, color: HEX.ink, align: "center", valign: "middle" }, o || {}) });
-  step(s, 1, 2, "S1: khớp Table 2 (thống kê, IAA)", () => {
-    const stats = [["Tổng số bài", 362, t2.total_problems], ["SNLI / SICK", "280 / 82", t2.snli + " / " + t2.sick], ["Bài có LEX duy nhất", 223, 223], ["Bài có LEX thứ 4", 22, t2.alt_lex_problems], ["Tổng số LEX", 1108, t2.total_lex], ["Kích thước 0/1/2/3+ (%)", "29/51/14/6", [t2.size0_pct, t2.size1_pct, t2.size2_pct, t2.size3plus_pct].map((v) => Math.round(v)).join("/")]];
-    H(s, "S1 · Thống kê dữ liệu", 0.6, 1.35, 6);
-    s.addTable([[hdr("Chỉ số"), hdr("Paper"), hdr("Nhóm")]].concat(stats.map((r, i) => [cell(r[0], { align: "left", fill: { color: i % 2 ? "FFFFFF" : HEX.mist } }), cell(r[1], { fill: { color: i % 2 ? "FFFFFF" : HEX.mist } }), cell(r[2], { bold: true, color: HEX.teal, fill: { color: i % 2 ? "FFFFFF" : HEX.mist } })])),
-      { x: 0.6, y: 1.85, w: 5.9, colW: [2.9, 1.5, 1.5], rowH: 0.5, border: { type: "solid", pt: 0.5, color: HEX.line } });
-    H(s, "Annotator vs rest (EM / micro-F1, %)", 6.9, 1.35, 6);
-    const names = { Ettore: "Annotator-1", Jorryt: "Annotator-2", Lasha: "Annotator-3", Stefan: "Annotator-4" };
-    s.addTable([[hdr("Người gán"), hdr("n"), hdr("EM paper"), hdr("EM nhóm"), hdr("F1 paper"), hdr("F1 nhóm")]].concat(ia.map((r, i) => {
-      const f = { fill: { color: i % 2 ? "FFFFFF" : HEX.mist } };
-      return [cell(names[r.annotator], Object.assign({ align: "left" }, f)), cell(r.n, f), cell(f1(r.paper_EM), f), cell(f1(r.EM), Object.assign({ bold: true, color: HEX.teal }, f)), cell(f1(r.paper_microF1), f), cell(f1(r.microF1), Object.assign({ bold: true, color: HEX.teal }, f))];
-    })), { x: 6.9, y: 1.85, w: 5.85, colW: [1.55, 0.6, 0.9, 0.9, 0.95, 0.95], rowH: 0.55, border: { type: "solid", pt: 0.5, color: HEX.line } });
-  });
-  step(s, 1, 2, "S1: nhận xét", () => {
-    T(s, "Thống kê dữ liệu khớp tuyệt đối. IAA: EM lệch ≤ 0.4 điểm nhưng micro-F1 của nhóm cao hơn 0.6–1.2 điểm. Giới hạn của tái hiện: chưa xác định được nguyên nhân (giả thuyết chưa kiểm chứng: luật chọn tham chiếu khi hoà, phiên bản annotation).", 6.9, 4.9, 5.85, 1.5, { fontSize: 13, color: HEX.mid });
-    T(s, "Phát hiện nhỏ: tập 362 bài có 2 bài gán nhãn gốc không phải entailment (1 contradiction, 1 neutral).", 0.6, 5.6, 5.9, 0.9, { fontSize: 13, color: C.text2 });
-  });
-  const labels = S.t3.map((r) => short[r.model]);
-  step(s, 2, 3, "S2: chấm lại 14.480 câu trả lời", () => {
-    s.addChart(pres.charts.BAR, [{ name: "Paper (Table 3)", labels, values: S.t3.map((r) => r.paper_F1) }, { name: "Nhóm chấm lại output của tác giả", labels, values: S.t3.map((r) => Math.round(r.F1 * 10) / 10) }], {
-      ...chartBase, x: 0.6, y: 1.35, w: 8.2, h: 5.4, barDir: "col", chartColors: [HEX.grey, HEX.teal], title: "S2 · micro-F1 raw (%): 8 LLM do TÁC GIẢ chạy, nhóm chỉ chấm lại", titleFontSize: 14,
-      showLegend: true, legendPos: "b", legendFontSize: 12, legendFontFace: "Calibri", legendColor: HEX.mid, valAxisMinVal: 0, valAxisMaxVal: 90 });
-    stat(s, 9.1, 1.45, 3.7, "6 / 8", "mô hình mà scorer của nhóm ra đúng Table 3 từng chữ số (chấm lại output của tác giả); 2 còn lại lệch ≤ 0.2", HEX.teal);
-    T(s, bulletsArr(["Cả 8 mô hình do tác giả chạy: nhóm không chạy lại, chỉ chấm lại 14.480 câu trả lời đã lưu", "Sonnet 4.5 và GPT-5.4 mini: lệch ≤ 0.2 điểm (ca biên của parser/làm tròn)", "Table 5 (loại bài non-entailment): khớp ≤ 0.2 điểm", "Bỏ nhãn: kết quả trùng REPORT.md của tác giả (≤ 0.2) → xác nhận cách phạt non-entailment"], 13), 9.1, 3.05, 3.7, 3.7);
-  });
-  step(s, 3, 0, "S3: baseline so với paper", () => {
-    const rows = [[hdr("Hệ thống"), hdr("EM paper"), hdr("EM nhóm"), hdr("F1 paper"), hdr("F1 nhóm"), hdr("P paper | nhóm"), hdr("R paper | nhóm")]];
-    S.base.forEach((r, i) => { const f = { fill: { color: i % 2 ? "FFFFFF" : HEX.mist } }; rows.push([cell(r.system, Object.assign({ align: "left", bold: true }, f)), cell(f1(r.paper_EM), f), cell(f1(r.EM), Object.assign({ bold: true, color: HEX.teal }, f)), cell(f1(r.paper_F1), f), cell(f1(r.F1), Object.assign({ bold: true, color: HEX.teal }, f)), cell(f1(r.paper_P) + " | " + f1(r.P), f), cell(f1(r.paper_R) + " | " + f1(r.R), f)]); });
-    H(s, "S3 · Baseline", 0.6, 1.35, 6);
-    s.addTable(rows, { x: 0.6, y: 1.85, w: 12.15, colW: [2.6, 1.3, 1.3, 1.3, 1.3, 2.2, 2.15], rowH: 0.6, border: { type: "solid", pt: 0.5, color: HEX.line } });
-    card(s, 0.6, 4.5, 12.15, 2.2);
-    T(s, bulletsArr(["Empty LEX: 37.0 % bài có tham chiếu rỗng – khớp tuyệt đối.", "WordNet & Oracle: EM khớp 64.1; recall 57.4 vs 54.4 – ~57 % quan hệ vàng có trong WordNet.", "WordNet & Rules: precision gần (69.0 vs 70.2), recall cao hơn 10 điểm. Paper không nêu độ dài tối đa của cụm, loại từ được xét, cách ghép loại từ → nhóm tự chọn (3 từ).", "Giới hạn của tái hiện: chênh lệch recall (+10) chưa giải thích được. Thử đổi cách đóng WordNet và độ dài cụm (1–3 từ): recall Rules vẫn 45.5–50.3 (> 40.0); Oracle chỉ hypernym: F1 70.6, R 54.6 (gần paper) nhưng EM 62.4 (paper 64.1)."], 13), 0.85, 4.55, 11.7, 2.1, { valign: "middle" });
-  });
-}
-
-// ================================================================== 14. S4 + S5
+// ================================================================== 13+14. Results (merged): intrinsic in one click, extrinsic in one click
 {
   const cl = Object.fromEntries(S.claude.map((r) => [r.model, r]));
   const hk = cl["claude-haiku-5-5"], sn = cl["claude-sonnet-5-5"];
-  const e = S.ext, wn = S.wn_only.proved;
-  const s = slide("Kết quả 2: Claude 5.5 và ngoại tại (S4–S5)", SEC4, "S4 (nội tại với Claude 5.5) → biến mất → S5 (ngoại tại với LangPro).");
-  step(s, 1, 2, "S4: bảng Claude 5.5 so với paper", () => {
-    const hi = { bold: true, color: HEX.teal };
-    table(s, [["Mô hình (số lượt)", "EM", "micro-F1", "P", "R", "% non-entail.", "F1 Table 5-view"],
-      ["Sonnet 4.5 – paper (5)", "58.2", "73.1", "64.5", "84.2", "8.3", "76.9"],
-      ["Sonnet 5.5 – nhóm (" + sn.runs + ")", { text: f1(sn.EM), options: hi }, { text: f1(sn.F1), options: hi }, f1(sn.P), f1(sn.R), f1(sn.non_ent), f1(sn.t5_F1)],
-      ["Haiku 4.5 – paper (5)", "50.6", "67.2", "57.1", "81.8", "10.8", "72.1"],
-      ["Haiku 5.5 – nhóm (" + hk.runs + ")", { text: f1(hk.EM), options: hi }, { text: f1(hk.F1), options: hi }, f1(hk.P), f1(hk.R), f1(hk.non_ent), f1(hk.t5_F1)]],
-      0.6, 1.4, [3.1, 1.2, 1.5, 1.2, 1.2, 1.95, 2.0], { rowH: 0.6, fs: 14, boldFirstCol: true });
+  const t2 = S.table2.stats, e = S.ext, wn = S.wn_only.proved;
+  const bo = S.base.find((r) => r.system.includes("Oracle")), br = S.base.find((r) => r.system.includes("Rules"));
+  const s = slide("Kết quả: nội tại và ngoại tại", SEC4, "Mỗi nhánh một lần bấm: nội tại (bảng) rồi ngoại tại (biểu đồ).");
+  const ok = { text: "khớp", options: { bold: true, color: HEX.teal } };
+  step(s, 1, 2, "Kết quả nội tại", () => {
+    H(s, "Nội tại: so với paper", 0.6, 1.3, 8, HEX.teal);
+    table(s, [
+      ["Kiểm tra", "Paper", "Nhóm", "Nhận xét"],
+      ["Thống kê dữ liệu (Table 2)", "362 bài · 1108 LEX", t2.total_problems + " bài · " + t2.total_lex + " LEX", { text: "khớp; IAA: EM lệch ≤ 0,4, F1 cao hơn 0,6–1,2", options: { bold: true, color: HEX.teal } }],
+      ["Chấm lại 8 LLM của paper (Table 3)", "–", "6/8 khớp từng chữ số", { text: "bộ chấm đúng (2 còn lại lệch ≤ 0,2)", options: { bold: true, color: HEX.teal } }],
+      ["Baseline Oracle (EM)", f1(bo.paper_EM), f1(bo.EM), ok],
+      ["Baseline Rules (recall)", f1(br.paper_R), f1(br.R), { text: "lệch +10, chưa giải thích được", options: { bold: true, color: HEX.brick } }],
+      ["Sonnet 5.5 (EM / F1)", "58,2 / 73,1 (Sonnet 4.5)", f1(sn.EM) + " / " + f1(sn.F1), "mô hình khác thế hệ"],
+      ["Haiku 5.5 (EM / F1)", "50,6 / 67,2 (Haiku 4.5)", f1(hk.EM) + " / " + f1(hk.F1), "trả non-entailment " + Math.round(hk.non_ent) + " % số bài nên bị phạt"],
+    ], 0.6, 1.8, [3.5, 2.6, 2.4, 3.65], { fs: 13.5, rowH: [0.5, 0.68, 0.68, 0.6, 0.6, 0.6, 0.68], boldFirstCol: true, align: ["left", "center", "center", "left"] });
   });
-  step(s, 1, 2, "S4: nhận xét", () => T(s, bulletsArr([
-    "Sonnet 5.5 đạt EM 61.6 (+3.4 so với Sonnet 4.5) nhưng micro-F1 thấp hơn 1.3 do precision thấp hơn.",
-    "Haiku 5.5 trả “non-entailment” 23 % số bài (paper: Haiku 4.5 10.8 %) → bị phạt ở Table 3; khi loại các bài đó (Table 5) F1 = 79.8 – cao hơn mọi mô hình trong paper (≤ 77.8), nhưng chỉ phủ 76.6 % bài.",
-    "Lưu ý: Claude 5.5 ≠ mô hình trong paper; không điều khiển được temperature/seed qua CLI; số lượt: Haiku 5.5 chạy 5, Sonnet 5.5 chạy 3 (riêng align-first của Sonnet chỉ 2).",
-  ], 14), 0.6, 4.6, 12.15, 2.2));
-  step(s, 2, 0, "S5: số bài chứng minh được", () => {
+  step(s, 2, 0, "Kết quả ngoại tại", () => {
+    H(s, "Ngoại tại: số bài chứng minh được trên 1000 bài SNLI", 0.6, 1.3, 9, HEX.brick);
     const labels = ["WordNet-only", "LLM₁", "LLMₐ", "LLM₁ + WN", "LLMₐ + WN"];
     s.addChart(pres.charts.BAR, [{ name: "Paper (Haiku 4.5)", labels, values: [157, 165, 176, 179, 190] }, { name: "Nhóm (Haiku 5.5)", labels, values: [wn, e.proved.LLM1, e.proved.LLMa, e.proved.LLM1_WN, e.proved.LLMa_WN] }], {
-      ...chartBase, x: 0.6, y: 1.35, w: 8.0, h: 5.4, barDir: "col", chartColors: [HEX.grey, HEX.teal], title: "S5 · Số bài chứng minh được trên 1000 bài SNLI", titleFontSize: 14,
+      ...chartBase, x: 0.6, y: 1.8, w: 8.0, h: 4.95, barDir: "col", chartColors: [HEX.grey, HEX.teal], showTitle: false,
       showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0", showLegend: true, legendPos: "b", legendFontSize: 12, catAxisLabelFontSize: 12, valAxisMinVal: 0, valAxisMaxVal: 240 });
+    stat(s, 8.9, 1.8, 3.9, "+" + (e.proved.LLMa_WN - wn), "bài thêm (LLMₐ + WN so với WordNet-only). Paper: Haiku 4.5 +33; tốt nhất GPT-OSS-20B +55", HEX.teal);
+    T(s, bulletsArr(["Cùng xu hướng: LLM + WN > LLM > WordNet; agentic > một lượt"], 14), 8.9, 3.4, 3.9, 0.9);
+    darkCard(s, 8.9, 4.5, 3.9, 2.25, [{ text: "So mức tăng, không so điểm tuyệt đối. ", options: { bold: true, color: HEX.amber } }, { text: "Mốc WordNet-only của nhóm là " + wn + " so với 157 của paper dù không dùng LLM (" + S.wn_only.parse_error + " lỗi parse, " + S.wn_only.prover_error + " lỗi prover): nguyên nhân chưa xác định.", options: { color: "FFFFFF" } }], 13);
   });
-  step(s, 3, 0, "S5: +42 bài và xu hướng", () => {
-    stat(s, 8.9, 1.45, 3.9, "+" + (e.proved.LLMa_WN - wn), "bài thêm (LLMₐ + WN so với WordNet-only). Paper: Haiku 4.5 +33; tốt nhất GPT-OSS-20B +55", HEX.teal);
-    T(s, bulletsArr(["Cùng xu hướng: LLM+WN > LLM > WordNet; agentic > one-shot", "KB lọc còn khá ít: chỉ 316/1000 bài có KB khác rỗng sau lọc"], 14), 8.9, 3.1, 3.9, 1.8);
-  });
-  step(s, 3, 0, "Vì sao số tuyệt đối thấp hơn paper", () => darkCard(s, 8.9, 4.95, 3.9, 1.8, [{ text: "Vì sao thấp hơn paper? ", options: { bold: true, color: HEX.amber } }, { text: "Mốc WordNet-only đã là " + wn + " so với 157 dù không dùng LLM (" + S.wn_only.parse_error + " lỗi parse, " + S.wn_only.prover_error + " lỗi prover): do parser/prover cục bộ khác tác giả.", options: { color: "FFFFFF" } }], 13));
 }
 
 // ================================================================== NEW. Limitations vs paper
