@@ -2,7 +2,7 @@
 
 Quy ước: đoạn đầu là lời mở slide; mỗi `[Click k]` là một lần bấm (hiện/ẩn đối tượng), kèm lời nói cho lần bấm đó. Thời lượng ước tính theo ~180 từ (âm tiết)/phút cộng 1,5 giây mỗi lần bấm; hãy tập đọc thật để đo lại.
 
-Tổng ước tính: 15.6 phút đầy đủ; 14.2 phút nếu bỏ các slide dự phòng (đánh dấu *dự phòng*).
+Tổng ước tính: 15.4 phút đầy đủ; 14.0 phút nếu bỏ các slide dự phòng (đánh dấu *dự phòng*).
 
 | # | Slide | Số click | Từ | Giây | |
 |---|---|---|---|---|---|
@@ -12,24 +12,23 @@ Tổng ước tính: 15.6 phút đầy đủ; 14.2 phút nếu bỏ các slide d
 | 4 | Ý tưởng cốt lõi: LLM cho từ vựng, LangPro chứng minh | 4 | 139 | 52 |  |
 | 5 | Phát biểu bài toán LEX-NLI | 5 | 96 | 40 |  |
 | 6 | Đóng góp chính và bố cục bài báo | 4 | 52 | 23 |  |
-| 7 | Phương pháp: một pipeline, hai cách đánh giá | 7 | 164 | 65 |  |
-| 8 | Dữ liệu: 362 bài entailment, nhiều tham chiếu LEX | 5 | 94 | 39 |  |
-| 9 | Prompt: quy tắc định dạng + 9 ví dụ + hiệu chỉnh độ chính xác | 6 | 67 | 31 |  |
-| 10 | Một bài đi qua toàn bộ pipeline (ví dụ thật) | 6 | 110 | 46 |  |
+| 7 | Dữ liệu và prompt: đầu vào của phương pháp | 5 | 153 | 59 |  |
+| 8 | Lemma hoá và baseline: hai thứ phục vụ so sánh | 6 | 126 | 51 |  |
+| 9 | Phương pháp: một pipeline, hai cách đánh giá | 4 | 154 | 57 |  |
+| 10 | Một bài thật: từ đề bài đến câu trả lời của LLM | 5 | 114 | 46 |  |
 | 11 | Độ đo: chấm một bài rồi cộng dồn | 7 | 142 | 58 |  |
-| 12 | Lemma hoá và baseline: hai thứ phục vụ so sánh | 6 | 117 | 48 |  |
-| 13 | LangPro và KB qua ví dụ Figure 1: chứng minh bằng phản chứng | 6 | 96 | 41 |  |
-| 14 | Ngoại tại: từ quan hệ của LLM đến kết luận | 6 | 102 | 43 | dự phòng |
-| 15 | Thực nghiệm: hai mô hình Claude 5.5 và năm kịch bản | 3 | 88 | 34 |  |
-| 16 | Kết quả 1: kiểm chứng cài đặt với paper (S1–S3) | 3 | 79 | 31 |  |
-| 17 | Kết quả 2: Claude 5.5 và ngoại tại (S4–S5) | 3 | 76 | 30 |  |
-| 18 | Giới hạn của thực nghiệm so với paper | 4 | 110 | 43 |  |
-| 19 | Từ lỗi đến cải tiến: chọn 2 hướng hiệu quả nhất | 4 | 54 | 24 |  |
-| 20 | Cải tiến 1: validator và refine theo phản hồi | 7 | 136 | 56 |  |
-| 21 | Cải tiến: validator, bỏ phiếu và bootstrap qua ví dụ | 6 | 96 | 41 | dự phòng |
-| 22 | Cải tiến 2: prompt “căn chỉnh trước” (align-first) | 7 | 102 | 45 |  |
-| 23 | Mở rộng tài liệu và liên hệ với nghiên cứu của nhóm | 3 | 60 | 25 |  |
-| 24 | Kết luận và hạn chế | 6 | 105 | 44 |  |
+| 12 | LangPro và KB qua ví dụ Figure 1: chứng minh bằng phản chứng | 6 | 96 | 41 |  |
+| 13 | Ngoại tại: từ quan hệ của LLM đến kết luận | 6 | 109 | 45 | dự phòng |
+| 14 | Thực nghiệm: hai mô hình Claude 5.5 và năm kịch bản | 3 | 88 | 34 |  |
+| 15 | Kết quả 1: kiểm chứng cài đặt với paper (S1–S3) | 3 | 79 | 31 |  |
+| 16 | Kết quả 2: Claude 5.5 và ngoại tại (S4–S5) | 3 | 76 | 30 |  |
+| 17 | Giới hạn của thực nghiệm so với paper | 4 | 110 | 43 |  |
+| 18 | Từ lỗi đến cải tiến: chọn 2 hướng hiệu quả nhất | 4 | 54 | 24 |  |
+| 19 | Cải tiến 1: validator và refine theo phản hồi | 7 | 136 | 56 |  |
+| 20 | Cải tiến: validator, bỏ phiếu và bootstrap qua ví dụ | 6 | 96 | 41 | dự phòng |
+| 21 | Cải tiến 2: prompt “căn chỉnh trước” (align-first) | 7 | 102 | 45 |  |
+| 22 | Mở rộng tài liệu và liên hệ với nghiên cứu của nhóm | 3 | 60 | 25 |  |
+| 23 | Kết luận và hạn chế | 6 | 105 | 44 |  |
 
 ## Slide 1: Trang bìa
 
@@ -130,9 +129,54 @@ Bố cục bài đi theo đúng thứ tự đó.
 
 *Ước lượng: ~23 giây.*
 
-## Slide 7: Phương pháp: một pipeline, hai cách đánh giá
+## Slide 7: Dữ liệu và prompt: đầu vào của phương pháp
 
-Đây là phần trọng tâm: phương pháp.
+Trước khi vào phương pháp, hai thứ đầu vào: dữ liệu và prompt.
+
+[Click 1: hiện: Dữ liệu: 362 bài, 1108 tập LEX]
+Dữ liệu: 362 bài, 280 từ SNLI và 82 từ SICK, kèm 1108 tập quan hệ do người viết.
+
+[Click 2: hiện: Mọi bài đều là entailment]
+Điểm quan trọng: mọi bài trong tập đều có nhãn gốc là entailment. Vì vậy nếu LLM trả lời non-entailment thì là sai nhãn; cách tính điểm sẽ nói ở slide độ đo.
+
+[Click 3: hiện: Cách gán nhãn, đáp án rỗng, IAA]
+Mỗi bài có hai người gán độc lập rồi thống nhất; khoảng 29 phần trăm bài có đáp án rỗng. Người so với người đạt EM 80,9 và F1 84,9, đó là mốc để so.
+
+[Click 4: hiện: Prompt: bốn khối]
+Prompt có bốn khối: định nghĩa cùng sáu luật, chín ví dụ, hiệu chỉnh độ chính xác, và khuôn đầu ra cố định để parser đọc được.
+
+[Click 5: hiện: Ablation và đối chiếu prompt]
+Paper thử bốn mức prompt, F1 từ 43,8 lên 69,2. Nhóm chép tay prompt và đối chiếu với bản tác giả, giống 129 trên 129 dòng.
+
+*Ước lượng: ~59 giây.*
+
+## Slide 8: Lemma hoá và baseline: hai thứ phục vụ so sánh
+
+Thứ hai trước phương pháp: lemma hoá và baseline, hai thứ phục vụ so sánh.
+
+[Click 1: hiện: Lemma hoá là gì]
+Lemma hoá đưa từ về dạng gốc để không phạt LLM vì khác dạng từ.
+
+[Click 2: hiện: Pipeline lemma hoá]
+Năm bước: gán loại từ, tìm cụm trong P và H, kiểm tra loại từ, giữ nguyên nếu không đủ căn cứ, rồi lemma từng từ.
+
+[Click 3: ẩn: Pipeline lemma hoá]
+Sơ đồ ẩn đi.
+
+[Click 4: hiện: Baseline là gì]
+Baseline là hệ đơn giản làm mốc: không cần LLM thì đạt đến đâu.
+
+[Click 5: hiện: Ba baseline]
+Ba baseline: Empty luôn trả rỗng; Rules tìm cụm chỉ có ở P hoặc H rồi giữ nếu WordNet xác nhận; Oracle nhìn trước đáp án, là trần của WordNet.
+
+[Click 6: hiện: Ví dụ ba baseline trên một bài]
+Trên bài cà chua: Rules chỉ tìm được slice nhỏ hơn cut vì someone là đại từ; Oracle tìm được cả hai.
+
+*Ước lượng: ~51 giây.*
+
+## Slide 9: Phương pháp: một pipeline, hai cách đánh giá
+
+Có dữ liệu, prompt và mốc so sánh rồi, ta ghép lại thành phương pháp, phần trọng tâm.
 
 [Click 1: hiện: Điểm nhấn của phương pháp]
 Điểm nhấn: LLM không dự đoán nhãn, không dịch sang logic; nó chỉ đề xuất tri thức từ vựng, còn LangPro quyết định tri thức đó có đủ chứng minh không.
@@ -140,71 +184,17 @@ Bố cục bài đi theo đúng thứ tự đó.
 [Click 2: hiện: Pipeline: P,H → LLM → LEX]
 Pipeline: cặp P, H vào LLM cùng prompt chín ví dụ và sáu luật, ra nhãn và tập quan hệ.
 
-[Click 3: hiện: Nhánh nội tại]
-Rẽ nhánh nội tại: so quan hệ của LLM với quan hệ người viết, bằng EM và F1, trên 362 bài.
+[Click 3: hiện: Hai cách dùng LEX]
+Tập quan hệ này được dùng theo hai cách: so với quan hệ người viết, gọi là nội tại; hoặc đưa vào LangPro làm kho tri thức, gọi là ngoại tại.
 
-[Click 4: hiện: Nhánh ngoại tại]
-Nhánh ngoại tại: đổi quan hệ thành kho cho LangPro, đếm số bài chứng minh được, trên 1000 bài SNLI; có chế độ one-shot và agentic.
+[Click 4: ẩn: Pipeline: P,H → LLM → LEX · ẩn: Hai cách dùng LEX · hiện: Bảng so sánh nội tại / ngoại tại]
+Hai cách khác nhau ở câu hỏi và ở dữ liệu: nội tại hỏi có giống người không, nên cần đáp án người, 362 bài; ngoại tại hỏi có giúp giải bài không, nên chuẩn là LangPro, dùng 1000 bài SNLI. Bốn chip phía trên mỗi slide cho biết ta đang ở khâu nào.
 
-[Click 5: hiện: Điều kiện thí nghiệm]
-Tám LLM năm lượt cho nội tại; năm LLM nhỏ cho ngoại tại vì ngân sách.
+*Ước lượng: ~57 giây.*
 
-[Click 6: ẩn: Pipeline: P,H → LLM → LEX · ẩn: Nhánh nội tại · ẩn: Nhánh ngoại tại · ẩn: Điều kiện thí nghiệm]
-Sơ đồ ẩn đi.
+## Slide 10: Một bài thật: từ đề bài đến câu trả lời của LLM
 
-[Click 7: hiện: Bảng so sánh nội tại / ngoại tại]
-Tóm lại: nội tại hỏi có giống người không, nên cần đáp án người; ngoại tại hỏi có giúp giải bài không, nên chuẩn là LangPro. Bốn chip phía trên mỗi slide cho biết ta đang ở khâu nào.
-
-*Ước lượng: ~65 giây.*
-
-## Slide 8: Dữ liệu: 362 bài entailment, nhiều tham chiếu LEX
-
-Khâu một: dữ liệu.
-
-[Click 1: hiện: 362 bài, 1108 tập LEX]
-362 bài, 280 từ SNLI và 82 từ SICK, kèm 1108 tập quan hệ.
-
-[Click 2: hiện: Mọi bài đều là entailment]
-Điểm quan trọng: mọi bài trong tập đều có nhãn gốc là entailment. Vì vậy nếu LLM trả lời non-entailment thì là sai nhãn, và bị tính là sai khi chấm.
-
-[Click 3: hiện: IAA: người so với người]
-Mốc: người so với người đạt EM 80,9 và F1 84,9.
-
-[Click 4: hiện: Quy trình xây dựng]
-Mỗi bài có hai người gán độc lập rồi thống nhất; 22 bài có đáp án thứ tư.
-
-[Click 5: hiện: Phân bố kích thước LEX]
-Khoảng 29 phần trăm bài có đáp án rỗng, điều này quan trọng cho cách chấm.
-
-*Ước lượng: ~39 giây.*
-
-## Slide 9: Prompt: quy tắc định dạng + 9 ví dụ + hiệu chỉnh độ chính xác
-
-Khâu hai: prompt gồm bốn khối.
-
-[Click 1: hiện: Khối HEADER]
-Định nghĩa và sáu luật.
-
-[Click 2: hiện: Khối EXAMPLES]
-Chín ví dụ, kèm cả đầu ra không mong muốn.
-
-[Click 3: hiện: Khối CALIBRATION]
-Hiệu chỉnh: chỉ xuất quan hệ cần thiết.
-
-[Click 4: hiện: Khối FOOTER: khuôn đầu ra]
-Khuôn đầu ra cố định để parser đọc được.
-
-[Click 5: hiện: Ablation: 4 mức prompt]
-Ablation của paper: từ 43,8 lên 69,2 F1; mỗi khối đều có ích.
-
-[Click 6: hiện: Chọn mức cuối, đối chiếu prompt]
-Nhóm chép tay prompt và đối chiếu với bản tác giả, giống 129 trên 129 dòng.
-
-*Ước lượng: ~31 giây.*
-
-## Slide 10: Một bài đi qua toàn bộ pipeline (ví dụ thật)
-
-Theo một bài thật đi hết pipeline: bài thái cà chua, câu trả lời là của Haiku 5.5.
+Theo một bài thật đi tới khi có câu trả lời: bài thái cà chua, câu trả lời là của Haiku 5.5.
 
 [Click 1: hiện: 1. Bài toán và đáp án người]
 Bài toán: ba người đều viết lady nhỏ hơn someone và slice nhỏ hơn cut.
@@ -218,11 +208,8 @@ Một lời gọi độc lập; LLM trả entailment, lady nhỏ hơn person, sl
 [Click 4: hiện: 4. Đọc câu trả lời]
 Đọc câu trả lời thành nhãn và hai cặp quan hệ.
 
-[Click 5: hiện: 5. Chấm điểm]
-Chấm: đúng một, thừa một, thiếu một; EM sai vì lady person khác lady someone.
-
-[Click 6: hiện: Lượt khác của cùng bài]
-Lượt khác viết lady someone nên đúng hết; LLM không ổn định giữa các lượt, nên paper chạy năm lượt.
+[Click 5: hiện: Rẽ hai nhánh]
+LLM không ổn định giữa các lượt nên paper chạy năm lượt. Từ đây câu trả lời rẽ hai nhánh: chấm với đáp án người, hay đưa vào LangPro. Ta đi nhánh nội tại trước.
 
 *Ước lượng: ~46 giây.*
 
@@ -253,31 +240,7 @@ Vì nếu coi là tập rỗng thì 37 phần trăm bài có đáp án rỗng đ
 
 *Ước lượng: ~58 giây.*
 
-## Slide 12: Lemma hoá và baseline: hai thứ phục vụ so sánh
-
-Hai thành phần để so sánh.
-
-[Click 1: hiện: Lemma hoá là gì]
-Lemma hoá đưa từ về dạng gốc để không phạt LLM vì khác dạng từ.
-
-[Click 2: hiện: Pipeline lemma hoá]
-Năm bước: gán loại từ, tìm cụm trong P và H, kiểm tra loại từ, giữ nguyên nếu không đủ căn cứ, rồi lemma từng từ.
-
-[Click 3: ẩn: Pipeline lemma hoá]
-Sơ đồ ẩn đi.
-
-[Click 4: hiện: Baseline là gì]
-Baseline là hệ đơn giản làm mốc: không cần LLM thì đạt đến đâu.
-
-[Click 5: hiện: Ba baseline]
-Ba baseline: Empty luôn trả rỗng; Rules tìm cụm chỉ có ở P hoặc H rồi giữ nếu WordNet xác nhận; Oracle nhìn trước đáp án, là trần của WordNet.
-
-[Click 6: hiện: Ví dụ ba baseline trên một bài]
-Trên bài cà chua: Rules chỉ tìm được slice nhỏ hơn cut vì someone là đại từ; Oracle tìm được cả hai.
-
-*Ước lượng: ~48 giây.*
-
-## Slide 13: LangPro và KB qua ví dụ Figure 1: chứng minh bằng phản chứng
+## Slide 12: LangPro và KB qua ví dụ Figure 1: chứng minh bằng phản chứng
 
 Khâu bốn: ngoại tại, quay lại ví dụ Figure 1.
 
@@ -301,7 +264,7 @@ Và neutral không có nghĩa H sai, chỉ là chưa đủ căn cứ.
 
 *Ước lượng: ~41 giây.*
 
-## Slide 14: Ngoại tại: từ quan hệ của LLM đến kết luận *(dự phòng)*
+## Slide 13: Ngoại tại: từ quan hệ của LLM đến kết luận *(dự phòng)*
 
 Dự phòng: ngoại tại, từ quan hệ đến kết luận.
 
@@ -311,10 +274,10 @@ Năm khâu: LLM viết quan hệ, đọc câu trả lời, lọc, chuẩn bị c
 [Click 2: hiện: Bộ lọc: 5 quan hệ, giữ 2]
 Bộ lọc giữ quan hệ có vế trái từ P và vế phải từ H; dog nhỏ hơn animal bị bỏ vì dog không có trong P.
 
-[Click 3: hiện: EasyCCG, LangPro, kết luận]
-LangPro chạy tối đa 30 giây mỗi bài; lỗi được đếm riêng, không đổi thành neutral.
+[Click 3: hiện: Lưu ý khi đếm kết quả]
+Lưu ý khi đếm: mỗi bài tối đa 30 giây; lỗi phân tích câu hoặc lỗi LangPro đếm riêng, không tính là neutral.
 
-[Click 4: ẩn: Bộ lọc: 5 quan hệ, giữ 2 · ẩn: EasyCCG, LangPro, kết luận]
+[Click 4: ẩn: Bộ lọc: 5 quan hệ, giữ 2 · ẩn: Lưu ý khi đếm kết quả]
 Hai khung ẩn đi.
 
 [Click 5: hiện: Vòng agentic]
@@ -323,9 +286,9 @@ Vòng agentic: critic chẩn đoán, refine viết kho mới, chạy lại; bài
 [Click 6: hiện: Năm cấu hình ngoại tại]
 Từ đó có năm cấu hình, với hoặc không có WordNet.
 
-*Ước lượng: ~43 giây.*
+*Ước lượng: ~45 giây.*
 
-## Slide 15: Thực nghiệm: hai mô hình Claude 5.5 và năm kịch bản
+## Slide 14: Thực nghiệm: hai mô hình Claude 5.5 và năm kịch bản
 
 Thực nghiệm của nhóm.
 
@@ -340,7 +303,7 @@ Năm kịch bản S1 đến S5, kèm script tạo ra từng kết quả.
 
 *Ước lượng: ~34 giây.*
 
-## Slide 16: Kết quả 1: kiểm chứng cài đặt với paper (S1–S3)
+## Slide 15: Kết quả 1: kiểm chứng cài đặt với paper (S1–S3)
 
 Kết quả, nhóm trình bày gọn.
 
@@ -355,7 +318,7 @@ S3: Empty và Oracle khớp ở EM; Rules có recall cao hơn khoảng 10 điể
 
 *Ước lượng: ~31 giây.*
 
-## Slide 17: Kết quả 2: Claude 5.5 và ngoại tại (S4–S5)
+## Slide 16: Kết quả 2: Claude 5.5 và ngoại tại (S4–S5)
 
 Hai kết quả do nhóm tự chạy.
 
@@ -370,7 +333,7 @@ Tăng 42 bài so với WordNet-only; paper là 33. Nhưng mốc của nhóm là 
 
 *Ước lượng: ~30 giây.*
 
-## Slide 18: Giới hạn của thực nghiệm so với paper
+## Slide 17: Giới hạn của thực nghiệm so với paper
 
 Giới hạn so với paper, nhóm nêu rõ.
 
@@ -388,7 +351,7 @@ Kết luận an toàn: xu hướng tái hiện được, con số tuyệt đối
 
 *Ước lượng: ~43 giây.*
 
-## Slide 19: Từ lỗi đến cải tiến: chọn 2 hướng hiệu quả nhất
+## Slide 18: Từ lỗi đến cải tiến: chọn 2 hướng hiệu quả nhất
 
 Sang cải tiến, bắt đầu từ lỗi.
 
@@ -406,7 +369,7 @@ Giữ hai hướng hiệu quả nhất: validator cùng refine, và align-first.
 
 *Ước lượng: ~24 giây.*
 
-## Slide 20: Cải tiến 1: validator và refine theo phản hồi
+## Slide 19: Cải tiến 1: validator và refine theo phản hồi
 
 Cải tiến một: validator và refine.
 
@@ -433,7 +396,7 @@ Sonnet cộng 4,4 F1, khoảng tin cậy từ 2,6 đến 6,6, hơn cách chỉ b
 
 *Ước lượng: ~56 giây.*
 
-## Slide 21: Cải tiến: validator, bỏ phiếu và bootstrap qua ví dụ *(dự phòng)*
+## Slide 20: Cải tiến: validator, bỏ phiếu và bootstrap qua ví dụ *(dự phòng)*
 
 Dự phòng: ba thành phần của phần cải tiến, qua ví dụ.
 
@@ -457,7 +420,7 @@ Sonnet loại trừ không nên đáng kể; Haiku chứa không nên không đ�
 
 *Ước lượng: ~41 giây.*
 
-## Slide 22: Cải tiến 2: prompt “căn chỉnh trước” (align-first)
+## Slide 21: Cải tiến 2: prompt “căn chỉnh trước” (align-first)
 
 Cải tiến hai: căn chỉnh trước.
 
@@ -484,7 +447,7 @@ Hiệu quả phụ thuộc mô hình, và không cộng dồn với validator. H
 
 *Ước lượng: ~45 giây.*
 
-## Slide 23: Mở rộng tài liệu và liên hệ với nghiên cứu của nhóm
+## Slide 22: Mở rộng tài liệu và liên hệ với nghiên cứu của nhóm
 
 Liên hệ.
 
@@ -499,7 +462,7 @@ Chưa tìm thấy bài nào trích dẫn bài này vì mới công bố.
 
 *Ước lượng: ~25 giây.*
 
-## Slide 24: Kết luận và hạn chế
+## Slide 23: Kết luận và hạn chế
 
 Kết luận.
 

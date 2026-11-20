@@ -39,40 +39,36 @@
   "4": "Bố cục bài đi theo đúng thứ tự đó."
  },
  {
-  "o": "Đây là phần trọng tâm: phương pháp.",
+  "o": "Trước khi vào phương pháp, hai thứ đầu vào: dữ liệu và prompt.",
+  "1": "Dữ liệu: 362 bài, 280 từ SNLI và 82 từ SICK, kèm 1108 tập quan hệ do người viết.",
+  "2": "Điểm quan trọng: mọi bài trong tập đều có nhãn gốc là entailment. Vì vậy nếu LLM trả lời non-entailment thì là sai nhãn; cách tính điểm sẽ nói ở slide độ đo.",
+  "3": "Mỗi bài có hai người gán độc lập rồi thống nhất; khoảng 29 phần trăm bài có đáp án rỗng. Người so với người đạt EM 80,9 và F1 84,9, đó là mốc để so.",
+  "4": "Prompt có bốn khối: định nghĩa cùng sáu luật, chín ví dụ, hiệu chỉnh độ chính xác, và khuôn đầu ra cố định để parser đọc được.",
+  "5": "Paper thử bốn mức prompt, F1 từ 43,8 lên 69,2. Nhóm chép tay prompt và đối chiếu với bản tác giả, giống 129 trên 129 dòng."
+ },
+ {
+  "o": "Thứ hai trước phương pháp: lemma hoá và baseline, hai thứ phục vụ so sánh.",
+  "1": "Lemma hoá đưa từ về dạng gốc để không phạt LLM vì khác dạng từ.",
+  "2": "Năm bước: gán loại từ, tìm cụm trong P và H, kiểm tra loại từ, giữ nguyên nếu không đủ căn cứ, rồi lemma từng từ.",
+  "3": "Sơ đồ ẩn đi.",
+  "4": "Baseline là hệ đơn giản làm mốc: không cần LLM thì đạt đến đâu.",
+  "5": "Ba baseline: Empty luôn trả rỗng; Rules tìm cụm chỉ có ở P hoặc H rồi giữ nếu WordNet xác nhận; Oracle nhìn trước đáp án, là trần của WordNet.",
+  "6": "Trên bài cà chua: Rules chỉ tìm được slice nhỏ hơn cut vì someone là đại từ; Oracle tìm được cả hai."
+ },
+ {
+  "o": "Có dữ liệu, prompt và mốc so sánh rồi, ta ghép lại thành phương pháp, phần trọng tâm.",
   "1": "Điểm nhấn: LLM không dự đoán nhãn, không dịch sang logic; nó chỉ đề xuất tri thức từ vựng, còn LangPro quyết định tri thức đó có đủ chứng minh không.",
   "2": "Pipeline: cặp P, H vào LLM cùng prompt chín ví dụ và sáu luật, ra nhãn và tập quan hệ.",
-  "3": "Rẽ nhánh nội tại: so quan hệ của LLM với quan hệ người viết, bằng EM và F1, trên 362 bài.",
-  "4": "Nhánh ngoại tại: đổi quan hệ thành kho cho LangPro, đếm số bài chứng minh được, trên 1000 bài SNLI; có chế độ one-shot và agentic.",
-  "5": "Tám LLM năm lượt cho nội tại; năm LLM nhỏ cho ngoại tại vì ngân sách.",
-  "6": "Sơ đồ ẩn đi.",
-  "7": "Tóm lại: nội tại hỏi có giống người không, nên cần đáp án người; ngoại tại hỏi có giúp giải bài không, nên chuẩn là LangPro. Bốn chip phía trên mỗi slide cho biết ta đang ở khâu nào."
+  "3": "Tập quan hệ này được dùng theo hai cách: so với quan hệ người viết, gọi là nội tại; hoặc đưa vào LangPro làm kho tri thức, gọi là ngoại tại.",
+  "4": "Hai cách khác nhau ở câu hỏi và ở dữ liệu: nội tại hỏi có giống người không, nên cần đáp án người, 362 bài; ngoại tại hỏi có giúp giải bài không, nên chuẩn là LangPro, dùng 1000 bài SNLI. Bốn chip phía trên mỗi slide cho biết ta đang ở khâu nào."
  },
  {
-  "o": "Khâu một: dữ liệu.",
-  "1": "362 bài, 280 từ SNLI và 82 từ SICK, kèm 1108 tập quan hệ.",
-  "2": "Điểm quan trọng: mọi bài trong tập đều có nhãn gốc là entailment. Vì vậy nếu LLM trả lời non-entailment thì là sai nhãn, và bị tính là sai khi chấm.",
-  "3": "Mốc: người so với người đạt EM 80,9 và F1 84,9.",
-  "4": "Mỗi bài có hai người gán độc lập rồi thống nhất; 22 bài có đáp án thứ tư.",
-  "5": "Khoảng 29 phần trăm bài có đáp án rỗng, điều này quan trọng cho cách chấm."
- },
- {
-  "o": "Khâu hai: prompt gồm bốn khối.",
-  "1": "Định nghĩa và sáu luật.",
-  "2": "Chín ví dụ, kèm cả đầu ra không mong muốn.",
-  "3": "Hiệu chỉnh: chỉ xuất quan hệ cần thiết.",
-  "4": "Khuôn đầu ra cố định để parser đọc được.",
-  "5": "Ablation của paper: từ 43,8 lên 69,2 F1; mỗi khối đều có ích.",
-  "6": "Nhóm chép tay prompt và đối chiếu với bản tác giả, giống 129 trên 129 dòng."
- },
- {
-  "o": "Theo một bài thật đi hết pipeline: bài thái cà chua, câu trả lời là của Haiku 5.5.",
+  "o": "Theo một bài thật đi tới khi có câu trả lời: bài thái cà chua, câu trả lời là của Haiku 5.5.",
   "1": "Bài toán: ba người đều viết lady nhỏ hơn someone và slice nhỏ hơn cut.",
   "2": "Prompt ghép luật, ví dụ, hiệu chỉnh và khuôn đầu ra, khoảng 6900 ký tự.",
   "3": "Một lời gọi độc lập; LLM trả entailment, lady nhỏ hơn person, slice nhỏ hơn cut.",
   "4": "Đọc câu trả lời thành nhãn và hai cặp quan hệ.",
-  "5": "Chấm: đúng một, thừa một, thiếu một; EM sai vì lady person khác lady someone.",
-  "6": "Lượt khác viết lady someone nên đúng hết; LLM không ổn định giữa các lượt, nên paper chạy năm lượt."
+  "5": "LLM không ổn định giữa các lượt nên paper chạy năm lượt. Từ đây câu trả lời rẽ hai nhánh: chấm với đáp án người, hay đưa vào LangPro. Ta đi nhánh nội tại trước."
  },
  {
   "o": "Khâu ba: cách chấm nội tại.",
@@ -83,15 +79,6 @@
   "5": "Ví dụ ẩn đi.",
   "6": "Bốn: vì mọi bài đều là entailment, trả lời non-entailment bị coi là một quan hệ giả, cộng một FP và EM sai.",
   "7": "Vì nếu coi là tập rỗng thì 37 phần trăm bài có đáp án rỗng được điểm tuyệt đối dù sai nhãn. Nhóm kiểm chứng cách này bằng cách chấm lại 14.480 output của tác giả."
- },
- {
-  "o": "Hai thành phần để so sánh.",
-  "1": "Lemma hoá đưa từ về dạng gốc để không phạt LLM vì khác dạng từ.",
-  "2": "Năm bước: gán loại từ, tìm cụm trong P và H, kiểm tra loại từ, giữ nguyên nếu không đủ căn cứ, rồi lemma từng từ.",
-  "3": "Sơ đồ ẩn đi.",
-  "4": "Baseline là hệ đơn giản làm mốc: không cần LLM thì đạt đến đâu.",
-  "5": "Ba baseline: Empty luôn trả rỗng; Rules tìm cụm chỉ có ở P hoặc H rồi giữ nếu WordNet xác nhận; Oracle nhìn trước đáp án, là trần của WordNet.",
-  "6": "Trên bài cà chua: Rules chỉ tìm được slice nhỏ hơn cut vì someone là đại từ; Oracle tìm được cả hai."
  },
  {
   "o": "Khâu bốn: ngoại tại, quay lại ví dụ Figure 1.",
@@ -106,7 +93,7 @@
   "o": "Dự phòng: ngoại tại, từ quan hệ đến kết luận.",
   "1": "Năm khâu: LLM viết quan hệ, đọc câu trả lời, lọc, chuẩn bị cho LangPro, chứng minh.",
   "2": "Bộ lọc giữ quan hệ có vế trái từ P và vế phải từ H; dog nhỏ hơn animal bị bỏ vì dog không có trong P.",
-  "3": "LangPro chạy tối đa 30 giây mỗi bài; lỗi được đếm riêng, không đổi thành neutral.",
+  "3": "Lưu ý khi đếm: mỗi bài tối đa 30 giây; lỗi phân tích câu hoặc lỗi LangPro đếm riêng, không tính là neutral.",
   "4": "Hai khung ẩn đi.",
   "5": "Vòng agentic: critic chẩn đoán, refine viết kho mới, chạy lại; bài đã chứng minh giữ nguyên.",
   "6": "Từ đó có năm cấu hình, với hoặc không có WordNet."

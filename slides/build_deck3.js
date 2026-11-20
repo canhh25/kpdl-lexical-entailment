@@ -132,7 +132,7 @@ function table(s, rows, x, y, colW, o) {
 const chartBase = { titleFontFace: "Calibri", titleFontSize: 13, titleColor: HEX.ink, dataLabelFontFace: "Calibri", dataLabelColor: HEX.ink, dataLabelFontSize: 11, catAxisLabelColor: HEX.mid, catAxisLabelFontSize: 11, catAxisLabelFontFace: "Calibri", valAxisLabelColor: HEX.mid, valAxisLabelFontSize: 10, valAxisLabelFontFace: "Calibri", valGridLine: { color: HEX.line, size: 0.5 }, catGridLine: { style: "none" }, showTitle: true };
 const short = { "anthropic/claude-sonnet-4.5": "Sonnet 4.5", "google/gemini-3.1-flash-lite": "Gem 3.1 FL", "google/gemini-3.5-flash": "Gem 3.5 Fl", "openai/gpt-5.4": "GPT-5.4", "anthropic/claude-haiku-4.5": "Haiku 4.5", "openai/gpt-5.4-mini": "GPT-5.4 mini", "openai/gpt-oss-20b": "GPT-OSS 20B", "google/gemma-3-4b-it": "Gemma 3 4B" };
 const impLookup = (model, prefix) => S.imp_claude.find((r) => r.model === model && r.system.startsWith(prefix));
-const SEC1 = "I. Trực giác và bài toán", SEC2 = "II. Phương pháp (trọng tâm)", SEC3 = "III. Thực nghiệm và kết quả", SEC4 = "IV. Cải tiến", SEC5 = "V. Mở rộng và kết luận";
+const SEC1 = "I. Trực giác và bài toán", SEC2 = "II. Dữ liệu, prompt và mốc so sánh", SEC3 = "III. Phương pháp (trọng tâm)", SEC4 = "IV. Thực nghiệm và kết quả", SEC5 = "V. Cải tiến", SEC6 = "VI. Mở rộng và kết luận";
 
 // ================================================================== 1. Title
 {
@@ -269,142 +269,38 @@ const SEC1 = "I. Trực giác và bài toán", SEC2 = "II. Phương pháp (trọ
   });
 }
 
-// ================================================================== 7. Method: pipeline, two evaluations
+// ================================================================== 6+8. Data and prompt (merged)
 {
-  const s = slide("Phương pháp: một pipeline, hai cách đánh giá", SEC2, "Sơ đồ rồi biến mất để nhường chỗ cho bảng so sánh nội tại và ngoại tại.");
-  tracker(s, [1, 2, 3, 4]);
-  step(s, 1, 0, "Điểm nhấn của phương pháp", () => T(s, "Điểm nhấn: LLM không dự đoán nhãn hay dịch sang logic – chỉ đề xuất tri thức từ vựng; LangPro tự quyết định tri thức đó có đủ để chứng minh hay không.", 0.6, 1.45, 8.2, 1.2, { fontSize: 20, color: HEX.mid, italic: true }));
-  const box = (x, y, w, h, t, fill, col) => { card(s, x, y, w, h, fill); T(s, t, x + 0.1, y, w - 0.2, h, { fontSize: 16, bold: true, align: "center", valign: "middle", color: col || HEX.ink }); };
-  step(s, 2, 6, "Pipeline: P,H → LLM → LEX", () => {
-    box(0.6, 3.0, 2.2, 1.3, "Bài toán NLI\n(P, H)", HEX.mist);
-    box(3.4, 3.0, 2.4, 1.3, "LLM + prompt\n(9 ví dụ, 6 quy tắc)", HEX.teal, "FFFFFF");
-    box(6.4, 3.0, 2.1, 1.3, "Nhãn + tập LEX\n{ a ⊑ b }", HEX.mist);
-    arrow(s, 2.8, 3.65, 3.4, 3.65); arrow(s, 5.8, 3.65, 6.4, 3.65);
+  const s = slide("Dữ liệu và prompt: đầu vào của phương pháp", SEC2, "Trái là dữ liệu, phải là prompt; năm lần bấm.");
+  step(s, 1, 0, "Dữ liệu: 362 bài, 1108 tập LEX", () => {
+    H(s, "Dữ liệu", 0.6, 1.3, 5.8, HEX.teal);
+    stat(s, 0.6, 1.75, 2.8, "362", "bài toán (280 SNLI · 82 SICK)");
+    stat(s, 3.5, 1.75, 2.9, "1108", "tập LEX tham chiếu (1–4 đáp án mỗi bài)", HEX.brick);
   });
-  step(s, 3, 6, "Nhánh nội tại", () => {
-    arrow(s, 8.5, 3.45, 9.2, 2.45);
-    card(s, 9.2, 1.45, 3.6, 2.15);
-    T(s, [{ text: "Nội tại (intrinsic)", options: { bold: true, color: HEX.teal, breakLine: true } }, { text: "So LEX của LLM với 1–4 LEX người viết: EM, micro-F1 (+ lemma, + không phân biệt thứ tự). Dữ liệu: 362 bài." }], 9.35, 1.55, 3.3, 1.95, { fontSize: 16 });
+  step(s, 2, 0, "Mọi bài đều là entailment", () => darkCard(s, 0.6, 3.35, 5.8, 1.15, [{ text: "Mọi bài đều có nhãn gốc entailment. ", options: { bold: true, color: HEX.amber } }, { text: "Nên nếu LLM trả lời non-entailment thì là sai nhãn (cách tính điểm ở slide độ đo).", options: { color: "FFFFFF" } }], 14));
+  step(s, 3, 0, "Cách gán nhãn, đáp án rỗng, IAA", () => {
+    card(s, 0.6, 4.7, 5.8, 2.05);
+    T(s, bulletsArr(["Hai người gán độc lập mỗi bài rồi thống nhất; 22 bài có đáp án thứ tư", "Khoảng 29 % bài có đáp án rỗng (suy ra được mà không cần quan hệ từ vựng)", "Người so với người: EM 80,9 · F1 84,9 (mốc để so)"], 14), 0.8, 4.78, 5.4, 1.9);
   });
-  step(s, 4, 6, "Nhánh ngoại tại", () => {
-    arrow(s, 8.5, 3.85, 9.2, 5.2);
-    card(s, 9.2, 3.95, 3.6, 2.75);
-    T(s, [{ text: "Ngoại tại (extrinsic)", options: { bold: true, color: HEX.brick, breakLine: true } }, { text: "LEX → KB isa_wn(a,b) → LangPro (tableau). Đo số bài chứng minh được; one-shot vs agentic (critic → refine). Dữ liệu: 1000 bài SNLI." }], 9.35, 4.05, 3.3, 2.55, { fontSize: 16 });
-  });
-  step(s, 5, 6, "Điều kiện thí nghiệm", () => T(s, "Điều kiện thí nghiệm: 8 LLM × 5 lượt (nội tại); 5 LLM nhỏ trên 1000 bài SNLI (ngoại tại; ngân sách hạn chế).", 0.6, 4.9, 8.0, 1.2, { fontSize: 18, color: C.text2 }));
-  step(s, 7, 0, "Bảng so sánh nội tại / ngoại tại", () => table(s, [
-    ["", "Nội tại (intrinsic)", "Ngoại tại (extrinsic)"],
-    ["Câu hỏi", "LEX của LLM có giống LEX người viết không?", "KB từ LLM có giúp LangPro chứng minh được không?"],
-    ["Dữ liệu", "362 bài (có đáp án mẫu của người)", "1000 bài SNLI entailment (không cần đáp án người)"],
-    ["Luồng", "(P, H) → LLM → nhãn + LEX → so với tham chiếu", "(P, H) → LLM → LEX → KB → LangPro → entailment / neutral"],
-    ["Chỉ số", "EM, micro-P/R/F1 (%)", "số bài chứng minh được trên 1000"],
-    ["Điều kiện", "8 LLM × 5 lượt", "5 LLM nhỏ (ngân sách)"],
-  ], 0.6, 2.75, [1.9, 5.1, 5.15], { fs: 15, rowH: [0.5, 0.7, 0.7, 0.8, 0.6, 0.6], boldFirstCol: true }));
-}
-
-// ================================================================== 6. Data
-{
-  const t2 = S.table2.stats;
-  const s = slide("Dữ liệu: 362 bài entailment, nhiều tham chiếu LEX", SEC2, "IAA là mốc: người so với người đạt EM 80,9 và F1 84,9.");
-  tracker(s, [1]);
-  step(s, 1, 0, "362 bài, 1108 tập LEX", () => {
-    stat(s, 0.6, 1.45, 2.8, String(t2.total_problems), "bài toán (280 SNLI · 82 SICK)");
-    stat(s, 3.6, 1.45, 2.8, String(t2.total_lex), "tập LEX tham chiếu (kể cả LEX thứ 4)", HEX.brick);
-  });
-  step(s, 3, 0, "IAA: người so với người", () => {
-    stat(s, 6.6, 1.45, 2.8, "80.9 %", "EM trung bình giữa người gán nhãn (IAA)", HEX.mid);
-    stat(s, 9.6, 1.45, 3.2, "84.9 %", "micro-F1 trung bình giữa người gán nhãn", HEX.slate);
-  });
-  step(s, 2, 0, "Mọi bài đều là entailment", () => darkCard(s, 0.6, 5.75, 6.0, 1.05, [{ text: "Mọi bài đều có nhãn gốc entailment. ", options: { bold: true, color: HEX.amber } }, { text: "Nên nếu LLM trả lời non-entailment thì sai nhãn: bị tính một quan hệ thừa và EM sai.", options: { color: "FFFFFF" } }], 13));
-  step(s, 4, 0, "Quy trình xây dựng", () => {
-    H(s, "Quy trình xây dựng", 0.6, 3.0, 6);
-    ["Mỗi tác giả chọn 70–100 bài entailment (20–30 % có LEX rỗng)", "Mỗi bài được 2 người khác gán LEX độc lập → 3 LEX/bài", "Adjudication: sửa lỗi, giữ biến thể hợp lệ, thêm LEX thứ 4 (22 bài)"].forEach((t, i) => {
-      badge(s, 0.6, 3.55 + i * 0.7, 0.5, String(i + 1));
-      T(s, t, 1.3, 3.55 + i * 0.7, 5.3, 0.6, { fontSize: 14, valign: "middle" });
+  const blocks = [["HEADER", "Định nghĩa bài toán và 6 luật: hợp lý, không bỏ tính từ, lemma, không mạo từ, không giới ngữ"], ["EXAMPLES", "9 ví dụ (8 entailment, 1 non-entailment), kèm cả đầu ra không mong muốn"], ["CALIBRATION", "Hiệu chỉnh: chỉ xuất quan hệ cần thiết, không suy diễn xã hội hay sự kiện"], ["FOOTER", "Khuôn đầu ra cố định: answer + relations, để parser đọc được"]];
+  step(s, 4, 0, "Prompt: bốn khối", () => {
+    H(s, "Prompt", 6.9, 1.3, 5.8, HEX.teal);
+    blocks.forEach((b, k) => {
+      const y = 1.8 + k * 0.95;
+      card(s, 6.9, y, 5.85, 0.85);
+      T(s, b[0], 7.1, y + 0.05, 5.4, 0.3, { fontFace: "Courier New", fontSize: 13, bold: true, color: HEX.teal, valign: "middle" });
+      T(s, b[1], 7.1, y + 0.38, 5.4, 0.45, { fontSize: 12.5 });
     });
   });
-  step(s, 5, 0, "Phân bố kích thước LEX", () => s.addChart(pres.charts.BAR, [{ name: "Tỉ lệ LEX (%)", labels: ["0 quan hệ", "1 quan hệ", "2 quan hệ", "≥3 quan hệ"], values: [t2.size0_pct, t2.size1_pct, t2.size2_pct, t2.size3plus_pct].map((v) => Math.round(v * 10) / 10) }], {
-    ...chartBase, x: 7.2, y: 3.4, w: 5.6, h: 3.4, barDir: "col", chartColors: [HEX.teal], title: "Phân bố kích thước LEX (%)", titleFontSize: 14,
-    showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 12, dataLabelFormatCode: "0.0", showLegend: false, catAxisLabelFontSize: 12, valAxisMaxVal: 60 }));
-}
-
-// ================================================================== 8. Prompt
-{
-  const s = slide("Prompt: quy tắc định dạng + 9 ví dụ + hiệu chỉnh độ chính xác", SEC2, "Bốn khối ghép thành prompt; biểu đồ là ablation ở Appendix C.");
-  tracker(s, [2]);
-  const blocks = [["HEADER", "Định nghĩa + 6 luật: hợp lý, không bỏ tính từ, không trợ động từ, lemma, không mạo từ, không giới ngữ"], ["EXAMPLES", "9 ví dụ (8 entailment, 1 non-entailment), kèm “unwanted output” + giải thích"], ["CALIBRATION", "Hiệu chỉnh: chỉ xuất quan hệ cần thiết, không dùng suy diễn xã hội / sự kiện"]];
-  blocks.forEach((b, k) => step(s, k + 1, 0, "Khối " + b[0], () => {
-    const y = 1.4 + k * 1.3;
-    card(s, 0.6, y, 6.4, 1.15);
-    T(s, b[0], 0.8, y + 0.1, 5.9, 0.35, { fontFace: "Courier New", fontSize: 14, bold: true, color: HEX.teal, valign: "middle" });
-    T(s, b[1], 0.8, y + 0.48, 5.9, 0.62, { fontSize: 13 });
-  }));
-  step(s, 4, 0, "Khối FOOTER: khuôn đầu ra", () => {
-    T(s, "FOOTER: khuôn đầu ra", 0.6, 5.3, 6.4, 0.35, { fontFace: "Courier New", fontSize: 14, bold: true, color: HEX.teal, valign: "middle" });
-    code(s, 0.6, 5.7, 6.4, 1.05, ["answer: entailment", "relations: { entails(start up, run) }"], 15);
+  step(s, 5, 0, "Ablation và đối chiếu prompt", () => {
+    card(s, 6.9, 5.7, 5.85, 1.05, HEX.pale);
+    T(s, "Paper thử 4 mức prompt: F1 từ 43,8 (zero-shot) lên 69,2 (few-shot + hiệu chỉnh). Nhóm chép tay prompt, giống bản tác giả 129/129 dòng.", 7.1, 5.73, 5.45, 1.0, { fontSize: 13, valign: "middle" });
   });
-  step(s, 5, 0, "Ablation: 4 mức prompt", () => s.addChart(pres.charts.BAR, [{ name: "micro-F1 (%)", labels: ["Zero-shot cơ bản", "Zero-shot + quy tắc", "Few-shot", "Few-shot precision"], values: [43.8, 53.5, 65.2, 69.2] }], {
-    ...chartBase, x: 7.3, y: 1.4, w: 5.5, h: 4.2, barDir: "col", chartColors: [HEX.teal], title: "Chọn prompt (Appendix C): micro-F1 trung bình 4 mô hình", titleFontSize: 14,
-    showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 12, dataLabelFormatCode: "0.0", showLegend: false, catAxisLabelFontSize: 12, valAxisMaxVal: 80, valAxisMinVal: 0 }));
-  step(s, 6, 0, "Chọn mức cuối, đối chiếu prompt", () => darkCard(s, 7.3, 5.75, 5.5, 1.0, [{ text: "Chọn mức cuối ", options: { bold: true, color: HEX.amber } }, { text: "(few-shot + calibration). Nhóm chép tay prompt và đối chiếu với bản tác giả dùng: giống từng dòng (129/129).", options: { color: "FFFFFF" } }], 13));
-}
-
-// ================================================================== N3. One problem through the pipeline
-{
-  const s = slide("Một bài đi qua toàn bộ pipeline (ví dụ thật)", SEC2, "Bài có thật trong dữ liệu; câu trả lời là lượt 1 thật của Haiku 5.5.");
-  tracker(s, [2]);
-  const rows = [
-    ["1. Bài toán và đáp án người", [{ text: "P: The lady is slicing a tomato · H: Someone is cutting a tomato", options: { breakLine: true } }, { text: "Đáp án: Jorryt, Lasha, Stefan đều { lady ⊑ someone, slice ⊑ cut }", options: { color: HEX.mid } }]],
-    ["2. Prompt", [{ text: "Prompt 6.931 ký tự = luật + 9 ví dụ + calibration + khuôn đầu ra. Đuôi prompt:", options: { breakLine: true } }, { text: "premise: The lady is slicing a tomato / hypothesis: Someone is cutting a tomato / correct output:", options: { fontFace: "Courier New", fontSize: 11, color: HEX.mid } }]],
-    ["3. LLM trả lời", [{ text: "Một lời gọi độc lập, không công cụ, không lưu phiên → câu trả lời thô (lượt 1):", options: { breakLine: true } }, { text: "answer: entailment   relations: { entails(lady, person), entails(slice, cut) }", options: { fontFace: "Courier New", fontSize: 11, color: HEX.mid } }]],
-    ["4. Đọc câu trả lời", [{ text: "Nhãn: entailment · Quan hệ: lady ⊑ person, slice ⊑ cut", options: {} }]],
-    ["5. Chấm điểm", [{ text: "So với 3 đáp án: TP = 1, FP = 1, FN = 1, EM sai (lady ⊑ person khác lady ⊑ someone)", options: {} }]],
-  ];
-  rows.forEach((r, k) => step(s, k + 1, 0, r[0], () => {
-    const y = 1.3 + k * 0.97;
-    card(s, 0.6, y, 12.15, 0.87);
-    badge(s, 0.75, y + 0.22, 0.42, String(k + 1), k === 4 ? HEX.brick : HEX.teal);
-    T(s, r[0], 1.35, y, 2.9, 0.87, { fontSize: 15, bold: true, color: HEX.teal, valign: "middle" });
-    T(s, r[1], 4.35, y, 8.2, 0.87, { fontSize: 14, valign: "middle" });
-  }));
-  step(s, 6, 0, "Lượt khác của cùng bài", () => darkCard(s, 0.6, 6.2, 12.15, 0.7, [{ text: "Lượt 2–5 của cùng bài: ", options: { bold: true, color: HEX.amber } }, { text: "entails(lady, someone) → TP = 2, EM đúng. LLM không ổn định giữa các lượt, nên paper chạy 5 lượt và nhóm thử bỏ phiếu.", options: { color: "FFFFFF" } }], 14));
-}
-
-// ================================================================== 9. Metrics (scoring.py)
-{
-  const s = slide("Độ đo: chấm một bài rồi cộng dồn", SEC2, "Phần trái là quy tắc, phần phải là ví dụ; ví dụ biến mất trước khi sang quy tắc tiếp theo.");
-  tracker(s, [3]);
-  const rules = [[1, "So với mọi tham chiếu, lấy khớp tốt nhất", "Mỗi bài có 1–4 đáp án mẫu; chấm với từng đáp án, giữ đáp án có (F1, TP, −FP, −FN) lớn nhất."],
-                 [2, "TP, FP, FN và EM", "TP: LLM viết, người cũng viết. FP: LLM thừa. FN: LLM sót. EM: bằng nguyên một đáp án mẫu."],
-                 [4, "micro: cộng dồn rồi mới tính", "Cộng TP, FP, FN của mọi bài, rồi tính P, R, F1 một lần. Precision không xác định → 100."],
-                 [6, "Dự đoán non-entailment bị phạt", "Coi là một quan hệ giả không khớp đáp án nào, kể cả đáp án rỗng: +1 FP, EM sai."]];
-  rules.forEach((r, k) => step(s, r[0], 0, r[1], () => {
-    const y = 1.4 + k * 1.35;
-    card(s, 0.6, y, 5.7, 1.2);
-    T(s, r[1], 0.8, y + 0.08, 5.3, 0.4, { fontSize: 16, bold: true, color: HEX.teal, valign: "middle" });
-    T(s, r[2], 0.8, y + 0.5, 5.3, 0.7, { fontSize: 14 });
-  }));
-  step(s, 1, 3, "Ví dụ best-match", () => {
-    H(s, "Ví dụ: LLM viết {a⊑b, c⊑d}", 6.7, 1.4, 6);
-    table(s, [["Đáp án mẫu", "TP", "FP", "FN", "F1"], ["Ettore {a⊑b}", 1, 1, 0, "0.67"], ["Stefan {a⊑b, c⊑d}", 2, 0, 0, { text: "1.00", options: { bold: true, color: HEX.teal } }]], 6.7, 1.9, [2.55, 0.8, 0.8, 0.8, 1.1], { rowH: 0.55, fs: 15 });
-    T(s, "Chọn Stefan (F1 cao nhất); EM đúng vì bằng đáp án của Stefan.", 6.7, 3.75, 6.0, 0.7, { fontSize: 15, color: HEX.mid });
-  });
-  step(s, 4, 5, "Ví dụ micro ba bài", () => {
-    H(s, "Ví dụ: ba bài, cộng dồn", 6.7, 1.4, 6);
-    table(s, [["Bài", "Đáp án mẫu", "LLM viết", "TP/FP/FN", "EM"], ["1", "{a⊑b, c⊑d}", "{a⊑b, c⊑d}", "2/0/0", "đúng"], ["2", "{e⊑f}", "{e⊑f, g⊑h}", "1/1/0", "sai"], ["3", "{}", "{}", "0/0/0", "đúng"]], 6.7, 1.9, [0.6, 1.8, 1.8, 1.2, 0.65], { rowH: 0.55, fs: 14 });
-    T(s, "Tổng: TP=3, FP=1, FN=0 → P = 75 %, R = 100 %, F1 = 85,7 %, EM = 66,7 %.", 6.7, 4.3, 6.0, 0.8, { fontSize: 15, bold: true, color: HEX.teal });
-  });
-  step(s, 6, 0, "Ví dụ non-entailment", () => {
-    H(s, "Ví dụ: LLM trả lời non-entailment", 6.7, 1.4, 6);
-    table(s, [["Đáp án mẫu", "TP", "FP", "FN", "EM"], ["{a⊑b}", 0, 1, 1, "sai"], ["{a⊑b, c⊑d}", 0, 1, 2, "sai"], ["{} (rỗng)", 0, 1, 0, "sai"]], 6.7, 1.9, [2.3, 0.8, 0.8, 0.8, 1.3], { rowH: 0.55, fs: 15 });
-  });
-  step(s, 7, 0, "Vì sao dùng quan hệ giả", () => darkCard(s, 6.7, 4.45, 6.05, 2.2, [{ text: "Vì sao quan hệ giả? ", options: { bold: true, color: HEX.amber } }, { text: "Nếu coi dự đoán là tập rỗng, bài có đáp án rỗng (37 % số bài) sẽ được điểm tuyệt đối dù LLM trả lời sai nhãn. Cách này suy ra từ Table 3 và được kiểm chứng: chấm lại 14.480 output do tác giả lưu (8 LLM của paper) khớp Table 3 ở 6/8 mô hình, từng chữ số.", options: { color: "FFFFFF" } }], 15));
 }
 
 // ================================================================== 10. Lemma + baselines
 {
   const s = slide("Lemma hoá và baseline: hai thứ phục vụ so sánh", SEC2, "Mẫu bấm: (1) lemma hoá là gì → (2) pipeline lemma hoá → (3) pipeline biến mất → (4) baseline là gì → (5)(6)(7) chi tiết baseline.");
-  tracker(s, [3]);
   step(s, 1, 0, "Lemma hoá là gì", () => {
     H(s, "Lemma hoá là gì?", 0.6, 1.3, 6, HEX.teal);
     T(s, "Đưa từ về dạng gốc để không phạt LLM vì khác dạng từ: starts up → start up, is running → be run. Áp cho cả dự đoán và đáp án mẫu; dùng cho cột lemmatized F1.", 0.6, 1.75, 12.1, 0.9, { fontSize: 18 });
@@ -437,9 +333,89 @@ const SEC1 = "I. Trực giác và bài toán", SEC2 = "II. Phương pháp (trọ
   });
 }
 
+// ================================================================== 7. Method: pipeline, two evaluations
+{
+  const s = slide("Phương pháp: một pipeline, hai cách đánh giá", SEC3, "Sơ đồ rồi biến mất để nhường chỗ cho bảng so sánh nội tại và ngoại tại.");
+  tracker(s, [1, 2, 3, 4]);
+  step(s, 1, 0, "Điểm nhấn của phương pháp", () => T(s, "Điểm nhấn: LLM không dự đoán nhãn hay dịch sang logic – chỉ đề xuất tri thức từ vựng; LangPro tự quyết định tri thức đó có đủ để chứng minh hay không.", 0.6, 1.45, 8.2, 1.2, { fontSize: 20, color: HEX.mid, italic: true }));
+  const box = (x, y, w, h, t, fill, col) => { card(s, x, y, w, h, fill); T(s, t, x + 0.1, y, w - 0.2, h, { fontSize: 16, bold: true, align: "center", valign: "middle", color: col || HEX.ink }); };
+  step(s, 2, 4, "Pipeline: P,H → LLM → LEX", () => {
+    box(0.6, 3.0, 2.2, 1.3, "Bài toán NLI\n(P, H)", HEX.mist);
+    box(3.4, 3.0, 2.4, 1.3, "LLM + prompt\n(9 ví dụ, 6 quy tắc)", HEX.teal, "FFFFFF");
+    box(6.4, 3.0, 2.1, 1.3, "Nhãn + tập LEX\n{ a ⊑ b }", HEX.mist);
+    arrow(s, 2.8, 3.65, 3.4, 3.65); arrow(s, 5.8, 3.65, 6.4, 3.65);
+  });
+  step(s, 3, 4, "Hai cách dùng LEX", () => {
+    arrow(s, 8.5, 3.45, 9.2, 2.6);
+    card(s, 9.2, 1.9, 3.6, 1.2);
+    T(s, [{ text: "Nội tại: ", options: { bold: true, color: HEX.teal } }, { text: "so LEX của LLM với LEX do người viết" }], 9.35, 1.95, 3.3, 1.1, { fontSize: 16, valign: "middle" });
+    arrow(s, 8.5, 3.85, 9.2, 4.7);
+    card(s, 9.2, 4.2, 3.6, 1.2);
+    T(s, [{ text: "Ngoại tại: ", options: { bold: true, color: HEX.brick } }, { text: "đưa LEX vào LangPro làm kho tri thức" }], 9.35, 4.25, 3.3, 1.1, { fontSize: 16, valign: "middle" });
+  });
+  step(s, 4, 0, "Bảng so sánh nội tại / ngoại tại", () => table(s, [
+    ["", "Nội tại (intrinsic)", "Ngoại tại (extrinsic)"],
+    ["Câu hỏi", "LEX của LLM có giống LEX người viết không?", "KB từ LLM có giúp LangPro chứng minh được không?"],
+    ["Dữ liệu", "362 bài (có đáp án mẫu của người)", "1000 bài SNLI entailment (không cần đáp án người)"],
+    ["Luồng", "(P, H) → LLM → nhãn + LEX → so với tham chiếu", "(P, H) → LLM → LEX → KB → LangPro → entailment / neutral"],
+    ["Chỉ số", "EM, micro-P/R/F1 (%)", "số bài chứng minh được trên 1000"],
+  ], 0.6, 2.75, [1.9, 5.1, 5.15], { fs: 15, rowH: [0.5, 0.75, 0.75, 0.85, 0.65], boldFirstCol: true }));
+}
+
+// ================================================================== N3. One problem through the pipeline
+{
+  const s = slide("Một bài thật: từ đề bài đến câu trả lời của LLM", SEC3, "Bài có thật trong dữ liệu; câu trả lời là lượt 1 thật của Haiku 5.5.");
+  tracker(s, [2]);
+  const rows = [
+    ["1. Bài toán và đáp án người", [{ text: "P: The lady is slicing a tomato · H: Someone is cutting a tomato", options: { breakLine: true } }, { text: "Đáp án: Jorryt, Lasha, Stefan đều { lady ⊑ someone, slice ⊑ cut }", options: { color: HEX.mid } }]],
+    ["2. Prompt", [{ text: "Prompt 6.931 ký tự = luật + 9 ví dụ + calibration + khuôn đầu ra. Đuôi prompt:", options: { breakLine: true } }, { text: "premise: The lady is slicing a tomato / hypothesis: Someone is cutting a tomato / correct output:", options: { fontFace: "Courier New", fontSize: 11, color: HEX.mid } }]],
+    ["3. LLM trả lời", [{ text: "Một lời gọi độc lập, không công cụ, không lưu phiên → câu trả lời thô (lượt 1):", options: { breakLine: true } }, { text: "answer: entailment   relations: { entails(lady, person), entails(slice, cut) }", options: { fontFace: "Courier New", fontSize: 11, color: HEX.mid } }]],
+    ["4. Đọc câu trả lời", [{ text: "Nhãn: entailment · Quan hệ: lady ⊑ person, slice ⊑ cut", options: {} }]],
+  ];
+  rows.forEach((r, k) => step(s, k + 1, 0, r[0], () => {
+    const y = 1.3 + k * 0.97;
+    card(s, 0.6, y, 12.15, 0.87);
+    badge(s, 0.75, y + 0.22, 0.42, String(k + 1));
+    T(s, r[0], 1.35, y, 2.9, 0.87, { fontSize: 15, bold: true, color: HEX.teal, valign: "middle" });
+    T(s, r[1], 4.35, y, 8.2, 0.87, { fontSize: 14, valign: "middle" });
+  }));
+  step(s, 5, 0, "Rẽ hai nhánh", () => darkCard(s, 0.6, 5.3, 12.15, 1.3, [{ text: "LLM không ổn định giữa các lượt ", options: { bold: true, color: HEX.amber } }, { text: "(lượt khác viết lady ⊑ someone), nên paper chạy 5 lượt. ", options: { color: "FFFFFF" } }, { text: "Từ đây câu trả lời rẽ hai nhánh: ", options: { bold: true, color: HEX.amber } }, { text: "chấm với đáp án người (nội tại) hoặc đưa vào LangPro (ngoại tại).", options: { color: "FFFFFF" } }], 15));
+}
+
+// ================================================================== 9. Metrics (scoring.py)
+{
+  const s = slide("Độ đo: chấm một bài rồi cộng dồn", SEC3, "Phần trái là quy tắc, phần phải là ví dụ; ví dụ biến mất trước khi sang quy tắc tiếp theo.");
+  tracker(s, [3]);
+  const rules = [[1, "So với mọi tham chiếu, lấy khớp tốt nhất", "Mỗi bài có 1–4 đáp án mẫu; chấm với từng đáp án, giữ đáp án có (F1, TP, −FP, −FN) lớn nhất."],
+                 [2, "TP, FP, FN và EM", "TP: LLM viết, người cũng viết. FP: LLM thừa. FN: LLM sót. EM: bằng nguyên một đáp án mẫu."],
+                 [4, "micro: cộng dồn rồi mới tính", "Cộng TP, FP, FN của mọi bài, rồi tính P, R, F1 một lần. Precision không xác định → 100."],
+                 [6, "Dự đoán non-entailment bị phạt", "Coi là một quan hệ giả không khớp đáp án nào, kể cả đáp án rỗng: +1 FP, EM sai."]];
+  rules.forEach((r, k) => step(s, r[0], 0, r[1], () => {
+    const y = 1.4 + k * 1.35;
+    card(s, 0.6, y, 5.7, 1.2);
+    T(s, r[1], 0.8, y + 0.08, 5.3, 0.4, { fontSize: 16, bold: true, color: HEX.teal, valign: "middle" });
+    T(s, r[2], 0.8, y + 0.5, 5.3, 0.7, { fontSize: 14 });
+  }));
+  step(s, 1, 3, "Ví dụ best-match", () => {
+    H(s, "Ví dụ: LLM viết {a⊑b, c⊑d}", 6.7, 1.4, 6);
+    table(s, [["Đáp án mẫu", "TP", "FP", "FN", "F1"], ["Ettore {a⊑b}", 1, 1, 0, "0.67"], ["Stefan {a⊑b, c⊑d}", 2, 0, 0, { text: "1.00", options: { bold: true, color: HEX.teal } }]], 6.7, 1.9, [2.55, 0.8, 0.8, 0.8, 1.1], { rowH: 0.55, fs: 15 });
+    T(s, "Chọn Stefan (F1 cao nhất); EM đúng vì bằng đáp án của Stefan.", 6.7, 3.75, 6.0, 0.7, { fontSize: 15, color: HEX.mid });
+  });
+  step(s, 4, 5, "Ví dụ micro ba bài", () => {
+    H(s, "Ví dụ: ba bài, cộng dồn", 6.7, 1.4, 6);
+    table(s, [["Bài", "Đáp án mẫu", "LLM viết", "TP/FP/FN", "EM"], ["1", "{a⊑b, c⊑d}", "{a⊑b, c⊑d}", "2/0/0", "đúng"], ["2", "{e⊑f}", "{e⊑f, g⊑h}", "1/1/0", "sai"], ["3", "{}", "{}", "0/0/0", "đúng"]], 6.7, 1.9, [0.6, 1.8, 1.8, 1.2, 0.65], { rowH: 0.55, fs: 14 });
+    T(s, "Tổng: TP=3, FP=1, FN=0 → P = 75 %, R = 100 %, F1 = 85,7 %, EM = 66,7 %.", 6.7, 4.3, 6.0, 0.8, { fontSize: 15, bold: true, color: HEX.teal });
+  });
+  step(s, 6, 0, "Ví dụ non-entailment", () => {
+    H(s, "Ví dụ: LLM trả lời non-entailment", 6.7, 1.4, 6);
+    table(s, [["Đáp án mẫu", "TP", "FP", "FN", "EM"], ["{a⊑b}", 0, 1, 1, "sai"], ["{a⊑b, c⊑d}", 0, 1, 2, "sai"], ["{} (rỗng)", 0, 1, 0, "sai"]], 6.7, 1.9, [2.3, 0.8, 0.8, 0.8, 1.3], { rowH: 0.55, fs: 15 });
+  });
+  step(s, 7, 0, "Vì sao dùng quan hệ giả", () => darkCard(s, 6.7, 4.45, 6.05, 2.2, [{ text: "Vì sao quan hệ giả? ", options: { bold: true, color: HEX.amber } }, { text: "Nếu coi dự đoán là tập rỗng, bài có đáp án rỗng (37 % số bài) sẽ được điểm tuyệt đối dù LLM trả lời sai nhãn. Cách này suy ra từ Table 3 và được kiểm chứng: chấm lại 14.480 output do tác giả lưu (8 LLM của paper) khớp Table 3 ở 6/8 mô hình, từng chữ số.", options: { color: "FFFFFF" } }], 15));
+}
+
 // ================================================================== N1. LangPro and KB through Figure 1
 {
-  const s = slide("LangPro và KB qua ví dụ Figure 1: chứng minh bằng phản chứng", SEC2, "Bốn bước ở bên trái, kết quả chạy thật ở bên phải.");
+  const s = slide("LangPro và KB qua ví dụ Figure 1: chứng minh bằng phản chứng", SEC3, "Bốn bước ở bên trái, kết quả chạy thật ở bên phải.");
   tracker(s, [4]);
   const L = [["KB là gì?", "Kho quan hệ LangPro được tin: các dòng isa_wn(a, b) = “a là một loại b”. Nguồn: WordNet và/hoặc LLM."], ["Giả sử ngược lại", "P đúng và H sai: có người trông thú giữ một chinchilla, nhưng không ai giữ một con vật nhỏ."], ["Dùng KB suy ra thêm", "Có zoo keeper ⊑ person và chinchilla ⊑ small animal ⇒ có một người giữ một con vật nhỏ."], ["Mâu thuẫn ⇒ entailment", "Trái với “H sai” ở mọi nhánh: tableau đóng ⇒ entailment. Còn nhánh mở ⇒ neutral."]];
   L.forEach((r, k) => step(s, k + 1, 0, r[0], () => {
@@ -458,7 +434,7 @@ const SEC1 = "I. Trực giác và bài toán", SEC2 = "II. Phương pháp (trọ
 
 // ================================================================== N2. From LLM relations to LangPro's verdict
 {
-  const s = slide("Ngoại tại: từ quan hệ của LLM đến kết luận", SEC2, "Bộ lọc và LangPro biến mất để nhường chỗ cho vòng agentic và bảng năm cấu hình.", true);
+  const s = slide("Ngoại tại: từ quan hệ của LLM đến kết luận", SEC3, "Bộ lọc và LangPro biến mất để nhường chỗ cho vòng agentic và bảng năm cấu hình.", true);
   tracker(s, [4]);
   step(s, 1, 0, "Luồng ngoại tại", () => [["LLM viết quan hệ", "mỗi bài một lượt"], ["Đọc câu trả lời", "tách các cặp a ⊑ b"], ["Lọc quan hệ", "chỉ giữ quan hệ bám P và H"], ["Chuẩn bị cho LangPro", "câu → cây cú pháp; KB → Prolog"], ["Chứng minh", "tableau đóng hay mở"]].forEach((b, i) => {
     const x = 0.6 + i * 2.47;
@@ -471,12 +447,11 @@ const SEC1 = "I. Trực giác và bài toán", SEC2 = "II. Phương pháp (trọ
     H(s, "Bộ lọc: LLM viết 5 quan hệ, giữ 2", 0.6, 2.65, 6.4);
     table(s, [["Quan hệ LLM viết", "Kết quả", "Lý do"], ["zoo keeper ⊑ person", { text: "giữ", options: { bold: true, color: HEX.teal } }, "đúng P và H"], ["chinchilla ⊑ small animal", { text: "giữ", options: { bold: true, color: HEX.teal } }, "đúng P và H"], ["dog ⊑ animal", "bỏ", "“dog” không có trong P"], ["holds ⊑ holds", "bỏ", "hai đối số trùng"], ["zoo keeper ⊑ mammal", "bỏ", "“mammal” không có trong H"]], 0.6, 3.1, [2.6, 0.9, 2.9], { fs: 12.5, rowH: 0.55, align: ["left", "center", "left"] });
   });
-  step(s, 3, 4, "EasyCCG, LangPro, kết luận", () => [["EasyCCG", "Câu → cây CCG; lỗi do dấu , : ; thì bỏ dấu rồi thử lại (47 → 2 bài lỗi)."], ["LangPro", "Tối đa 30 giây mỗi bài; tắt WordNet khi cần đo riêng đóng góp của LLM."], ["Kết luận", "Tableau entailment đóng → entailment. Lỗi parse/prover tính riêng, không đổi thành neutral."]].forEach((c, k) => {
-    const y = 2.65 + k * 1.35;
-    card(s, 7.3, y, 5.45, 1.22);
-    T(s, c[0], 7.5, y + 0.05, 5.05, 0.38, { fontSize: 14, bold: true, color: HEX.teal, valign: "middle" });
-    T(s, c[1], 7.5, y + 0.43, 5.05, 0.78, { fontSize: 12.5 });
-  }));
+  step(s, 3, 4, "Lưu ý khi đếm kết quả", () => {
+    card(s, 7.3, 2.65, 5.45, 3.4);
+    T(s, "Lưu ý khi đếm kết quả", 7.5, 2.75, 5.05, 0.4, { fontSize: 15, bold: true, color: HEX.teal, valign: "middle" });
+    T(s, bulletsArr(["Mỗi bài LangPro chạy tối đa 30 giây", "Lỗi phân tích câu hoặc lỗi LangPro được đếm riêng, không tính là neutral", "Câu có dấu , : ; bị bỏ dấu rồi thử lại (47 → 2 bài lỗi)"], 14), 7.5, 3.25, 5.05, 2.7);
+  });
   step(s, 5, 0, "Vòng agentic", () => {
     [["LLM₁ + LangPro", HEX.mist, HEX.ink], ["Chứng minh được?", HEX.mist, HEX.ink], ["Critic chẩn đoán", HEX.teal, "FFFFFF"], ["Refine viết KB mới", HEX.teal, "FFFFFF"], ["Lọc → LangPro lần 2", HEX.mist, HEX.ink]].forEach((b, i) => {
       const x = 0.6 + i * 2.47;
@@ -491,7 +466,7 @@ const SEC1 = "I. Trực giác và bài toán", SEC2 = "II. Phương pháp (trọ
 
 // ================================================================== 12. Experiments of the group: two models, scenarios
 {
-  const s = slide("Thực nghiệm: hai mô hình Claude 5.5 và năm kịch bản", SEC3, "Nhóm chạy hai mô hình; các mô hình của paper chỉ được chấm lại.");
+  const s = slide("Thực nghiệm: hai mô hình Claude 5.5 và năm kịch bản", SEC4, "Nhóm chạy hai mô hình; các mô hình của paper chỉ được chấm lại.");
   const mc = [["Claude Haiku 5.5", ["Nội tại: 5 lượt trên 362 bài", "Ngoại tại: 1000 bài SNLI, 5 cấu hình", "Cải tiến: validator, refine, align-first"], HEX.teal], ["Claude Sonnet 5.5", ["Nội tại: 3 lượt trên 362 bài", "Cải tiến: validator, refine, align-first", "Ngoại tại: không chạy"], HEX.mid]];
   step(s, 1, 3, "Hai mô hình đã chạy", () => mc.forEach((m, i) => {
     const x = 0.6 + i * 6.2;
@@ -520,7 +495,7 @@ const SEC1 = "I. Trực giác và bài toán", SEC2 = "II. Phương pháp (trọ
 // ================================================================== 13. S1-S3: replication checks
 {
   const t2 = S.table2.stats, ia = S.table2.iaa;
-  const s = slide("Kết quả 1: kiểm chứng cài đặt với paper (S1–S3)", SEC3, "S1 (Table 2) → biến mất → S2 (Table 3) → biến mất → S3 (baseline).");
+  const s = slide("Kết quả 1: kiểm chứng cài đặt với paper (S1–S3)", SEC4, "S1 (Table 2) → biến mất → S2 (Table 3) → biến mất → S3 (baseline).");
   const hdr = (t) => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: HEX.ink }, fontFace: "Calibri", fontSize: 13, align: "center", valign: "middle" } });
   const cell = (t, o) => ({ text: String(t), options: Object.assign({ fontFace: "Calibri", fontSize: 13, color: HEX.ink, align: "center", valign: "middle" }, o || {}) });
   step(s, 1, 2, "S1: khớp Table 2 (thống kê, IAA)", () => {
@@ -562,7 +537,7 @@ const SEC1 = "I. Trực giác và bài toán", SEC2 = "II. Phương pháp (trọ
   const cl = Object.fromEntries(S.claude.map((r) => [r.model, r]));
   const hk = cl["claude-haiku-5-5"], sn = cl["claude-sonnet-5-5"];
   const e = S.ext, wn = S.wn_only.proved;
-  const s = slide("Kết quả 2: Claude 5.5 và ngoại tại (S4–S5)", SEC3, "S4 (nội tại với Claude 5.5) → biến mất → S5 (ngoại tại với LangPro).");
+  const s = slide("Kết quả 2: Claude 5.5 và ngoại tại (S4–S5)", SEC4, "S4 (nội tại với Claude 5.5) → biến mất → S5 (ngoại tại với LangPro).");
   step(s, 1, 2, "S4: bảng Claude 5.5 so với paper", () => {
     const hi = { bold: true, color: HEX.teal };
     table(s, [["Mô hình (số lượt)", "EM", "micro-F1", "P", "R", "% non-entail.", "F1 Table 5-view"],
@@ -592,7 +567,7 @@ const SEC1 = "I. Trực giác và bài toán", SEC2 = "II. Phương pháp (trọ
 
 // ================================================================== NEW. Limitations vs paper
 {
-  const s = slide("Giới hạn của thực nghiệm so với paper", SEC3, "Nói thẳng những gì nhóm không làm được và hệ quả khi đọc số liệu.");
+  const s = slide("Giới hạn của thực nghiệm so với paper", SEC4, "Nói thẳng những gì nhóm không làm được và hệ quả khi đọc số liệu.");
   const R = [
     ["Mô hình đã chạy", "Chỉ Claude Haiku 5.5 và Sonnet 5.5 qua CLI (3–5 lượt). Paper chạy 8 LLM (GPT, Gemini, Gemma, Claude 4.5) × 5 lượt; 8 LLM đó nhóm chỉ chấm lại từ output tác giả lưu. Không so điểm tuyệt đối giữa hai bên."],
     ["Ngoại tại", "Một mô hình (Haiku 5.5). Baseline WordNet-only 127 so với 157 của paper: chưa xác định nguyên nhân (tập 1000 bài không giống hệt, phiên bản spaCy/EasyCCG/LangPro). Vì vậy so mức tăng (+42 so với +33), không so điểm tuyệt đối."],
@@ -616,7 +591,7 @@ const SEC1 = "I. Trực giác và bài toán", SEC2 = "II. Phương pháp (trọ
   const keys = Object.keys(lab);
   const hdrC = (t) => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: HEX.ink }, fontFace: "Calibri", fontSize: 12, align: "center", valign: "middle" } });
   const cellC = (t, o) => ({ text: String(t), options: Object.assign({ fontFace: "Calibri", fontSize: 12, color: HEX.ink, align: "center", valign: "middle" }, o || {}) });
-  const s = slide("Từ lỗi đến cải tiến: chọn 2 hướng hiệu quả nhất", SEC4, "Phân tích lỗi gợi ý hướng cải tiến; bốn hướng đã thử, giữ hai hướng tốt nhất.");
+  const s = slide("Từ lỗi đến cải tiến: chọn 2 hướng hiệu quả nhất", SEC5, "Phân tích lỗi gợi ý hướng cải tiến; bốn hướng đã thử, giữ hai hướng tốt nhất.");
   step(s, 1, 0, "Các loại quan hệ sai của 8 LLM", () => s.addChart(pres.charts.BAR, [{ name: "% quan hệ sai", labels: keys.map((k) => lab[k]), values: keys.map((k) => Math.round((1000 * (err[k] || 0)) / total) / 10) }], {
     ...chartBase, x: 0.6, y: 1.3, w: 5.4, h: 3.6, barDir: "bar", chartColors: [HEX.brick], title: "Quan hệ sai trong output đã lưu của 8 LLM của paper (%)", showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.0", showLegend: false, catAxisOrientation: "maxMin", valAxisMaxVal: 45, valAxisMinVal: 0 }));
   step(s, 2, 0, "Gợi ý hướng cải tiến", () => T(s, "15.7 % quan hệ sai là “bỏ tính từ” dù prompt đã cấm; 20.6 % sinh thừa khi LEX vàng rỗng → có thể kiểm tra bằng luật hoặc ép mô hình nghĩ kỹ hơn.", 0.6, 5.0, 5.4, 1.3, { fontSize: 14, color: HEX.mid }));
@@ -640,7 +615,7 @@ const SEC1 = "I. Trực giác và bài toán", SEC2 = "II. Phương pháp (trọ
   const hdrC = (t) => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: HEX.ink }, fontFace: "Calibri", fontSize: 13, align: "center", valign: "middle" } });
   const cellC = (t, o) => ({ text: String(t), options: Object.assign({ fontFace: "Calibri", fontSize: 13, color: HEX.ink, align: "center", valign: "middle" }, o || {}) });
   const hk = (p) => impLookup("haiku", p), sn = (p) => impLookup("sonnet", p);
-  const s = slide("Cải tiến 1: validator và refine theo phản hồi", SEC4, "Cơ chế → kết quả → refine; mỗi phần biến mất trước khi sang phần sau.");
+  const s = slide("Cải tiến 1: validator và refine theo phản hồi", SEC5, "Cơ chế → kết quả → refine; mỗi phần biến mất trước khi sang phần sau.");
   step(s, 1, 3, "7 luật được đánh giá, 5 luật được ép", () => {
     H(s, "7 luật được đánh giá · 5 luật được ép (chọn trước khi đo F1)", 0.6, 1.25, 12.1);
     const R = [["R_det", "Mạo từ", "entails(a dog, animal)", true], ["R_aux", "Trợ động từ / “to”", "entails(is red, colored)", true], ["R_pp", "Giới ngữ trong cụm", "entails(dog with spots, animal)", true], ["R_trivial", "Chỉ bỏ từ bổ nghĩa", "entails(old woman, woman)", true], ["R_self", "Hai đối số trùng", "entails(run, run)", true], ["R_lemma", "Chưa lemma hoá", "entails(starts up, run)", false], ["R_ground", "Đối số không có trong câu", "entails(canine, animal)", false]];
@@ -686,7 +661,7 @@ const SEC1 = "I. Trực giác và bài toán", SEC2 = "II. Phương pháp (trọ
 
 // ================================================================== N5. Improvements in code
 {
-  const s = slide("Cải tiến: validator, bỏ phiếu và bootstrap qua ví dụ", SEC4, "Ba hàm nhỏ: violations/filter_lex, vote, compare. Mỗi phần biến mất trước khi sang phần sau.", true);
+  const s = slide("Cải tiến: validator, bỏ phiếu và bootstrap qua ví dụ", SEC5, "Ba hàm nhỏ: violations/filter_lex, vote, compare. Mỗi phần biến mất trước khi sang phần sau.", true);
   step(s, 1, 2, "Validator: từng luật và bộ lọc", () => {
     H(s, "Validator: mỗi luật là một phép kiểm tra", 0.6, 1.3, 7.2);
     table(s, [["Quan hệ (bài lady / someone)", "Luật bị vi phạm"], ["the lady ⊑ someone", "mạo từ"], ["lady is ⊑ someone", "trợ động từ, chưa lemma hoá"], ["slicing ⊑ cutting", "chưa lemma hoá"], ["lady ⊑ someone", "(không vi phạm)"]], 0.6, 1.8, [3.7, 3.5], { fs: 14, rowH: 0.55, align: ["left", "left"] });
@@ -720,7 +695,7 @@ const SEC1 = "I. Trực giác và bài toán", SEC2 = "II. Phương pháp (trọ
 // ================================================================== 17. Improvement 2: align-first
 {
   const hk = (p) => impLookup("haiku", p), sn = (p) => impLookup("sonnet", p);
-  const s = slide("Cải tiến 2: prompt “căn chỉnh trước” (align-first)", SEC4, "Cơ chế bên trái → biến mất → kết quả và độ tin cậy.");
+  const s = slide("Cải tiến 2: prompt “căn chỉnh trước” (align-first)", SEC5, "Cơ chế bên trái → biến mất → kết quả và độ tin cậy.");
   const box = (x, y, w, h, title, body, fill, tcol) => { card(s, x, y, w, h, fill); T(s, title, x + 0.2, y + 0.12, w - 0.4, 0.35, { fontSize: 13, bold: true, color: tcol === "FFFFFF" ? HEX.amber : HEX.teal, valign: "middle" }); s.addText(body, { x: x + 0.2, y: y + 0.55, w: w - 0.4, h: h - 0.65, fontFace: "Courier New", fontSize: 12, color: tcol, margin: 0, isTextBox: true, valign: "top" }); };
   step(s, 1, 5, "Trước: prompt của paper", () => box(0.6, 1.35, 6.0, 1.55, "Trước (prompt của paper)", "answer: entailment\nrelations: { entails(wood, wooded area) }", HEX.mist, HEX.ink));
   step(s, 2, 5, "Sau: align-first (kết quả thật)", () => { arrow(s, 3.6, 2.95, 3.6, 3.3); box(0.6, 3.35, 6.0, 1.9, "Sau (align-first), kết quả thật của Haiku 5.5", "alignment: woods -> wooded area\nanswer: entailment\nrelations: { entails(wood, wooded area) }", HEX.ink, "FFFFFF"); });
@@ -754,7 +729,7 @@ const SEC1 = "I. Trực giác và bài toán", SEC2 = "II. Phương pháp (trọ
 
 // ================================================================== 18. Related work + link to group
 {
-  const s = slide("Mở rộng tài liệu và liên hệ với nghiên cứu của nhóm", SEC5, "Tài liệu liên quan → liên hệ nhóm → ghi chú về trích dẫn.");
+  const s = slide("Mở rộng tài liệu và liên hệ với nghiên cứu của nhóm", SEC6, "Tài liệu liên quan → liên hệ nhóm → ghi chú về trích dẫn.");
   step(s, 1, 0, "Tài liệu liên quan", () => table(s, [
     ["Hướng", "Công trình", "Quan hệ với bài báo"],
     ["Giải thích NLI", "e-SNLI (Camburu et al., 2018)", "Giải thích văn bản tự do, khó so sánh tự động → LEX có cấu trúc"],
