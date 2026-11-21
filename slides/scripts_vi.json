@@ -13,7 +13,7 @@
  {
   "o": "Về tác giả.",
   "1": "Ba tác giả đầu là sinh viên Utrecht; đây là công bố đầu của họ.",
-  "2": "Tác giả liên hệ là cô Lasha Abzianidze, tác giả của LangPro, 1107 trích dẫn theo Google Scholar tháng 11 năm 2026.",
+  "2": "Cô Lasha Abzianidze, tác giả của LangPro, có 1107 trích dẫn theo Google Scholar tháng 11 năm 2026.",
   "3": "Bài đăng ở AKBC 2026, phát triển từ đồ án môn học, mã và dữ liệu mở trên GitHub."
  },
  {
@@ -40,8 +40,8 @@
  },
  {
   "o": "Trước khi vào phương pháp, hai thứ đầu vào: dữ liệu và prompt.",
-  "1": "Dữ liệu: 362 bài, 280 từ SNLI và 82 từ SICK, kèm 1108 tập quan hệ do người viết.",
-  "2": "Điểm quan trọng: mọi bài trong tập đều có nhãn gốc là entailment. Vì vậy nếu LLM trả lời non-entailment thì là sai nhãn; cách tính điểm sẽ nói ở slide độ đo.",
+  "1": "Dữ liệu nội tại: 362 bài, 280 từ SNLI và 82 từ SICK, kèm 1108 tập quan hệ do người viết. Dữ liệu ngoại tại: 1000 bài SNLI, không cần đáp án người.",
+  "2": "Điểm quan trọng: mọi bài đều có nhãn gốc là entailment. Vì vậy nếu LLM trả lời non-entailment thì là sai nhãn; cách tính điểm sẽ nói ở slide độ đo.",
   "3": "Mỗi bài có hai người gán độc lập rồi thống nhất; khoảng 29 phần trăm bài có đáp án rỗng. Người so với người đạt EM 80,9 và F1 84,9, đó là mốc để so.",
   "4": "Prompt có bốn khối: định nghĩa cùng sáu luật, chín ví dụ, hiệu chỉnh độ chính xác, và khuôn đầu ra cố định để parser đọc được.",
   "5": "Paper thử bốn mức prompt, F1 từ 43,8 lên 69,2. Nhóm chép tay prompt và đối chiếu với bản tác giả, giống 129 trên 129 dòng."
@@ -57,13 +57,12 @@
  },
  {
   "o": "Có dữ liệu, prompt và mốc so sánh rồi, ta ghép lại thành phương pháp, phần trọng tâm.",
-  "1": "Điểm nhấn: LLM không dự đoán nhãn, không dịch sang logic; nó chỉ đề xuất tri thức từ vựng, còn LangPro quyết định tri thức đó có đủ chứng minh không.",
-  "2": "Pipeline: cặp P, H vào LLM cùng prompt chín ví dụ và sáu luật, ra nhãn và tập quan hệ.",
-  "3": "Tập quan hệ này được dùng theo hai cách: so với quan hệ người viết, gọi là nội tại; hoặc đưa vào LangPro làm kho tri thức, gọi là ngoại tại.",
-  "4": "Hai cách khác nhau ở câu hỏi và ở dữ liệu: nội tại hỏi có giống người không, nên cần đáp án người, 362 bài; ngoại tại hỏi có giúp giải bài không, nên chuẩn là LangPro, dùng 1000 bài SNLI. Bốn chip phía trên mỗi slide cho biết ta đang ở khâu nào."
+  "1": "Pipeline: cặp P, H vào LLM cùng prompt chín ví dụ và sáu luật, ra nhãn và tập quan hệ.",
+  "2": "Tập quan hệ này được dùng theo hai cách: so với quan hệ người viết, gọi là nội tại; hoặc đưa vào LangPro làm kho tri thức, gọi là ngoại tại.",
+  "3": "Hai cách khác nhau ở câu hỏi và ở dữ liệu: nội tại hỏi có giống người không, nên cần đáp án người, 362 bài; ngoại tại hỏi có giúp giải bài không, nên chuẩn là LangPro, dùng 1000 bài SNLI. Bốn chip phía trên mỗi slide cho biết ta đang ở khâu nào."
  },
  {
-  "o": "Theo một bài thật đi tới khi có câu trả lời: bài thái cà chua, câu trả lời là của Haiku 5.5.",
+  "o": "Một ví dụ về pipeline: bài thái cà chua, câu trả lời là của Haiku 5.5.",
   "1": "Bài toán: ba người đều viết lady nhỏ hơn someone và slice nhỏ hơn cut.",
   "2": "Prompt ghép luật, ví dụ, hiệu chỉnh và khuôn đầu ra, khoảng 6900 ký tự.",
   "3": "Một lời gọi độc lập; LLM trả entailment, lady nhỏ hơn person, slice nhỏ hơn cut.",
@@ -78,7 +77,7 @@
   "4": "Ba: micro, cộng dồn mọi bài rồi mới tính: precision 75, recall 100, F1 85,7, EM 66,7.",
   "5": "Ví dụ ẩn đi.",
   "6": "Bốn: vì mọi bài đều là entailment, trả lời non-entailment bị coi là một quan hệ giả, cộng một FP và EM sai.",
-  "7": "Vì nếu coi là tập rỗng thì 37 phần trăm bài có đáp án rỗng được điểm tuyệt đối dù sai nhãn. Nhóm kiểm chứng cách này bằng cách chấm lại 14.480 output của tác giả."
+  "7": "Vì nếu coi là tập rỗng thì 37 phần trăm bài có đáp án rỗng được điểm tuyệt đối dù sai nhãn."
  },
  {
   "o": "Khâu bốn: ngoại tại, quay lại ví dụ Figure 1.",
@@ -95,7 +94,7 @@
   "2": "Bộ lọc giữ quan hệ có vế trái từ P và vế phải từ H; dog nhỏ hơn animal bị bỏ vì dog không có trong P.",
   "3": "Lưu ý khi đếm: mỗi bài tối đa 30 giây; lỗi phân tích câu hoặc lỗi LangPro đếm riêng, không tính là neutral.",
   "4": "Hai khung ẩn đi.",
-  "5": "Vòng agentic: critic chẩn đoán, refine viết kho mới, chạy lại; bài đã chứng minh giữ nguyên.",
+  "5": "Vòng agentic: critic chẩn đoán, refine viết kho mới, chạy lại LangPro.",
   "6": "Từ đó có năm cấu hình, với hoặc không có WordNet."
  },
  {
@@ -136,12 +135,10 @@
   "6": "Sonnet loại trừ không nên đáng kể; Haiku chứa không nên không đáng kể."
  },
  {
-  "o": "Kết luận.",
-  "1": "LLM tốt nhất vẫn kém người gần 12 điểm F1; kho quan hệ do LLM sinh giúp LangPro nhưng nhiều quan hệ chưa hợp lý.",
-  "2": "Bộ chấm của nhóm khớp Table 2, 3, 5; xu hướng ngoại tại tái hiện được.",
-  "3": "Validator và refine, theo CRITIC và Self-Refine, cộng 3,3 đến 8,0 F1 trên tám LLM của paper; Sonnet cộng 4,4.",
-  "4": "Hạn chế của tái hiện: mốc 127 so với 157 chưa giải thích được; ngoại tại chỉ một mô hình.",
-  "5": "Hạn chế của paper: chỉ entailment, 362 bài, LEX bỏ qua cú pháp và lượng từ.",
-  "6": "Xin cảm ơn, nhóm xin nhận câu hỏi."
+  "o": "Kết luận, ba mục.",
+  "1": "Đã làm được: cài đặt lại pipeline, chấm lại output của tác giả khớp Table 2, 3, 5; tự chạy hai mô hình Claude 5.5; xu hướng ngoại tại tái hiện được.",
+  "2": "Hạn chế: baseline LangPro cục bộ lệch paper, 127 so với 157; vài chênh lệch nhỏ chưa giải thích được; chỉ hai mô hình, ngoại tại chỉ một mô hình; paper chỉ xét nhãn entailment.",
+  "3": "Cải tiến: validator và refine theo CRITIC và Self-Refine, cộng 3,3 đến 8,0 F1 trên tám LLM của paper, Sonnet cộng 4,4.",
+  "4": "Xin cảm ơn, nhóm xin nhận câu hỏi."
  }
 ]
