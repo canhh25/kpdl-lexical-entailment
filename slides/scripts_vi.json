@@ -110,13 +110,6 @@
   "2": "Ngoại tại: cùng xu hướng với paper, có LLM hơn không, agentic hơn một lượt, thêm WordNet hơn không thêm. Tăng 42 bài so với WordNet-only, paper là 33. Nhưng mốc của nhóm là 127 so với 157, nên ta so mức tăng, không so điểm tuyệt đối."
  },
  {
-  "o": "Giới hạn so với paper, nhóm nêu rõ.",
-  "1": "Chỉ hai mô hình Claude 5.5 với ba đến năm lượt, so với tám LLM năm lượt. Ngoại tại chỉ một mô hình, và mốc 127 so với 157 chưa giải thích được.",
-  "2": "Chênh lệch nhỏ ở độ đồng thuận và recall của Rules chưa giải thích được; chạy qua CLI nên không đặt được temperature và seed.",
-  "3": "Ở cải tiến: Sonnet align-first hai lượt so với ba lượt baseline; luật validator chọn trên dữ liệu đánh giá dù đã kiểm tra chia đôi.",
-  "4": "Kết luận an toàn: xu hướng tái hiện được, con số tuyệt đối thì không so trực tiếp."
- },
- {
   "o": "Sang cải tiến, bắt đầu từ lỗi.",
   "1": "Quan hệ sai nhiều nhất là thừa hoặc sai ngữ nghĩa, rồi thừa khi đáp án rỗng, rồi bỏ tính từ.",
   "2": "Hai loại sau kiểm tra được bằng luật.",

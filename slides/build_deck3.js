@@ -524,25 +524,6 @@ const SEC1 = "I. Trực giác và bài toán", SEC2 = "II. Dữ liệu, prompt v
   });
 }
 
-// ================================================================== NEW. Limitations vs paper
-{
-  const s = slide("Giới hạn của thực nghiệm so với paper", SEC4, "Nói thẳng những gì nhóm không làm được và hệ quả khi đọc số liệu.");
-  const R = [
-    ["Mô hình đã chạy", "Chỉ Claude Haiku 5.5 và Sonnet 5.5 qua CLI (3–5 lượt). Paper chạy 8 LLM (GPT, Gemini, Gemma, Claude 4.5) × 5 lượt; 8 LLM đó nhóm chỉ chấm lại từ output tác giả lưu. Không so điểm tuyệt đối giữa hai bên."],
-    ["Ngoại tại", "Một mô hình (Haiku 5.5). Baseline WordNet-only 127 so với 157 của paper: chưa xác định nguyên nhân (tập 1000 bài không giống hệt, phiên bản spaCy/EasyCCG/LangPro). Vì vậy so mức tăng (+42 so với +33), không so điểm tuyệt đối."],
-    ["Dữ liệu và baseline", "IAA micro-F1 cao hơn paper 0,6–1,2 điểm; recall WordNet & Rules cao hơn 10 điểm: chưa giải thích được. Paper không nêu độ dài cụm và loại từ nên nhóm tự chọn."],
-    ["Kiểm soát thí nghiệm", "CLI không cho đặt temperature, seed nên kết quả dao động giữa các lượt; số lượt khác nhau (Haiku 5, Sonnet 3)."],
-    ["Phần cải tiến", "Sonnet: align-first 2 lượt, baseline 3 lượt. Luật validator chọn trên dữ liệu đánh giá (đã kiểm tra chia đôi). Ở ngoại tại, cải tiến chưa có ý nghĩa thống kê."],
-  ];
-  R.forEach((r, k) => step(s, k < 2 ? 1 : k < 4 ? 2 : 3, 0, "Giới hạn: " + r[0], () => {
-    const y = 1.25 + k * 0.98;
-    card(s, 0.6, y, 12.15, 0.9);
-    T(s, r[0], 0.8, y, 2.5, 0.9, { fontSize: 14, bold: true, color: HEX.brick, valign: "middle" });
-    T(s, r[1], 3.35, y, 9.2, 0.9, { fontSize: 12.5, valign: "middle" });
-  }));
-  step(s, 4, 0, "Kết luận an toàn", () => darkCard(s, 0.6, 6.2, 12.15, 0.7, [{ text: "Kết luận an toàn: ", options: { bold: true, color: HEX.amber } }, { text: "xu hướng của paper tái hiện được; con số tuyệt đối thì không so trực tiếp với paper.", options: { color: "FFFFFF" } }], 15));
-}
-
 // ================================================================== 15. From errors to improvements
 {
   const err = S.err.fp_types, total = Object.values(err).reduce((a, b) => a + b, 0);

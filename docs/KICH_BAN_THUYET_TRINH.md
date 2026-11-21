@@ -2,7 +2,7 @@
 
 Quy ước: đoạn đầu là lời mở slide; mỗi `[Click k]` là một lần bấm (hiện/ẩn đối tượng), kèm lời nói cho lần bấm đó. Thời lượng ước tính theo ~180 từ (âm tiết)/phút cộng 1,5 giây mỗi lần bấm; hãy tập đọc thật để đo lại.
 
-Tổng ước tính: 15.2 phút đầy đủ; 13.8 phút nếu bỏ các slide dự phòng (đánh dấu *dự phòng*).
+Tổng ước tính: 14.5 phút đầy đủ; 13.1 phút nếu bỏ các slide dự phòng (đánh dấu *dự phòng*).
 
 | # | Slide | Số click | Từ | Giây | |
 |---|---|---|---|---|---|
@@ -21,13 +21,12 @@ Tổng ước tính: 15.2 phút đầy đủ; 13.8 phút nếu bỏ các slide d
 | 13 | Ngoại tại: từ quan hệ của LLM đến kết luận | 6 | 109 | 45 | dự phòng |
 | 14 | Thực nghiệm: hai mô hình Claude 5.5 và năm kịch bản | 3 | 88 | 34 |  |
 | 15 | Kết quả: nội tại và ngoại tại | 2 | 138 | 49 |  |
-| 16 | Giới hạn của thực nghiệm so với paper | 4 | 110 | 43 |  |
-| 17 | Từ lỗi đến cải tiến: chọn 2 hướng hiệu quả nhất | 4 | 54 | 24 |  |
-| 18 | Cải tiến 1: validator và refine theo phản hồi | 7 | 136 | 56 |  |
-| 19 | Cải tiến: validator, bỏ phiếu và bootstrap qua ví dụ | 6 | 96 | 41 | dự phòng |
-| 20 | Cải tiến 2: prompt “căn chỉnh trước” (align-first) | 7 | 102 | 45 |  |
-| 21 | Mở rộng tài liệu và liên hệ với nghiên cứu của nhóm | 3 | 60 | 25 |  |
-| 22 | Kết luận và hạn chế | 6 | 105 | 44 |  |
+| 16 | Từ lỗi đến cải tiến: chọn 2 hướng hiệu quả nhất | 4 | 54 | 24 |  |
+| 17 | Cải tiến 1: validator và refine theo phản hồi | 7 | 136 | 56 |  |
+| 18 | Cải tiến: validator, bỏ phiếu và bootstrap qua ví dụ | 6 | 96 | 41 | dự phòng |
+| 19 | Cải tiến 2: prompt “căn chỉnh trước” (align-first) | 7 | 102 | 45 |  |
+| 20 | Mở rộng tài liệu và liên hệ với nghiên cứu của nhóm | 3 | 60 | 25 |  |
+| 21 | Kết luận và hạn chế | 6 | 105 | 44 |  |
 
 ## Slide 1: Trang bìa
 
@@ -314,25 +313,7 @@ Ngoại tại: cùng xu hướng với paper, có LLM hơn không, agentic hơn 
 
 *Ước lượng: ~49 giây.*
 
-## Slide 16: Giới hạn của thực nghiệm so với paper
-
-Giới hạn so với paper, nhóm nêu rõ.
-
-[Click 1: hiện: Giới hạn: Mô hình đã chạy · hiện: Giới hạn: Ngoại tại]
-Chỉ hai mô hình Claude 5.5 với ba đến năm lượt, so với tám LLM năm lượt. Ngoại tại chỉ một mô hình, và mốc 127 so với 157 chưa giải thích được.
-
-[Click 2: hiện: Giới hạn: Dữ liệu và baseline · hiện: Giới hạn: Kiểm soát thí nghiệm]
-Chênh lệch nhỏ ở độ đồng thuận và recall của Rules chưa giải thích được; chạy qua CLI nên không đặt được temperature và seed.
-
-[Click 3: hiện: Giới hạn: Phần cải tiến]
-Ở cải tiến: Sonnet align-first hai lượt so với ba lượt baseline; luật validator chọn trên dữ liệu đánh giá dù đã kiểm tra chia đôi.
-
-[Click 4: hiện: Kết luận an toàn]
-Kết luận an toàn: xu hướng tái hiện được, con số tuyệt đối thì không so trực tiếp.
-
-*Ước lượng: ~43 giây.*
-
-## Slide 17: Từ lỗi đến cải tiến: chọn 2 hướng hiệu quả nhất
+## Slide 16: Từ lỗi đến cải tiến: chọn 2 hướng hiệu quả nhất
 
 Sang cải tiến, bắt đầu từ lỗi.
 
@@ -350,7 +331,7 @@ Giữ hai hướng hiệu quả nhất: validator cùng refine, và align-first.
 
 *Ước lượng: ~24 giây.*
 
-## Slide 18: Cải tiến 1: validator và refine theo phản hồi
+## Slide 17: Cải tiến 1: validator và refine theo phản hồi
 
 Cải tiến một: validator và refine.
 
@@ -377,7 +358,7 @@ Sonnet cộng 4,4 F1, khoảng tin cậy từ 2,6 đến 6,6, hơn cách chỉ b
 
 *Ước lượng: ~56 giây.*
 
-## Slide 19: Cải tiến: validator, bỏ phiếu và bootstrap qua ví dụ *(dự phòng)*
+## Slide 18: Cải tiến: validator, bỏ phiếu và bootstrap qua ví dụ *(dự phòng)*
 
 Dự phòng: ba thành phần của phần cải tiến, qua ví dụ.
 
@@ -401,7 +382,7 @@ Sonnet loại trừ không nên đáng kể; Haiku chứa không nên không đ�
 
 *Ước lượng: ~41 giây.*
 
-## Slide 20: Cải tiến 2: prompt “căn chỉnh trước” (align-first)
+## Slide 19: Cải tiến 2: prompt “căn chỉnh trước” (align-first)
 
 Cải tiến hai: căn chỉnh trước.
 
@@ -428,7 +409,7 @@ Hiệu quả phụ thuộc mô hình, và không cộng dồn với validator. H
 
 *Ước lượng: ~45 giây.*
 
-## Slide 21: Mở rộng tài liệu và liên hệ với nghiên cứu của nhóm
+## Slide 20: Mở rộng tài liệu và liên hệ với nghiên cứu của nhóm
 
 Liên hệ.
 
@@ -443,7 +424,7 @@ Chưa tìm thấy bài nào trích dẫn bài này vì mới công bố.
 
 *Ước lượng: ~25 giây.*
 
-## Slide 22: Kết luận và hạn chế
+## Slide 21: Kết luận và hạn chế
 
 Kết luận.
 
