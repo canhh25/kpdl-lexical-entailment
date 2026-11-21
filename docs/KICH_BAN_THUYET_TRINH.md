@@ -22,7 +22,7 @@ Tổng ước tính: 13.7 phút đầy đủ; 12.3 phút nếu bỏ các slide d
 | 14 | Thực nghiệm: hai mô hình Claude 5.5 và năm kịch bản | 3 | 111 | 42 |  |
 | 15 | Kết quả: nội tại và ngoại tại | 2 | 138 | 49 |  |
 | 16 | Từ lỗi đến cải tiến: chọn hướng hiệu quả nhất | 4 | 69 | 29 |  |
-| 17 | Cải tiến 1: validator và refine theo phản hồi | 7 | 170 | 67 |  |
+| 17 | Cải tiến: validator và refine theo phản hồi | 7 | 170 | 67 |  |
 | 18 | Cải tiến: validator, bỏ phiếu và bootstrap qua ví dụ | 6 | 96 | 41 | dự phòng |
 | 19 | Kết luận và hạn chế | 6 | 107 | 45 |  |
 
@@ -329,7 +329,7 @@ Giữ validator cùng refine; bỏ phiếu chỉ đáng kể ở mô hình yếu
 
 *Ước lượng: ~29 giây.*
 
-## Slide 17: Cải tiến 1: validator và refine theo phản hồi
+## Slide 17: Cải tiến: validator và refine theo phản hồi
 
 Cải tiến này theo hai paper: CRITIC, dùng công cụ ngoài để phản hồi cho LLM sửa, và Self-Refine, vòng phản hồi rồi sửa.
 

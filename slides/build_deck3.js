@@ -538,13 +538,13 @@ const SEC1 = "I. Trực giác và bài toán", SEC2 = "II. Dữ liệu, prompt v
   step(s, 3, 0, "Ba hướng đã thử", () => {
     const h = (m, p) => impLookup(m, p), v8 = S.imp_auth8.filter((r) => r.system.startsWith("S1 +")).map((r) => r.dF1);
     const rows = [[hdrC("Hướng đã thử"), hdrC("Cơ sở"), hdrC("Haiku 5.5"), hdrC("Sonnet 5.5"), hdrC("8 LLM paper")],
-      ["① Validator (bỏ quan hệ vi phạm)", "CRITIC", sg(h("haiku", "S1").dF1), sg(h("sonnet", "S1").dF1), "+" + Math.min(...v8).toFixed(1) + " … +" + Math.max(...v8).toFixed(1)],
-      ["① Refine theo phản hồi validator", "CRITIC, Self-Refine", sg(h("haiku", "S4 ").dF1), sg(h("sonnet", "S4 ").dF1), "–"],
+      ["Validator (bỏ quan hệ vi phạm)", "CRITIC", sg(h("haiku", "S1").dF1), sg(h("sonnet", "S1").dF1), "+" + Math.min(...v8).toFixed(1) + " … +" + Math.max(...v8).toFixed(1)],
+      ["Refine theo phản hồi validator", "CRITIC, Self-Refine", sg(h("haiku", "S4 ").dF1), sg(h("sonnet", "S4 ").dF1), "–"],
       ["Bỏ phiếu đa lượt", "Self-Consistency", sg(S.imp_offline_claude.find((r) => r.model === "haiku" && r.system.startsWith("S2")).dF1), sg(S.imp_offline_claude.find((r) => r.model === "sonnet" && r.system.startsWith("S2")).dF1), "≤ +0.7 (mini +3.4)"]];
     s.addTable([rows[0]].concat(rows.slice(1).map((r, i) => r.map((c, j) => cellC(c, { align: j < 2 ? "left" : "center", fill: { color: i < 2 ? HEX.pale : "FFFFFF" }, bold: i < 2 && j === 0, color: i === 2 ? C.text2 : HEX.ink })))),
       { x: 6.2, y: 1.3, w: 6.55, colW: [2.35, 1.35, 0.9, 0.95, 1.0], rowH: [0.5, 0.62, 0.62, 0.62], border: { type: "solid", pt: 0.5, color: HEX.line } });
   });
-  step(s, 4, 0, "Giữ cải tiến", () => darkCard(s, 6.2, 3.9, 6.55, 1.9, [{ text: "Giữ cải tiến ①: ", options: { bold: true, color: HEX.amber } }, { text: "validator + refine (hiệu quả ở mô hình hay vi phạm luật). ΔF1 = micro-F1 sau − trước, trên 362 bài.", options: { color: "FFFFFF", breakLine: true } }, { text: "Bỏ phiếu chỉ đáng kể ở mô hình yếu nên không giữ.", options: { color: HEX.soft } }], 14));
+  step(s, 4, 0, "Giữ cải tiến", () => darkCard(s, 6.2, 3.9, 6.55, 1.9, [{ text: "Giữ cải tiến: ", options: { bold: true, color: HEX.amber } }, { text: "validator + refine (hiệu quả ở mô hình hay vi phạm luật). ΔF1 = micro-F1 sau − trước, trên 362 bài.", options: { color: "FFFFFF", breakLine: true } }, { text: "Bỏ phiếu chỉ đáng kể ở mô hình yếu nên không giữ.", options: { color: HEX.soft } }], 14));
 }
 
 // ================================================================== 16. Improvement 1: validator + refine
@@ -554,7 +554,7 @@ const SEC1 = "I. Trực giác và bài toán", SEC2 = "II. Dữ liệu, prompt v
   const hdrC = (t) => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: HEX.ink }, fontFace: "Calibri", fontSize: 13, align: "center", valign: "middle" } });
   const cellC = (t, o) => ({ text: String(t), options: Object.assign({ fontFace: "Calibri", fontSize: 13, color: HEX.ink, align: "center", valign: "middle" }, o || {}) });
   const hk = (p) => impLookup("haiku", p), sn = (p) => impLookup("sonnet", p);
-  const s = slide("Cải tiến 1: validator và refine theo phản hồi", SEC5, "Cơ chế → kết quả → refine; mỗi phần biến mất trước khi sang phần sau.");
+  const s = slide("Cải tiến: validator và refine theo phản hồi", SEC5, "Cơ chế → kết quả → refine; mỗi phần biến mất trước khi sang phần sau.");
   step(s, 1, 3, "7 luật được đánh giá, 5 luật được ép", () => {
     H(s, "7 luật được đánh giá · 5 luật được ép (chọn trước khi đo F1)", 0.6, 1.25, 7.7);
     card(s, 8.45, 1.2, 4.3, 0.5, HEX.pale);

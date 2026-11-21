@@ -1,6 +1,6 @@
 # Cải tiến phương pháp LEX-NLI (quy mô dự án 8 tuần) và đo trước/sau
 
-> **Trên slide thuyết trình chỉ giữ 2 cải tiến hiệu quả nhất:** ① validator (kèm refine theo phản hồi, CRITIC/Self-Refine) và ② prompt align-first (Noble et al.). Bỏ phiếu và các so sánh còn lại vẫn có trong tài liệu này nhưng không đưa lên slide.
+> **Trên slide thuyết trình chỉ giữ một cải tiến:** validator kèm refine theo phản hồi (CRITIC/Self-Refine). Bỏ phiếu, align-first và các so sánh còn lại vẫn có trong tài liệu này nhưng không đưa lên slide.
 >
 > Mọi số liệu ở đây do `scripts/08`–`12` sinh ra (kết quả trong `results/`). Mã tự viết: `lexnli/validate.py`, `lexnli/vote.py`, `lexnli/evalx.py`, thêm tuỳ chọn vào `lexnli/prompt.py`, `lexnli/llm.py`, `lexnli/scoring.py`.
 > Chi phí API cho toàn bộ phần cải tiến: ≈ 10,5 USD (Haiku 5.5 và Sonnet 5.5).
