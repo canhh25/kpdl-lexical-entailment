@@ -21,7 +21,7 @@ const HEX = { ink: "262B33", teal: "0072B2", amber: "E69F00", brick: "D55E00", s
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13.33 x 7.5
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
-pres.title = "Explaining Textual Entailment with Lexical Entailments - Báo cáo giữa kỳ";
+pres.title = "Explaining Textual Entailment with Lexical Entailments";
 pres.author = "Nguyễn Hữu Cảnh, Đinh Tuấn Phong";
 const C = pres.SchemeColor;
 
@@ -30,7 +30,7 @@ pres.defineSlideMaster({ title: "DARK", background: { color: HEX.ink }, objects:
 pres.defineSlideMaster({
   title: "CONTENT", background: { color: "FFFFFF" },
   objects: [
-    { text: { text: "Khai phá dữ liệu · Báo cáo giữa kỳ", options: { x: 0.6, y: 7.0, w: 8, h: 0.3, fontFace: "Calibri", fontSize: 11, color: C.text2 } } },
+    { text: { text: "Khai phá dữ liệu", options: { x: 0.6, y: 7.0, w: 8, h: 0.3, fontFace: "Calibri", fontSize: 11, color: C.text2 } } },
     { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.3, w: 12.1, h: 0.85, fontFace: "Cambria", fontSize: 28, bold: true, color: C.text1, align: "left", valign: "middle", margin: 0 }, text: "" } },
   ],
   slideNumber: { x: 12.3, y: 7.0, w: 0.5, h: 0.3, fontFace: "Calibri", fontSize: 11, color: C.text2 },
@@ -137,11 +137,11 @@ const SEC1 = "I. Trực giác và bài toán", SEC2 = "II. Dữ liệu, prompt v
 // ================================================================== 1. Title
 {
   const s = darkSlide("Giới thiệu đề tài, nhóm và môn học.", "Trang bìa");
-  T(s, "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ · ĐẠI HỌC QUỐC GIA HÀ NỘI", 0.8, 0.6, 11.5, 0.4, { fontSize: 14, color: HEX.soft, charSpacing: 2 });
+  T(s, "Trường Đại học Công nghệ · Đại học Quốc gia Hà Nội", 0.8, 0.6, 11.5, 0.4, { fontFace: "Calibri", fontSize: 18, bold: true, color: HEX.soft });
   T(s, "Explaining Textual Entailment with Lexical Entailments", 0.8, 1.7, 11.8, 1.5, { fontFace: "Cambria", fontSize: 44, bold: true, color: "FFFFFF" });
-  T(s, "Dùng LLM cung cấp quan hệ từ vựng cho chứng minh hình thức", 0.8, 3.35, 11.8, 0.6, { fontFace: "Cambria", fontSize: 26, color: HEX.amber, italic: true });
+  T(s, "Dùng LLM cung cấp quan hệ từ vựng cho chứng minh hình thức", 0.8, 3.35, 11.8, 0.6, { fontFace: "Calibri", fontSize: 26, color: HEX.amber });
   T(s, "de Jong, Morača, Cesari, Abzianidze · arXiv:2609.32491 [cs.CL], 09/2026", 0.8, 4.25, 11.8, 0.4, { fontSize: 16, color: HEX.soft });
-  T(s, [{ text: "Báo cáo giữa kỳ – Khai phá dữ liệu", options: { bold: true, breakLine: true } }, { text: "Học kỳ 1, năm học 2026–2027 · Nhóm: Nguyễn Hữu Cảnh – Đinh Tuấn Phong" }], 0.8, 5.6, 11.8, 0.9, { fontSize: 18, color: "FFFFFF" });
+  T(s, [{ text: "Khai phá dữ liệu", options: { bold: true, breakLine: true } }, { text: "Học kỳ 1, năm học 2026–2027 · Nhóm: Nguyễn Hữu Cảnh – Đinh Tuấn Phong" }], 0.8, 5.6, 11.8, 0.9, { fontSize: 18, color: "FFFFFF" });
 }
 
 // ================================================================== 2. Context + idea + Figure 1
@@ -720,7 +720,7 @@ const SEC1 = "I. Trực giác và bài toán", SEC2 = "II. Dữ liệu, prompt v
     "Hạn chế của paper: chỉ nhãn entailment; 362 bài; tham chiếu chưa phủ hết; LEX bỏ qua cú pháp, lượng từ, đồng tham chiếu.",
   ];
   pts.forEach((t, i) => step(s, i + 1, 0, "Ý " + (i + 1), () => T(s, t, 0.8, 1.5 + i * 0.95, 11.8, 0.9, { fontSize: 17, bullet: true, color: "FFFFFF", valign: "middle" })));
-  step(s, 6, 0, "Xin cảm ơn", () => T(s, "Xin cảm ơn – Hỏi đáp", 0.8, 6.4, 8, 0.5, { fontFace: "Cambria", fontSize: 22, color: HEX.amber, italic: true, valign: "middle" }));
+  step(s, 6, 0, "Xin cảm ơn", () => T(s, "Xin cảm ơn – Hỏi đáp", 0.8, 6.4, 8, 0.5, { fontFace: "Calibri", fontSize: 22, color: HEX.amber, valign: "middle" }));
 }
 
 // ------------------------------------------------------------------ notes: spoken script per slide + click list + time estimate
