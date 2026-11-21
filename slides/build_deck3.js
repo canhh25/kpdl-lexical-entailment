@@ -475,7 +475,7 @@ const SEC1 = "I. Trực giác và bài toán", SEC2 = "II. Dữ liệu, prompt v
     T(s, bulletsArr(m[1], 15), x + 0.25, 2.05, 5.5, 1.5);
   }));
   step(s, 2, 3, "Cách chạy và công cụ", () => {
-    darkCard(s, 0.6, 3.9, 12.15, 1.1, [{ text: "Tám LLM của paper không được chạy lại: ", options: { bold: true, color: HEX.amber } }, { text: "nhóm chỉ chấm lại output tác giả đã lưu. Hai mô hình Claude 5.5 chạy qua CLI, cùng prompt và cùng độ đo với paper.", options: { color: "FFFFFF" } }], 15);
+    darkCard(s, 0.6, 3.9, 12.15, 1.1, [{ text: "Hai mô hình Claude 5.5 do nhóm tự chạy thật: ", options: { bold: true, color: HEX.amber } }, { text: "ở cả nội tại, ngoại tại (Haiku) và cải tiến, qua CLI, cùng prompt và độ đo với paper. Còn 8 LLM của paper thì nhóm không chạy lại, chỉ chấm lại output tác giả đã lưu để kiểm tra bộ chấm.", options: { color: "FFFFFF" } }], 15);
     card(s, 0.6, 5.2, 12.15, 1.2);
     T(s, [{ text: "Công cụ: ", options: { bold: true, color: HEX.teal } }, { text: "mã và dữ liệu của tác giả (GitHub, MIT); LangPro + SWI-Prolog; EasyCCG + spaCy; WordNet 3.0. Dữ liệu: 362 bài SNLI/SICK (1108 tập LEX) và 1000 bài SNLI entailment." }], 0.85, 5.25, 11.65, 1.1, { fontSize: 15, valign: "middle" });
   });

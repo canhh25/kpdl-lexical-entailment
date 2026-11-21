@@ -295,7 +295,7 @@ Thực nghiệm của nhóm.
 Nhóm chạy hai mô hình: Haiku 5.5 với năm lượt nội tại, ngoại tại trên 1000 bài và các cải tiến; Sonnet 5.5 với ba lượt nội tại và các cải tiến, không chạy ngoại tại.
 
 [Click 2: hiện: Cách chạy và công cụ]
-Tám LLM của paper không chạy lại, chỉ chấm lại output tác giả đã lưu. Hai mô hình chạy qua CLI với cùng prompt và độ đo; công cụ gồm LangPro, EasyCCG, spaCy và WordNet.
+Hai mô hình Claude 5.5 do nhóm tự chạy thật, ở cả nội tại, ngoại tại và cải tiến, qua CLI với cùng prompt và độ đo. Còn tám LLM của paper thì nhóm không chạy lại, chỉ chấm lại output tác giả đã lưu để kiểm tra bộ chấm. Công cụ gồm LangPro, EasyCCG, spaCy và WordNet.
 
 [Click 3: ẩn: Hai mô hình đã chạy · ẩn: Cách chạy và công cụ · hiện: Năm kịch bản S1–S5 và script]
 Năm kịch bản S1 đến S5, kèm script tạo ra từng kết quả.

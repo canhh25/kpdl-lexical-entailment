@@ -101,7 +101,7 @@
  {
   "o": "Thực nghiệm của nhóm.",
   "1": "Nhóm chạy hai mô hình: Haiku 5.5 với năm lượt nội tại, ngoại tại trên 1000 bài và các cải tiến; Sonnet 5.5 với ba lượt nội tại và các cải tiến, không chạy ngoại tại.",
-  "2": "Tám LLM của paper không chạy lại, chỉ chấm lại output tác giả đã lưu. Hai mô hình chạy qua CLI với cùng prompt và độ đo; công cụ gồm LangPro, EasyCCG, spaCy và WordNet.",
+  "2": "Hai mô hình Claude 5.5 do nhóm tự chạy thật, ở cả nội tại, ngoại tại và cải tiến, qua CLI với cùng prompt và độ đo. Còn tám LLM của paper thì nhóm không chạy lại, chỉ chấm lại output tác giả đã lưu để kiểm tra bộ chấm. Công cụ gồm LangPro, EasyCCG, spaCy và WordNet.",
   "3": "Năm kịch bản S1 đến S5, kèm script tạo ra từng kết quả."
  },
  {
