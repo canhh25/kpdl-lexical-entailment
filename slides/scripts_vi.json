@@ -113,17 +113,17 @@
   "o": "Sang cải tiến, bắt đầu từ lỗi.",
   "1": "Quan hệ sai nhiều nhất là thừa hoặc sai ngữ nghĩa, rồi thừa khi đáp án rỗng, rồi bỏ tính từ.",
   "2": "Hai loại sau kiểm tra được bằng luật.",
-  "3": "Nhóm thử bốn hướng và đo ΔF1.",
-  "4": "Giữ hai hướng hiệu quả nhất: validator cùng refine, và align-first."
+  "3": "Nhóm thử ba hướng: validator, refine theo phản hồi và bỏ phiếu đa lượt, rồi đo ΔF1.",
+  "4": "Giữ validator cùng refine; bỏ phiếu chỉ đáng kể ở mô hình yếu nên không giữ."
  },
  {
-  "o": "Cải tiến một: validator và refine.",
-  "1": "Validator có bảy luật, chỉ ép năm luật; hai luật còn lại gắn cờ sai quá nhiều quan hệ đúng của người.",
+  "o": "Cải tiến này theo hai paper: CRITIC, dùng công cụ ngoài để phản hồi cho LLM sửa, và Self-Refine, vòng phản hồi rồi sửa.",
+  "1": "Validator là công cụ ngoài theo kiểu CRITIC, có bảy luật, chỉ ép năm luật; hai luật còn lại gắn cờ sai quá nhiều quan hệ đúng của người.",
   "2": "Quy tắc chọn luật đặt trước khi đo: chỉ ép luật gắn cờ không quá 3,5 phần trăm quan hệ vàng.",
   "3": "Cơ chế ẩn đi.",
   "4": "Trên tám LLM của paper, ΔF1 từ cộng 3,3 đến cộng 8,0; Sonnet 5.5 cộng 3,6; Haiku gần như không đổi vì ít vi phạm. Kiểm tra chia đôi: 19 trên 20 phép đo dương.",
   "5": "Biểu đồ ẩn đi.",
-  "6": "Refine: gửi lại cho LLM đúng quan hệ nào vi phạm luật nào để sửa một vòng; phản hồi do công cụ tạo.",
+  "6": "Refine theo Self-Refine: gửi lại cho LLM đúng quan hệ nào vi phạm luật nào để sửa một vòng; phản hồi do công cụ tạo, không phải mô hình tự nhận xét.",
   "7": "Sonnet cộng 4,4 F1, khoảng tin cậy từ 2,6 đến 6,6, hơn cách chỉ bỏ quan hệ vì giữ được recall."
  },
  {
@@ -136,26 +136,10 @@
   "6": "Sonnet loại trừ không nên đáng kể; Haiku chứa không nên không đáng kể."
  },
  {
-  "o": "Cải tiến hai: căn chỉnh trước.",
-  "1": "Trước: prompt của paper chỉ có answer và relations.",
-  "2": "Sau: thêm một dòng alignment ghép cụm trong P với cụm trong H trước khi viết quan hệ.",
-  "3": "Thay đổi chỉ là một câu cuối prompt.",
-  "4": "Vì lỗi hàng đầu là chọn sai cụm; Noble và cộng sự 2025 cũng cho thấy biểu diễn trung gian giúp ích.",
-  "5": "Ẩn.",
-  "6": "Haiku cộng 2,9 F1, khoảng tin cậy từ 0,9 đến 4,6; Sonnet không đáng kể.",
-  "7": "Hiệu quả phụ thuộc mô hình, và không cộng dồn với validator. Hạn chế: hai mô hình, Sonnet hai lượt so với ba."
- },
- {
-  "o": "Liên hệ.",
-  "1": "Gần nhất là Noble và cộng sự, LLM cấp tri thức cho prover; cải tiến của nhóm dựa trên CRITIC, Self-Refine và Noble.",
-  "2": "Liên hệ nghiên cứu nhóm: khai phá tri thức từ LLM, giải thích được, thiết kế độ đo, chất lượng dữ liệu.",
-  "3": "Chưa tìm thấy bài nào trích dẫn bài này vì mới công bố."
- },
- {
   "o": "Kết luận.",
   "1": "LLM tốt nhất vẫn kém người gần 12 điểm F1; kho quan hệ do LLM sinh giúp LangPro nhưng nhiều quan hệ chưa hợp lý.",
   "2": "Bộ chấm của nhóm khớp Table 2, 3, 5; xu hướng ngoại tại tái hiện được.",
-  "3": "Validator và refine cộng 3,3 đến 8,0 F1 trên tám LLM của paper; align-first giúp Haiku cộng 2,9.",
+  "3": "Validator và refine, theo CRITIC và Self-Refine, cộng 3,3 đến 8,0 F1 trên tám LLM của paper; Sonnet cộng 4,4.",
   "4": "Hạn chế của tái hiện: mốc 127 so với 157 chưa giải thích được; ngoại tại chỉ một mô hình.",
   "5": "Hạn chế của paper: chỉ entailment, 362 bài, LEX bỏ qua cú pháp và lượng từ.",
   "6": "Xin cảm ơn, nhóm xin nhận câu hỏi."

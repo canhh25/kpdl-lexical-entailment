@@ -2,7 +2,7 @@
 
 Quy ước: đoạn đầu là lời mở slide; mỗi `[Click k]` là một lần bấm (hiện/ẩn đối tượng), kèm lời nói cho lần bấm đó. Thời lượng ước tính theo ~180 từ (âm tiết)/phút cộng 1,5 giây mỗi lần bấm; hãy tập đọc thật để đo lại.
 
-Tổng ước tính: 14.5 phút đầy đủ; 13.1 phút nếu bỏ các slide dự phòng (đánh dấu *dự phòng*).
+Tổng ước tính: 13.7 phút đầy đủ; 12.3 phút nếu bỏ các slide dự phòng (đánh dấu *dự phòng*).
 
 | # | Slide | Số click | Từ | Giây | |
 |---|---|---|---|---|---|
@@ -19,14 +19,12 @@ Tổng ước tính: 14.5 phút đầy đủ; 13.1 phút nếu bỏ các slide d
 | 11 | Độ đo: chấm một bài rồi cộng dồn | 7 | 142 | 58 |  |
 | 12 | LangPro và KB qua ví dụ Figure 1: chứng minh bằng phản chứng | 6 | 96 | 41 |  |
 | 13 | Ngoại tại: từ quan hệ của LLM đến kết luận | 6 | 109 | 45 | dự phòng |
-| 14 | Thực nghiệm: hai mô hình Claude 5.5 và năm kịch bản | 3 | 88 | 34 |  |
+| 14 | Thực nghiệm: hai mô hình Claude 5.5 và năm kịch bản | 3 | 111 | 42 |  |
 | 15 | Kết quả: nội tại và ngoại tại | 2 | 138 | 49 |  |
-| 16 | Từ lỗi đến cải tiến: chọn 2 hướng hiệu quả nhất | 4 | 54 | 24 |  |
-| 17 | Cải tiến 1: validator và refine theo phản hồi | 7 | 136 | 56 |  |
+| 16 | Từ lỗi đến cải tiến: chọn hướng hiệu quả nhất | 4 | 69 | 29 |  |
+| 17 | Cải tiến 1: validator và refine theo phản hồi | 7 | 170 | 67 |  |
 | 18 | Cải tiến: validator, bỏ phiếu và bootstrap qua ví dụ | 6 | 96 | 41 | dự phòng |
-| 19 | Cải tiến 2: prompt “căn chỉnh trước” (align-first) | 7 | 102 | 45 |  |
-| 20 | Mở rộng tài liệu và liên hệ với nghiên cứu của nhóm | 3 | 60 | 25 |  |
-| 21 | Kết luận và hạn chế | 6 | 105 | 44 |  |
+| 19 | Kết luận và hạn chế | 6 | 107 | 45 |  |
 
 ## Slide 1: Trang bìa
 
@@ -299,7 +297,7 @@ Hai mô hình Claude 5.5 do nhóm tự chạy thật, ở cả nội tại, ngo�
 [Click 3: ẩn: Hai mô hình đã chạy · ẩn: Cách chạy và công cụ · hiện: Năm kịch bản S1–S5 và script]
 Năm kịch bản S1 đến S5, kèm script tạo ra từng kết quả.
 
-*Ước lượng: ~34 giây.*
+*Ước lượng: ~42 giây.*
 
 ## Slide 15: Kết quả: nội tại và ngoại tại
 
@@ -313,7 +311,7 @@ Ngoại tại: cùng xu hướng với paper, có LLM hơn không, agentic hơn 
 
 *Ước lượng: ~49 giây.*
 
-## Slide 16: Từ lỗi đến cải tiến: chọn 2 hướng hiệu quả nhất
+## Slide 16: Từ lỗi đến cải tiến: chọn hướng hiệu quả nhất
 
 Sang cải tiến, bắt đầu từ lỗi.
 
@@ -323,20 +321,20 @@ Quan hệ sai nhiều nhất là thừa hoặc sai ngữ nghĩa, rồi thừa kh
 [Click 2: hiện: Gợi ý hướng cải tiến]
 Hai loại sau kiểm tra được bằng luật.
 
-[Click 3: hiện: Bốn hướng đã thử]
-Nhóm thử bốn hướng và đo ΔF1.
+[Click 3: hiện: Ba hướng đã thử]
+Nhóm thử ba hướng: validator, refine theo phản hồi và bỏ phiếu đa lượt, rồi đo ΔF1.
 
-[Click 4: hiện: Giữ 2 cải tiến]
-Giữ hai hướng hiệu quả nhất: validator cùng refine, và align-first.
+[Click 4: hiện: Giữ cải tiến]
+Giữ validator cùng refine; bỏ phiếu chỉ đáng kể ở mô hình yếu nên không giữ.
 
-*Ước lượng: ~24 giây.*
+*Ước lượng: ~29 giây.*
 
 ## Slide 17: Cải tiến 1: validator và refine theo phản hồi
 
-Cải tiến một: validator và refine.
+Cải tiến này theo hai paper: CRITIC, dùng công cụ ngoài để phản hồi cho LLM sửa, và Self-Refine, vòng phản hồi rồi sửa.
 
 [Click 1: hiện: 7 luật được đánh giá, 5 luật được ép]
-Validator có bảy luật, chỉ ép năm luật; hai luật còn lại gắn cờ sai quá nhiều quan hệ đúng của người.
+Validator là công cụ ngoài theo kiểu CRITIC, có bảy luật, chỉ ép năm luật; hai luật còn lại gắn cờ sai quá nhiều quan hệ đúng của người.
 
 [Click 2: hiện: Luồng validator và quy tắc chọn luật]
 Quy tắc chọn luật đặt trước khi đo: chỉ ép luật gắn cờ không quá 3,5 phần trăm quan hệ vàng.
@@ -351,12 +349,12 @@ Trên tám LLM của paper, ΔF1 từ cộng 3,3 đến cộng 8,0; Sonnet 5.5 c
 Biểu đồ ẩn đi.
 
 [Click 6: hiện: Refine: luồng và phản hồi mẫu]
-Refine: gửi lại cho LLM đúng quan hệ nào vi phạm luật nào để sửa một vòng; phản hồi do công cụ tạo.
+Refine theo Self-Refine: gửi lại cho LLM đúng quan hệ nào vi phạm luật nào để sửa một vòng; phản hồi do công cụ tạo, không phải mô hình tự nhận xét.
 
 [Click 7: hiện: Refine: kết quả]
 Sonnet cộng 4,4 F1, khoảng tin cậy từ 2,6 đến 6,6, hơn cách chỉ bỏ quan hệ vì giữ được recall.
 
-*Ước lượng: ~56 giây.*
+*Ước lượng: ~67 giây.*
 
 ## Slide 18: Cải tiến: validator, bỏ phiếu và bootstrap qua ví dụ *(dự phòng)*
 
@@ -382,49 +380,7 @@ Sonnet loại trừ không nên đáng kể; Haiku chứa không nên không đ�
 
 *Ước lượng: ~41 giây.*
 
-## Slide 19: Cải tiến 2: prompt “căn chỉnh trước” (align-first)
-
-Cải tiến hai: căn chỉnh trước.
-
-[Click 1: hiện: Trước: prompt của paper]
-Trước: prompt của paper chỉ có answer và relations.
-
-[Click 2: hiện: Sau: align-first (kết quả thật)]
-Sau: thêm một dòng alignment ghép cụm trong P với cụm trong H trước khi viết quan hệ.
-
-[Click 3: hiện: Câu thêm vào cuối prompt]
-Thay đổi chỉ là một câu cuối prompt.
-
-[Click 4: hiện: Vì sao có thể hiệu quả]
-Vì lỗi hàng đầu là chọn sai cụm; Noble và cộng sự 2025 cũng cho thấy biểu diễn trung gian giúp ích.
-
-[Click 5: ẩn: Trước: prompt của paper · ẩn: Sau: align-first (kết quả thật) · ẩn: Câu thêm vào cuối prompt · ẩn: Vì sao có thể hiệu quả]
-Ẩn.
-
-[Click 6: hiện: Kết quả align-first]
-Haiku cộng 2,9 F1, khoảng tin cậy từ 0,9 đến 4,6; Sonnet không đáng kể.
-
-[Click 7: hiện: Độ tin cậy và giới hạn]
-Hiệu quả phụ thuộc mô hình, và không cộng dồn với validator. Hạn chế: hai mô hình, Sonnet hai lượt so với ba.
-
-*Ước lượng: ~45 giây.*
-
-## Slide 20: Mở rộng tài liệu và liên hệ với nghiên cứu của nhóm
-
-Liên hệ.
-
-[Click 1: hiện: Tài liệu liên quan]
-Gần nhất là Noble và cộng sự, LLM cấp tri thức cho prover; cải tiến của nhóm dựa trên CRITIC, Self-Refine và Noble.
-
-[Click 2: hiện: Liên hệ với nghiên cứu của nhóm]
-Liên hệ nghiên cứu nhóm: khai phá tri thức từ LLM, giải thích được, thiết kế độ đo, chất lượng dữ liệu.
-
-[Click 3: hiện: Ghi chú về trích dẫn]
-Chưa tìm thấy bài nào trích dẫn bài này vì mới công bố.
-
-*Ước lượng: ~25 giây.*
-
-## Slide 21: Kết luận và hạn chế
+## Slide 19: Kết luận và hạn chế
 
 Kết luận.
 
@@ -435,7 +391,7 @@ LLM tốt nhất vẫn kém người gần 12 điểm F1; kho quan hệ do LLM s
 Bộ chấm của nhóm khớp Table 2, 3, 5; xu hướng ngoại tại tái hiện được.
 
 [Click 3: hiện: Ý 3]
-Validator và refine cộng 3,3 đến 8,0 F1 trên tám LLM của paper; align-first giúp Haiku cộng 2,9.
+Validator và refine, theo CRITIC và Self-Refine, cộng 3,3 đến 8,0 F1 trên tám LLM của paper; Sonnet cộng 4,4.
 
 [Click 4: hiện: Ý 4]
 Hạn chế của tái hiện: mốc 127 so với 157 chưa giải thích được; ngoại tại chỉ một mô hình.
@@ -446,4 +402,4 @@ Hạn chế của paper: chỉ entailment, 362 bài, LEX bỏ qua cú pháp và 
 [Click 6: hiện: Xin cảm ơn]
 Xin cảm ơn, nhóm xin nhận câu hỏi.
 
-*Ước lượng: ~44 giây.*
+*Ước lượng: ~45 giây.*
