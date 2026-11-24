@@ -2,7 +2,7 @@
 
 Quy ước: đoạn đầu là lời mở slide; mỗi `[Click k]` là một lần bấm (hiện/ẩn đối tượng), kèm lời nói cho lần bấm đó. Thời lượng ước tính theo ~180 từ (âm tiết)/phút cộng 1,5 giây mỗi lần bấm; hãy tập đọc thật để đo lại.
 
-Tổng ước tính: 13.4 phút đầy đủ; 12.0 phút nếu bỏ các slide dự phòng (đánh dấu *dự phòng*).
+Tổng ước tính: 13.9 phút đầy đủ; 12.5 phút nếu bỏ các slide dự phòng (đánh dấu *dự phòng*).
 
 | # | Slide | Số click | Từ | Giây | |
 |---|---|---|---|---|---|
@@ -14,7 +14,7 @@ Tổng ước tính: 13.4 phút đầy đủ; 12.0 phút nếu bỏ các slide d
 | 6 | Đóng góp chính và bố cục bài báo | 4 | 52 | 23 |  |
 | 7 | Dữ liệu và prompt: đầu vào của phương pháp | 5 | 165 | 63 |  |
 | 8 | Lemma hoá và baseline: hai thứ phục vụ so sánh | 6 | 126 | 51 |  |
-| 9 | Phương pháp: một pipeline, hai cách đánh giá | 3 | 123 | 46 |  |
+| 9 | Phương pháp: một pipeline, hai cách đánh giá | 4 | 213 | 77 |  |
 | 10 | Ví dụ một pipeline | 5 | 108 | 44 |  |
 | 11 | Độ đo: chấm một bài rồi cộng dồn | 7 | 128 | 53 |  |
 | 12 | LangPro và KB qua ví dụ Figure 1: chứng minh bằng phản chứng | 6 | 96 | 41 |  |
@@ -174,16 +174,19 @@ Trên bài cà chua: Rules chỉ tìm được slice nhỏ hơn cut vì someone 
 
 Có dữ liệu, prompt và mốc so sánh rồi, ta ghép lại thành phương pháp, phần trọng tâm.
 
-[Click 1: hiện: Pipeline: P,H → LLM → LEX]
+[Click 1: hiện: Giải thích có cấu trúc bằng LEX (§3)]
+Trước hết là mục ba của paper: giải thích có cấu trúc bằng quan hệ kéo theo từ vựng. Một giải thích là một tập quan hệ entails a, b, nghĩa là a là một loại b, chỉ gồm những quan hệ cần thiết để giải thích vì sao P kéo theo H; nếu không cần thì là tập rỗng. Ví dụ trong Figure 1: người trông thú là một người, chinchilla là một con vật nhỏ. Có cấu trúc nên chấm tự động được và đưa thẳng vào LangPro.
+
+[Click 2: ẩn: Giải thích có cấu trúc bằng LEX (§3) · hiện: Pipeline: P,H → LLM → LEX]
 Pipeline: cặp P, H vào LLM cùng prompt chín ví dụ và sáu luật, ra nhãn và tập quan hệ.
 
-[Click 2: hiện: Hai cách dùng LEX]
+[Click 3: hiện: Hai cách dùng LEX]
 Tập quan hệ này được dùng theo hai cách: so với quan hệ người viết, gọi là nội tại; hoặc đưa vào LangPro làm kho tri thức, gọi là ngoại tại.
 
-[Click 3: ẩn: Pipeline: P,H → LLM → LEX · ẩn: Hai cách dùng LEX · hiện: Bảng so sánh nội tại / ngoại tại]
+[Click 4: ẩn: Pipeline: P,H → LLM → LEX · ẩn: Hai cách dùng LEX · hiện: Bảng so sánh nội tại / ngoại tại]
 Hai cách khác nhau ở câu hỏi và ở dữ liệu: nội tại hỏi có giống người không, nên cần đáp án người, 362 bài; ngoại tại hỏi có giúp giải bài không, nên chuẩn là LangPro, dùng 1000 bài SNLI. Bốn chip phía trên mỗi slide cho biết ta đang ở khâu nào.
 
-*Ước lượng: ~46 giây.*
+*Ước lượng: ~77 giây.*
 
 ## Slide 10: Ví dụ một pipeline
 

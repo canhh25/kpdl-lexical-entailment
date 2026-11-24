@@ -57,9 +57,10 @@
  },
  {
   "o": "Có dữ liệu, prompt và mốc so sánh rồi, ta ghép lại thành phương pháp, phần trọng tâm.",
-  "1": "Pipeline: cặp P, H vào LLM cùng prompt chín ví dụ và sáu luật, ra nhãn và tập quan hệ.",
-  "2": "Tập quan hệ này được dùng theo hai cách: so với quan hệ người viết, gọi là nội tại; hoặc đưa vào LangPro làm kho tri thức, gọi là ngoại tại.",
-  "3": "Hai cách khác nhau ở câu hỏi và ở dữ liệu: nội tại hỏi có giống người không, nên cần đáp án người, 362 bài; ngoại tại hỏi có giúp giải bài không, nên chuẩn là LangPro, dùng 1000 bài SNLI. Bốn chip phía trên mỗi slide cho biết ta đang ở khâu nào."
+  "1": "Trước hết là mục ba của paper: giải thích có cấu trúc bằng quan hệ kéo theo từ vựng. Một giải thích là một tập quan hệ entails a, b, nghĩa là a là một loại b, chỉ gồm những quan hệ cần thiết để giải thích vì sao P kéo theo H; nếu không cần thì là tập rỗng. Ví dụ trong Figure 1: người trông thú là một người, chinchilla là một con vật nhỏ. Có cấu trúc nên chấm tự động được và đưa thẳng vào LangPro.",
+  "2": "Pipeline: cặp P, H vào LLM cùng prompt chín ví dụ và sáu luật, ra nhãn và tập quan hệ.",
+  "3": "Tập quan hệ này được dùng theo hai cách: so với quan hệ người viết, gọi là nội tại; hoặc đưa vào LangPro làm kho tri thức, gọi là ngoại tại.",
+  "4": "Hai cách khác nhau ở câu hỏi và ở dữ liệu: nội tại hỏi có giống người không, nên cần đáp án người, 362 bài; ngoại tại hỏi có giúp giải bài không, nên chuẩn là LangPro, dùng 1000 bài SNLI. Bốn chip phía trên mỗi slide cho biết ta đang ở khâu nào."
  },
  {
   "o": "Một ví dụ về pipeline: bài thái cà chua, câu trả lời là của Haiku 5.5.",

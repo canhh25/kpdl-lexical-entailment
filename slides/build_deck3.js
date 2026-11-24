@@ -339,13 +339,22 @@ const SEC1 = "I. Trực giác và bài toán", SEC2 = "II. Dữ liệu, prompt v
   const s = slide("Phương pháp: một pipeline, hai cách đánh giá", SEC3, "Sơ đồ rồi biến mất để nhường chỗ cho bảng so sánh nội tại và ngoại tại.");
   tracker(s, [1, 2, 3, 4]);
   const box = (x, y, w, h, t, fill, col) => { card(s, x, y, w, h, fill); T(s, t, x + 0.1, y, w - 0.2, h, { fontSize: 16, bold: true, align: "center", valign: "middle", color: col || HEX.ink }); };
-  step(s, 1, 3, "Pipeline: P,H → LLM → LEX", () => {
+  step(s, 1, 2, "Giải thích có cấu trúc bằng LEX (§3)", () => {
+    H(s, "Giải thích có cấu trúc bằng quan hệ kéo theo từ vựng (LEX)", 0.6, 1.2, 12.1, HEX.teal);
+    card(s, 0.6, 1.8, 6.0, 3.0);
+    T(s, bulletsArr(["Một giải thích có cấu trúc là một tập quan hệ kéo theo từ vựng (lexical entailment) entails(a, b): a là một loại b", "Chỉ viết quan hệ cần thiết để giải thích vì sao P kéo theo H; nếu không cần quan hệ nào thì tập rỗng", "Cụm ngắn, đã lemma hoá, lấy từ P và H"], 15), 0.85, 1.95, 5.5, 2.7);
+    card(s, 6.9, 1.8, 5.85, 3.0, HEX.pale);
+    T(s, [{ text: "Ví dụ (Figure 1 của paper)", options: { bold: true, color: HEX.teal, breakLine: true } }, { text: "P: A zoo keeper holds a chinchilla.", options: { breakLine: true } }, { text: "H: A person holds a small animal.", options: { breakLine: true } }, { text: " ", options: { breakLine: true } }, { text: "Giải thích: { zoo keeper ⊑ person, chinchilla ⊑ small animal }", options: { bold: true } }], 7.1, 1.95, 5.45, 2.7, { fontSize: 15, valign: "top" });
+    darkCard(s, 0.6, 5.0, 12.15, 1.3, [{ text: "Vì sao “có cấu trúc”: ", options: { bold: true, color: HEX.amber } }, { text: "khác giải thích viết tự do, tập quan hệ này chấm tự động được (EM, F1) và đưa thẳng vào bộ chứng minh LangPro làm kho tri thức.", options: { color: "FFFFFF" } }], 16);
+  });
+
+  step(s, 2, 4, "Pipeline: P,H → LLM → LEX", () => {
     box(0.6, 2.6, 2.2, 1.3, "Bài toán NLI\n(P, H)", HEX.mist);
     box(3.4, 2.6, 2.4, 1.3, "LLM + prompt\n(9 ví dụ, 6 quy tắc)", HEX.teal, "FFFFFF");
     box(6.4, 2.6, 2.1, 1.3, "Nhãn + tập LEX\n{ a ⊑ b }", HEX.mist);
     arrow(s, 2.8, 3.25, 3.4, 3.25); arrow(s, 5.8, 3.25, 6.4, 3.25);
   });
-  step(s, 2, 3, "Hai cách dùng LEX", () => {
+  step(s, 3, 4, "Hai cách dùng LEX", () => {
     arrow(s, 8.5, 3.05, 9.2, 2.2);
     card(s, 9.2, 1.5, 3.6, 1.2);
     T(s, [{ text: "Nội tại: ", options: { bold: true, color: HEX.teal } }, { text: "so LEX của LLM với LEX do người viết" }], 9.35, 1.55, 3.3, 1.1, { fontSize: 16, valign: "middle" });
@@ -353,7 +362,7 @@ const SEC1 = "I. Trực giác và bài toán", SEC2 = "II. Dữ liệu, prompt v
     card(s, 9.2, 3.8, 3.6, 1.2);
     T(s, [{ text: "Ngoại tại: ", options: { bold: true, color: HEX.brick } }, { text: "đưa LEX vào LangPro làm kho tri thức" }], 9.35, 3.85, 3.3, 1.1, { fontSize: 16, valign: "middle" });
   });
-  step(s, 3, 0, "Bảng so sánh nội tại / ngoại tại", () => table(s, [
+  step(s, 4, 0, "Bảng so sánh nội tại / ngoại tại", () => table(s, [
     ["", "Nội tại", "Ngoại tại"],
     ["Câu hỏi", "LEX của LLM có giống LEX người viết không?", "KB từ LLM có giúp LangPro chứng minh được không?"],
     ["Dữ liệu", "362 bài (có đáp án mẫu của người)", "1000 bài SNLI entailment (không cần đáp án người)"],
