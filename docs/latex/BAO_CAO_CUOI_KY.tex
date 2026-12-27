@@ -1,11 +1,12 @@
 \documentclass[journal]{IEEEtran}
 \usepackage{fontspec}
-\setmainfont{Liberation Serif}
-\setsansfont{Liberation Sans}
-\setmonofont{Liberation Mono}[Scale=0.85]
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{Times New Roman}}
+\IfFontExistsTF{Liberation Sans}{\setsansfont{Liberation Sans}}{\setsansfont{Arial}}
+\IfFontExistsTF{Liberation Mono}{\setmonofont{Liberation Mono}[Scale=0.85]}{\setmonofont{Consolas}[Scale=0.85]}
 \usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage{array}
+\usepackage{placeins}
 \usepackage{url}
 
 \renewcommand{\figurename}{Hình}
@@ -34,7 +35,7 @@
 \maketitle
 
 \begin{abstract}
-Các mô hình ngôn ngữ lớn (LLM) suy luận tốt trên bài toán suy diễn ngôn ngữ tự nhiên nhưng ta không biết chúng dùng tri thức từ vựng nào, còn bộ chứng minh định lý dựa trên logic thì minh bạch nhưng thiếu tri thức từ vựng. Bài báo được tóm tắt đề xuất bài toán giải thích suy diễn bằng quan hệ kéo theo từ vựng có cấu trúc, xây bộ kiểm thử 362 bài và để LLM cung cấp tri thức cho bộ chứng minh LangPro. Kết quả cho thấy bài toán còn khó: LLM tốt nhất kém người gán nhãn khoảng 12 điểm F1 vi mô; tri thức do LLM sinh giúp LangPro chứng minh thêm bài nhưng nhiều quan hệ chỉ đúng một phần. Báo cáo này trình bày bài toán, phương pháp và kết quả của bài báo, giải thích LangPro, nêu kết quả tái hiện của nhóm và một cải tiến (bộ kiểm tra luật kèm bước sửa lại theo phản hồi) làm tăng từ 3,3 đến 8,0 điểm F1 vi mô trên đầu ra đã lưu của tám LLM.
+Các mô hình ngôn ngữ lớn (LLM) suy luận tốt trên bài toán suy diễn ngôn ngữ tự nhiên nhưng ta không biết chúng dùng tri thức từ vựng nào, còn bộ chứng minh định lý dựa trên logic thì minh bạch nhưng thiếu tri thức từ vựng. Bài báo được tóm tắt đề xuất bài toán giải thích suy diễn bằng quan hệ kéo theo từ vựng có cấu trúc, xây bộ kiểm thử 362 bài và để LLM cung cấp tri thức cho bộ chứng minh LangPro. Kết quả cho thấy bài toán còn khó: LLM tốt nhất kém người gán nhãn khoảng 12 điểm F1 vi mô; tri thức do LLM sinh giúp LangPro chứng minh thêm bài nhưng nhiều quan hệ chỉ đúng một phần. Báo cáo này trình bày bài toán, phương pháp và kết quả của bài báo, giải thích LangPro, nêu kết quả tái hiện của nhóm và chuỗi cải tiến hậu xử lý kết hợp phản hồi. Riêng bước lọc bằng năm luật tất định tăng từ 3,3 đến 8,0 điểm F1 vi mô trên đầu ra đã lưu của tám LLM; khi bổ sung sửa lại theo phản hồi kèm cơ chế quay lui so sánh cặp, Claude Sonnet 5.5 tăng +4,6 điểm F1 vi mô; cuối cùng, bộ kiểm chứng ngữ nghĩa có ngữ cảnh loại bỏ quan hệ thừa giúp tăng thêm +0,8 điểm trên cả Sonnet 5.5 (76,1) và Sonnet 4.5 (79,0).
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -55,7 +56,7 @@ Bài báo \cite{paper} chia vai cho hai bên. LLM không dự đoán nhãn thay 
 (1) Bộ kiểm thử 362 bài kéo theo từ SNLI \cite{snli} và SICK \cite{sick}, mỗi bài có một đến bốn tập LEX do người viết. (2) Đánh giá nội tại (intrinsic evaluation) tám LLM: so LEX do LLM sinh với LEX của người. (3) Đánh giá ngoại tại (extrinsic evaluation): nhập LEX vào bộ chứng minh LangPro \cite{langpro} và đếm số bài chứng minh được. Khác với e-SNLI \cite{esnli} dùng giải thích văn bản tự do, LEX có định dạng cố định nên chấm được tự động.
 
 \subsection{Đóng góp của nhóm}
-(1) Cài đặt lại toàn bộ quy trình và chấm lại 14.480 câu trả lời đã lưu của tám LLM trong bài báo. (2) Tự chạy hai mô hình Claude Haiku 5.5 và Sonnet 5.5 ở đánh giá nội tại, riêng Haiku 5.5 còn chạy ở đánh giá ngoại tại. (3) Một cải tiến: bộ kiểm tra luật kèm bước sửa lại theo phản hồi, đo bằng khoảng tin cậy.
+(1) Cài đặt lại toàn bộ quy trình và chấm lại 14.480 câu trả lời đã lưu của tám LLM trong bài báo. (2) Tự chạy hai mô hình Claude Haiku 5.5 và Sonnet 5.5 ở đánh giá nội tại, riêng Haiku 5.5 còn chạy ở đánh giá ngoại tại. (3) Đề xuất và kiểm định chuỗi cải tiến theo phản hồi gồm bộ kiểm tra luật tất định, bước sửa lại theo phản hồi, cơ chế quay lui so sánh cặp và bộ kiểm chứng ngữ nghĩa (phi ngữ cảnh và có ngữ cảnh), tất cả đều đo bằng khoảng tin cậy bootstrap 95 \%.
 
 \subsection{Bố cục}
 Mục II trình bày bài toán, mục III điểm qua công trình liên quan, mục IV giải thích LangPro, mục V mô tả dữ liệu, mục VI phương pháp. Mục VII nêu kết quả của bài báo, mục VIII kết quả tái hiện, mục IX cải tiến của nhóm. Mục X và XI nêu hạn chế và kết luận.
@@ -263,85 +264,47 @@ Có 33 bài (9 \%) mà không mô hình nào dự đoán đúng bất kỳ tham 
 Nhóm cài đặt lại dữ liệu, bộ đọc đầu ra, bộ chấm điểm, ba mốc so sánh và bộ chạy LangPro. Hai điểm khác bài báo cần nêu rõ. Thứ nhất, nhóm không chạy lại tám LLM của bài báo: đầu ra thô năm lượt của chúng do tác giả lưu sẵn, nhóm chỉ chấm lại để kiểm tra bộ chấm. Phần LLM do nhóm tự chạy chỉ gồm Claude Haiku 5.5 (năm lượt) và Sonnet 5.5 (ba lượt) trên 362 bài, qua giao diện dòng lệnh (CLI) của Claude, cùng lời nhắc và độ đo với bài báo; riêng ngoại tại chỉ chạy Haiku 5.5. Thứ hai, nhóm chạy LangPro cục bộ với EasyCCG và spaCy, trong khi kho mã của tác giả mặc định gọi dịch vụ LangPro từ xa.
 
 \subsection{Dữ liệu và độ đo}
-Thống kê bộ dữ liệu khớp tuyệt đối với bài báo (Bảng~\ref{tab:data}). Độ khớp tuyệt đối của IAA lệch không quá 0,4 điểm, nhưng F1 vi mô của nhóm cao hơn từ 0,5 đến 1,2 điểm; nhóm chưa tìm ra nguyên nhân. Khi chấm lại 14.480 câu trả lời đã lưu, bộ chấm khớp bảng kết quả nội tại của bài báo từng chữ số ở 6 trong 8 mô hình, hai mô hình còn lại (Sonnet 4.5 và GPT-5.4 mini) lệch không quá 0,2 điểm. Bảng kết quả bỏ các bài không kéo theo cũng khớp trong 0,2 điểm. Điều này cho thấy bộ đọc và bộ chấm hoạt động đúng, kể cả cách phạt nhãn không kéo theo.
+Thống kê bộ dữ liệu khớp tuyệt đối với bài báo (Bảng~\ref{tab:data}). Tính trên từng người gán nhãn riêng lẻ, độ khớp tuyệt đối của IAA lệch không quá 0,4 điểm (trung bình 81,0 so với 80,9) còn F1 vi mô của nhóm cao hơn từ 0,5 đến 1,2 điểm (trung bình 85,7 so với 84,9); nhóm chưa tìm ra nguyên nhân. Khi chấm lại 14.480 câu trả lời đã lưu, bộ chấm khớp bảng kết quả nội tại của bài báo từng chữ số ở 6 trong 8 mô hình, hai mô hình còn lại (Sonnet 4.5 và GPT-5.4 mini) lệch không quá 0,2 điểm. Bảng kết quả bỏ các bài không kéo theo cũng khớp trong 0,2 điểm. Điều này cho thấy bộ đọc và bộ chấm hoạt động đúng, kể cả cách phạt nhãn không kéo theo.
 
-\subsection{Các mốc so sánh}
-Bảng~\ref{tab:base} so ba mốc với bài báo. Empty LEX khớp hoàn toàn. WordNet \& Oracle khớp ở EM (64,1) và có độ phủ 57,4 so với 54,4; khoảng 57 \% quan hệ của người có trong WordNet. WordNet \& Rules có độ chính xác gần (69,0 so với 70,2) nhưng độ phủ cao hơn khoảng 10 điểm (50,3 so với 40,0). Bài báo không nêu độ dài tối đa của cụm, loại từ được xét hay cách ghép loại từ, nên nhóm tự chọn cụm tối đa ba từ cùng loại từ. Thử đổi cách đóng WordNet và độ dài cụm từ một đến ba từ, độ phủ của Rules vẫn từ 45,5 đến 50,3, tức vẫn cao hơn 40,0. Vì vậy chênh lệch này chưa giải thích được.
+\subsection{Các mốc so sánh và hai mô hình Claude 5.5}
+Bảng~\ref{tab:repro_intr} tổng hợp kết quả tái hiện nội tại của nhóm cho ba mốc so sánh (đối chiếu trực tiếp với bài báo) và hai mô hình Claude 5.5 tự chạy. Ở nhóm mốc so sánh, Empty LEX khớp hoàn toàn; WordNet \& Oracle khớp ở EM (64,1) và có độ phủ 57,4 so với 54,4 (khoảng 57 \% quan hệ của người có trong WordNet). WordNet \& Rules có độ chính xác gần (69,0 so với 70,2) nhưng độ phủ cao hơn khoảng 10 điểm (50,3 so với 40,0). Do bài báo không nêu độ dài tối đa của cụm hay cách ghép loại từ, nhóm chọn cụm tối đa ba từ cùng loại từ; khi thử đổi cách đóng WordNet và độ dài cụm từ một đến ba từ, độ phủ vẫn nằm trong khoảng từ 45,5 đến 50,3 nên chênh lệch này chưa giải thích được.
+
+Ở nhóm mô hình tự chạy, cần lưu ý Claude 5.5 khác thế hệ với Sonnet 4.5 và Haiku 4.5 trong Bảng~\ref{tab:intr} nên không so điểm tuyệt đối. Sonnet 5.5 đạt EM 61,6 nhưng F1 vi mô 71,8 do độ chính xác thấp hơn (63,0). Haiku 5.5 trả lời không kéo theo ở 23,4 \% số bài nên bị phạt nặng; nếu bỏ các bài đó thì F1 vi mô lên 79,8 nhưng chỉ còn 76,6 \% số bài được chấm.
 
 \begin{table}[!t]
 \renewcommand{\arraystretch}{1.15}
-\caption{Các mốc so sánh: bài báo / nhóm (\%)}
-\label{tab:base}
+\caption{Kết quả tái hiện nội tại của nhóm trên 362 bài (\%)}
+\label{tab:repro_intr}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lcccc@{}}
 \hline
-Mốc & EM & F1 vi mô & Chính xác & Độ phủ \\
+Hệ thống & EM & F1 vi mô & Chính xác & Độ phủ \\
 \hline
+\multicolumn{5}{@{}l}{\emph{Ba mốc so sánh (bài báo / nhóm)}} \\
 Empty LEX & 37,0 / 37,0 & 0,0 / 0,0 & 100 / 100 & 0,0 / 0,0 \\
 WordNet \& Rules & 50,0 / 50,8 & 51,0 / 58,2 & 70,2 / 69,0 & 40,0 / 50,3 \\
 WordNet \& Oracle & 64,1 / 64,1 & 70,5 / 72,9 & 100 / 100 & 54,4 / 57,4 \\
 \hline
-\end{tabular}
-\end{table}
-
-\subsection{Hai mô hình Claude 5.5}
-Bảng~\ref{tab:claude} cho kết quả của hai mô hình do nhóm chạy, đặt cạnh hai mô hình cùng dòng trong bài báo. Cần nhớ hai bên khác thế hệ nên không so điểm tuyệt đối. Sonnet 5.5 đạt EM 61,6 nhưng F1 vi mô 71,8, thấp hơn Sonnet 4.5 do độ chính xác thấp hơn. Haiku 5.5 trả lời không kéo theo ở 23,4 \% số bài nên bị phạt nặng; nếu bỏ các bài đó thì F1 vi mô lên 79,8 nhưng chỉ còn 76,6 \% số bài được chấm.
-
-\begin{table}[!t]
-\renewcommand{\arraystretch}{1.1}
-\caption{Kết quả nội tại của Claude 5.5 so với hai mô hình cùng dòng trong bài báo (\%)}
-\label{tab:claude}
-\centering
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lccccc@{}}
-\hline
-Mô hình & Lượt & EM & F1 vi mô & Chính xác & Độ phủ \\
-\hline
-Sonnet 4.5 (bài báo) & 5 & 58,2 & 73,1 & 64,5 & 84,2 \\
-Sonnet 5.5 (nhóm) & 3 & 61,6 & 71,8 & 63,0 & 83,3 \\
-Haiku 4.5 (bài báo) & 5 & 50,6 & 67,2 & 57,1 & 81,8 \\
-Haiku 5.5 (nhóm) & 5 & 56,5 & 64,7 & 59,6 & 70,7 \\
+\multicolumn{5}{@{}l}{\emph{Hai mô hình Claude 5.5 nhóm tự chạy}} \\
+Sonnet 5.5 (3 lượt) & 61,6 & 71,8 & 63,0 & 83,3 \\
+Haiku 5.5 (5 lượt) & 56,5 & 64,7 & 59,6 & 70,7 \\
 \hline
 \end{tabular}
 \end{table}
 
 \subsection{Ngoại tại}
-Bảng~\ref{tab:extg} và Hình~\ref{fig:ext} so năm cấu hình của Haiku 5.5 với Haiku 4.5 trong bài báo. Xu hướng giống nhau: có LLM hơn không có, tác tử hơn một lượt, thêm WordNet hơn không thêm. Cấu hình đầy đủ nhất tăng 42 bài so với mốc của nhóm (169 so với 127), trong khi bài báo tăng 33 bài (190 so với 157). Nhưng mốc chỉ dùng WordNet của nhóm chỉ là 127 so với 157 của bài báo. Chỉ 21 trong 1000 bài lỗi (19 lỗi bộ chứng minh, 2 lỗi phân tích câu), nên lỗi kỹ thuật không giải thích được chênh lệch: dù sửa hết, kết quả cao nhất cũng chỉ khoảng 148. Vì mốc hai bên khác nhau, nhóm so mức tăng chứ không so điểm tuyệt đối. Sau lọc, chỉ 316 trong 1000 bài có KB khác rỗng, trung bình 0,4 quan hệ mỗi bài.
-
-\begin{table}[!t]
-\renewcommand{\arraystretch}{1.1}
-\caption{Số bài chứng minh được trong 1000 bài SNLI: bài báo (Haiku 4.5) và nhóm (Haiku 5.5)}
-\label{tab:extg}
-\centering
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lccc@{}}
-\hline
-Cấu hình & Bài báo & Nhóm & Tăng so với mốc \\
-\hline
-Chỉ WordNet & 157 & 127 & mốc \\
-\LLMone{} & 165 & 150 & +8 / +23 \\
-\LLMone{} + WordNet & 179 & 153 & +22 / +26 \\
-\LLMa{} & 176 & 166 & +19 / +39 \\
-\LLMa{} + WordNet & 190 & 169 & +33 / +42 \\
-\hline
-\end{tabular}
-
-\vspace{2pt}
-{\footnotesize Cột cuối: tăng so với mốc chỉ WordNet của chính bên đó (bài báo / nhóm).}
-\end{table}
+Hình~\ref{fig:ext} so năm cấu hình của Haiku 5.5 (nhóm) với Haiku 4.5 (bài báo) trên 1000 bài SNLI. Hai bên cho cùng xu hướng: có LLM tốt hơn không có, tác tử tốt hơn một lượt và thêm WordNet tốt hơn không thêm. Cụ thể, so với mốc chỉ WordNet của chính mình (157 ở bài báo; 127 ở nhóm), bốn cấu hình lần lượt tăng +8/+23 (\LLMone{}), +22/+26 (\LLMone{} + WN), +19/+39 (\LLMa{}) và +33/+42 (\LLMa{} + WN). Mốc chỉ WordNet của nhóm thấp hơn 30 bài (127 so với 157); chỉ 21 trong 1000 bài gặp lỗi kỹ thuật (19 lỗi bộ chứng minh, 2 lỗi phân tích câu), nên dù sửa hết cũng chỉ lên khoảng 148. Vì mốc hai bên khác nhau, nhóm so mức tăng thay vì số tuyệt đối. Sau lọc, chỉ 316 trong 1000 bài có KB khác rỗng, trung bình 0,4 quan hệ mỗi bài.
 
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{fig2.pdf}
-\caption{Số bài chứng minh được trong 1000 bài SNLI theo năm cấu hình.}
+\caption{Số bài chứng minh được trong 1000 bài SNLI theo năm cấu hình. So với mốc chỉ WordNet của từng bên (157 / 127), mức tăng lần lượt là +8/+23, +22/+26, +19/+39 và +33/+42.}
 \label{fig:ext}
 \end{figure}
 
-Tập 1000 bài của nhóm giống hệt tập của tác giả, nên chênh lệch không đến từ dữ liệu. Các nguyên nhân còn lại đều chưa được kiểm chứng: cách đếm một bài là chứng minh được (nhóm yêu cầu bảng cho nhãn kéo theo đóng và bảng cho nhãn mâu thuẫn không đóng); tham số của LangPro; phiên bản spaCy, EasyCCG và LangPro; cuối cùng là việc kho mã của tác giả mặc định dùng dịch vụ LangPro từ xa. Nhóm cũng tự viết lại lời nhắc của bộ phê bình và bước sửa lại, vì bài báo chỉ mô tả bằng lời, nên có thể một phần chênh lệch ở hai cấu hình tác tử đến từ câu chữ lời nhắc. Kho mã của tác giả có công bố lời nhắc gốc của hai bước này; nhóm chưa dùng bản đó.
+Tập 1000 bài của nhóm giống hệt tập của tác giả, nên chênh lệch không đến từ dữ liệu. Các nguyên nhân còn lại chưa được kiểm chứng gồm cách đếm một bài là chứng minh được (nhóm yêu cầu bảng cho nhãn kéo theo đóng và bảng cho nhãn mâu thuẫn không đóng); tham số của LangPro; phiên bản spaCy, EasyCCG và LangPro; cuối cùng là việc kho mã của tác giả mặc định gọi dịch vụ LangPro từ xa. Nhóm cũng tự viết lại lời nhắc của bộ phê bình và bước sửa lại từ mô tả trong bài báo trong quá trình tái hiện độc lập; do giới hạn chi phí gọi mô hình, nhóm chưa chạy lại bằng bản lời nhắc công bố trong kho mã của tác giả.
 
 %% ======================================================= IX
 \section{CẢI TIẾN: BỘ KIỂM TRA LUẬT VÀ SỬA LẠI THEO PHẢN HỒI}
@@ -372,7 +335,7 @@ Sai hướng & 0,5 \\
 Cải tiến dựa trên hai nghiên cứu. CRITIC \cite{critic} chỉ ra rằng mô hình tự sửa tốt hơn khi nhận phản hồi từ công cụ bên ngoài, còn tự nhận xét một mình thì cải thiện ít hoặc có thể kém đi. Self-Refine \cite{selfrefine} dùng vòng sinh, phản hồi, sửa mà không cần huấn luyện thêm. Nhóm áp dụng hai ý này: công cụ bên ngoài là một bộ kiểm tra luật tất định; phản hồi của nó được đưa lại cho LLM để sửa.
 
 \subsection{Bộ kiểm tra luật}
-Nhóm viết sáu luật định dạng của lời nhắc thành các phép kiểm tra tất định và thêm một luật phụ, tổng cộng bảy luật. Để tránh loại nhầm quan hệ đúng, trước khi đo F1 nhóm đặt quy tắc chọn luật: chỉ áp dụng luật nào gắn cờ không quá 3,5 \% quan hệ do người viết. Theo quy tắc đó, năm luật được áp dụng, hai luật bị bỏ (Bảng~\ref{tab:rules}).
+Từ sáu luật định dạng của lời nhắc (Mục VI-B), nhóm chuyển năm luật hình thức có thể kiểm tra tất định (trừ yêu cầu hợp lý theo lẽ thường) cùng hai luật phụ (hai đối số trùng sau lemma hóa và đối số phải xuất hiện trong câu) thành bảy phép kiểm tra trong \texttt{lexnli/validate.py}. Luật 1 đến Luật 3 đối chiếu với các tập từ đóng (mạo từ, trợ động từ hoặc từ ``to'' đứng đầu, giới từ trong cụm từ hai từ trở lên); Luật 4 đến Luật 6 dùng bộ lemma hóa theo ngữ cảnh để phát hiện bỏ từ bổ nghĩa (vế phải là dãy từ con liên tiếp ngắn hơn của vế trái), trùng vế và chưa lemma hóa; Luật 7 kiểm tra từ gốc có bám vào P và H không. Để tránh loại nhầm quan hệ đúng, trước khi đo F1 nhóm đặt quy tắc chỉ áp dụng luật gắn cờ không quá 3,5 \% quan hệ của người, giữ lại năm luật và loại hai luật (Bảng~\ref{tab:rules}).
 
 \begin{table*}[!t]
 \renewcommand{\arraystretch}{1.15}
@@ -380,7 +343,7 @@ Nhóm viết sáu luật định dạng của lời nhắc thành các phép ki�
 \label{tab:rules}
 \centering
 \footnotesize
-\begin{tabular}{@{}lp{0.3\textwidth}p{0.2\textwidth}p{0.2\textwidth}c@{}}
+\begin{tabular}{@{}lp{0.28\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}c@{}}
 \hline
 Luật & Kiểm tra & Quan hệ của người bị gắn cờ (\%) & Quan hệ gắn cờ mà sai (\%) & Áp dụng \\
 \hline
@@ -414,30 +377,59 @@ Trên đầu ra đã lưu của tám LLM trong bài báo, chỉ riêng việc l�
 \label{fig:dF1}
 \end{figure}
 
-\begin{table}[!t]
-\renewcommand{\arraystretch}{1.1}
-\caption{Kết quả cải tiến trên 362 bài: F1 vi mô và $\Delta$F1 với CI 95 \%}
+\begin{table*}[!t]
+\renewcommand{\arraystretch}{1.12}
+\caption{Kết quả chuỗi cải tiến trên 362 bài (\%): EM, Chính xác (P), Độ phủ (R), F1 vi mô và $\Delta$F1 với CI 95 \%}
 \label{tab:imp}
 \centering
 \footnotesize
-\begin{tabular}{@{}lccc@{}}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccccc@{}}
 \hline
-Hệ thống & F1 vi mô & $\Delta$F1 & CI 95 \% \\
+Hệ thống & EM & P & R & F1 vi mô & $\Delta$F1 & CI 95 \% \\
 \hline
-Sonnet 5.5: đầu ra gốc & 71,8 & mốc & \\
-Sonnet 5.5: bỏ quan hệ vi phạm & 75,3 & +3,6 & [2,0; 5,4] \\
-Sonnet 5.5: sửa lại theo phản hồi & 76,1 & +4,4 & [2,6; 6,6] \\
-Haiku 5.5: đầu ra gốc & 64,7 & mốc & \\
-Haiku 5.5: bỏ quan hệ vi phạm & 64,3 & $-$0,3 & [$-$1,3; 0,5] \\
-Haiku 5.5: sửa lại theo phản hồi & 64,7 & +0,1 & [$-$0,9; 0,9] \\
+\multicolumn{7}{@{}l}{\emph{Claude Sonnet 5.5 (nhóm, 3 lượt)}} \\
+Đầu ra gốc & 61,6 & 63,0 & 83,3 & 71,8 & mốc & \\
+Lọc 5 luật (S1) & 66,5 & 70,5 & 80,8 & 75,3 & +3,6 & [2,0; 5,4] \\
+Sửa lại theo phản hồi (S4) & 67,9 & 70,5 & 82,6 & 76,1 & +4,4 & [2,6; 6,6] \\
+Sửa lại + lọc + quay lui (Logic-LM++) & 67,9 & 70,8 & 82,9 & 76,4 & +4,6 & [2,8; 6,9] \\
+S1 + kiểm chứng ngữ nghĩa (\texttt{drop\_redundant}) & 67,1 & 73,2 & 79,3 & 76,1 & +4,4 & [2,6; 6,4] \\
+\hline
+\multicolumn{7}{@{}l}{\emph{Claude Haiku 5.5 (nhóm, 5 lượt)}} \\
+Đầu ra gốc & 56,5 & 59,6 & 70,7 & 64,7 & mốc & \\
+Lọc 5 luật (S1) & 56,4 & 60,3 & 69,0 & 64,3 & $-$0,3 & [$-$1,3; 0,5] \\
+Sửa lại theo phản hồi (S4) & 57,0 & 60,3 & 69,8 & 64,7 & +0,1 & [$-$0,9; 0,9] \\
+\hline
+\multicolumn{7}{@{}l}{\emph{Claude Sonnet 4.5 (bài báo, 5 lượt)}} \\
+Đầu ra gốc & 58,3 & 64,7 & 84,2 & 73,2 & mốc & \\
+Lọc 5 luật (S1) & 68,9 & 74,2 & 82,7 & 78,2 & +5,1 & [3,6; 6,7] \\
+S1 + kiểm chứng ngữ nghĩa (\texttt{drop\_redundant}) & 69,9 & 76,5 & 81,7 & 79,0 & +5,9 & [4,2; 7,7] \\
 \hline
 \end{tabular}
-\end{table}
 
-Kiểm tra chia đôi cho $\Delta$F1 trung bình +3,4 điểm trên 20 phép đo (10 mô hình, hai chiều), dương ở 19 phép; ngoại lệ duy nhất là Haiku 5.5 ở một chiều ($-$1,1). Cái giá của việc chỉ bỏ quan hệ là độ phủ giảm 1,7 điểm ở Haiku và 2,5 điểm ở Sonnet; bước sửa lại lấy lại một phần. Nhóm cũng thử bỏ phiếu theo đa số giữa các lượt chạy; kết quả nhỏ và thường không đáng kể (Haiku +1,1, khoảng tin cậy 95 \% từ $-$0,6 đến 2,8; Sonnet +0,4, từ $-$0,4 đến 1,2), nên không giữ. Ở đánh giá ngoại tại, lọc bằng bộ kiểm tra luật thay đổi KB của 35 bài nhưng không làm đổi kết quả chứng minh của bài nào.
+\vspace{2pt}
+{\footnotesize $\Delta$F1 tính so với đầu ra gốc của từng mô hình trên giá trị chưa làm tròn, nên có thể chênh 0,1 so với hiệu trực tiếp của cột F1.}
+\end{table*}
+
+Kiểm tra chia đôi cho $\Delta$F1 trung bình +3,4 điểm trên 20 phép đo (10 mô hình, hai chiều), dương ở 19 phép; ngoại lệ duy nhất là Haiku 5.5 ở một chiều ($-$1,1). Cái giá của việc chỉ bỏ quan hệ là độ phủ giảm 1,7 điểm ở Haiku và 2,5 điểm ở Sonnet; bước sửa lại lấy lại một phần, ví dụ rút gọn \rel{walk}{move around} (vi phạm Luật 3) thành \rel{walk}{move} thay vì xóa trắng. Nhóm cũng thử bỏ phiếu theo đa số giữa các lượt chạy; kết quả nhỏ và không đáng kể (Haiku +1,1, CI từ $-$0,6 đến 2,8; Sonnet +0,4, CI từ $-$0,4 đến 1,2) nên không giữ. Ở đánh giá ngoại tại, lọc bằng năm luật thay đổi KB của 35 bài (25 bài trở thành KB rỗng) nhưng không làm đổi kết quả chứng minh của bài nào: điều này cho thấy bộ lọc an toàn (không làm mất chứng minh nào do chỉ bỏ tri thức thừa) nhưng không thể tăng số bài chứng minh vì không bổ sung tri thức thiếu.
+
+\subsection{Mở rộng kiểm chứng ngữ nghĩa và cơ chế quay lui}
+Bộ kiểm tra năm luật không xử lý hai nhóm lỗi lớn nhất là quan hệ sai ngữ nghĩa khác (35,5 \%) và quan hệ thừa khi tham chiếu rỗng (20,6 \%), đồng thời bước sửa lại có rủi ro vô tình xóa mất quan hệ đúng. Để giải quyết trực tiếp hai khoảng trống này, nhóm thiết kế và cài đặt thêm ba quy trình hậu xử lý dựa trên các nghiên cứu gần đây về logic tự nhiên và tự sửa có kiểm chứng.
+
+\emph{1) Bộ lọc ngữ nghĩa phi ngữ cảnh (DeBERTa-NLI + WordNet):} Lấy ý tưởng từ NLDR \cite{nldr} và ProoFVer \cite{proofver}, nhóm xây dựng quy trình lọc cục bộ (không tốn phí API) gồm bốn bước: (i) lấy đầu ra sau lọc năm luật (S1), khử biến thể trùng nhau sau lemma hóa (giữ dạng ngắn hơn) và gom toàn bộ 1.946 cặp $(a, b)$ duy nhất; (ii) kiểm tra bao đóng bắc cầu trong WordNet (tối đa sáu bước qua quan hệ cha-con, thực thể cha-con, kéo theo và tương tự) để bảo vệ các cặp hợp lệ; (iii) với các cặp chưa có trong WordNet, chấm xác suất kéo theo bằng mô hình \texttt{cross-encoder/nli-deberta-v3-small} trên hai khuôn câu là cặp cụm trần ($a \to b$) và khuôn câu chuẩn hóa (``There is $a$.'' $\to$ ``There is $b$.'') rồi lấy xác suất lớn nhất $\max(p_1, p_2)$ để tránh phạt oan danh từ, động từ hay tính từ; (iv) hiệu chuẩn ngưỡng $\tau = 0,25$ theo đúng quy tắc gắn cờ $\leq 3,5$ \% quan hệ của người (đạt 3,45 \%) và loại các cặp không được WordNet bảo vệ có $\max(p_1, p_2) < \tau$.
+
+\emph{Kết quả:} Kết hợp sau S1 giúp giảm tổng số quan hệ thừa trên tám LLM bài báo từ 7.807 (gốc) xuống 4.482 (S1) và còn 3.878 (giảm 50,3 \% tổng lỗi thừa, riêng lỗi bỏ tính từ giảm 100 \% và lỗi cụm quá cụ thể giảm 54,9 \%). Tuy nhiên, do tỉ lệ gắn cờ thật sự sai chỉ đạt 68,6 \% (thấp hơn mức từ 84 đến 99 \% của năm luật), mức tăng F1 vi mô chỉ có ý nghĩa thống kê ở mô hình yếu nhất (Gemma 3 4B: +1,5 điểm, CI [0,7; 2,1]), còn ở các mô hình mạnh mức tăng nhỏ và không đáng kể (chia đôi 20 phép đo đạt trung bình +0,30, dương 12/20). Điều này cho thấy bộ chấm ngữ nghĩa tách khỏi ngữ cảnh câu (P, H) chưa đủ chính xác cho mô hình mạnh.
+
+\emph{2) Quay lui bằng so sánh cặp (Backtracking):} Theo cơ chế Backtracking của Logic-LM++ \cite{logiclmpp}, nhóm thực hiện ba bước: (i) đối chiếu từng lượt chạy của Claude 5.5 giữa đầu ra sau lọc năm luật (S1) và bản sau sửa lại kèm lọc năm luật (S4b), chỉ giữ các trường hợp mà nhãn hoặc tập LEX thực sự thay đổi (84 ca: 61 ca Sonnet 5.5 và 23 ca Haiku 5.5); (ii) đưa cặp câu (P, H) cùng hai tập ứng viên (S1, S4b) vào bộ chấm so sánh cặp (xáo trộn xen kẽ thứ tự A/B để tránh thiên lệch vị trí) nhằm kiểm tra bản sửa có xóa nhầm quan hệ đúng hoặc thêm quan hệ sai so với S1 hay không; (iii) giữ S4b nếu bản sửa tốt hơn, ngược lại quay lui về S1.
+
+\emph{Kết quả:} Bộ chấm giữ S4b ở 78 ca và quay lui về S1 ở 6 ca của Sonnet 5.5 (0 ca ở Haiku 5.5). Các ca quay lui đều cứu lại quan hệ đúng bị xóa quá tay ở bước sửa (như \rel{grass}{outside} và \rel{next to}{near}), giúp Sonnet 5.5 đạt F1 vi mô 76,4 (+4,6 điểm so với gốc; độ phủ tăng từ 82,6 lên 82,9; Bảng~\ref{tab:imp}), dù chênh lệch trực tiếp so với S4b còn nhỏ (+0,1, CI [$-$0,1; 0,5]).
+
+\emph{3) Bộ kiểm chứng ngữ nghĩa có ngữ cảnh (P, H):} Lấy cảm hứng từ SymbCoT \cite{symbcot} và Faithful-Refiner \cite{faithfulrefiner}, nhóm triển khai quy trình ba bước để khắc phục hạn chế phi ngữ cảnh ở thử nghiệm đầu: (i) áp dụng lọc năm luật (S1) lên toàn bộ 3 lượt Sonnet 5.5 và 5 lượt Sonnet 4.5, lấy các bài có nhãn kéo theo cùng tập LEX khác rỗng rồi khử trùng lặp theo từng cặp (bài, quan hệ) để thu được 282 bài duy nhất (461 cặp quan hệ); (ii) đưa từng bài (P, H) kèm danh sách quan hệ ứng viên vào LLM kiểm chứng để gán một trong ba nhãn cho từng quan hệ: \texttt{keep} (cần thiết và hợp lý), \texttt{drop\_redundant} (thừa do suy diễn chỉ cần cú pháp hoặc đã có quan hệ khác gánh) và \texttt{drop\_unsound} (sai lẽ thường hoặc sai hướng); (iii) ánh xạ ngược nhãn kiểm chứng về từng lượt chạy và đánh giá tách biệt ba cấu hình lọc (chỉ bỏ \texttt{drop\_redundant}, chỉ bỏ \texttt{drop\_unsound} và bỏ cả hai) bằng cùng bộ chấm và bootstrap CI 95 \%.
+
+\emph{Kết quả:} Lọc riêng \texttt{drop\_redundant} tăng đồng nhất +0,8 điểm F1 vi mô so với S1 trên cả hai mô hình (Bảng~\ref{tab:imp}): Sonnet 5.5 lên 76,1 ($P(\Delta\text{F1}>0)=0,933$) và Sonnet 4.5 lên 79,0 (+5,9 so với gốc; EM tăng từ 68,9 lên 69,9; $P(\Delta\text{F1}>0)=0,939$). Ngược lại, lọc \texttt{drop\_unsound} làm giảm F1 ($-$2,1 ở Sonnet 5.5 và $-$1,2 ở Sonnet 4.5) do chỉ 45,9 \% quan hệ bị gắn cờ là sai thật: nhiều cặp SNLI và SICK dựa trên suy diễn lỏng theo ngữ cảnh (như \rel{eat}{devour} hay \rel{food}{meal}) nên người gán nhãn vẫn ghi nhận, trong khi bộ kiểm chứng chặt về lẽ thường lại loại nhầm.
 
 \subsection{Thảo luận}
-Cải tiến hiệu quả nhất ở mô hình hay vi phạm luật nhưng vô ích ở mô hình ít vi phạm. Nó cũng không động tới nhóm lỗi lớn nhất: quan hệ sai ngữ nghĩa khác (khoảng 35,5 \% quan hệ thừa) và quan hệ sinh ra khi tham chiếu rỗng (20,6 \%), vốn cần một bộ chấm tính hợp lý của quan hệ.
+Tổng hợp bốn cải tiến cho thấy mức độ hiệu quả phân tầng rõ theo loại lỗi: năm luật tất định xử lý triệt để lỗi định dạng ở mô hình hay vi phạm luật; bước sửa lại kèm quay lui bảo toàn độ phủ; lọc quan hệ thừa có ngữ cảnh tiếp tục thu hẹp khoảng cách với người gán nhãn ở các mô hình mạnh. Ngược lại, việc lọc quan hệ ``sai lẽ thường'' khó cải thiện F1 trên SNLI và SICK vì bản thân nhiều cặp câu trong dữ liệu gốc mang suy diễn thực dụng thay vì bao hàm logic chặt.
 
 %% ======================================================= X
 \section{HẠN CHẾ}
@@ -447,32 +439,36 @@ Hạn chế của nhóm: chỉ chạy được hai mô hình Claude 5.5 (ngoại
 
 %% ======================================================= XI
 \section{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
-Bài báo \cite{paper} đặt ra bài toán giải thích suy diễn bằng quan hệ kéo theo từ vựng có cấu trúc, xây bộ kiểm thử có nhiều tham chiếu và cho thấy LLM bổ sung được tri thức từ vựng cho bộ chứng minh LangPro, nhưng quan hệ do LLM sinh thường chỉ đúng một phần và mức tăng chứng minh có thể đến từ việc bù lỗi bộ phân tích câu. Nhóm đã cài đặt lại quy trình, kiểm chứng bộ chấm bằng đầu ra đã lưu, tự chạy hai mô hình Claude 5.5, tái hiện xu hướng ngoại tại và đề xuất bộ kiểm tra luật kèm sửa lại theo phản hồi theo CRITIC và Self-Refine, tăng từ 3,3 đến 8,0 điểm F1 vi mô trên tám LLM của bài báo. Hướng tiếp theo: giải thích chênh lệch mốc của ngoại tại bằng cách so với dịch vụ LangPro từ xa; mở rộng sang nhãn mâu thuẫn và trung lập; cuối cùng là xây bộ chấm tính hợp lý của quan hệ để xử lý nhóm lỗi sai ngữ nghĩa mà bộ kiểm tra luật chưa chạm tới.
+Bài báo \cite{paper} đặt ra bài toán giải thích suy diễn bằng quan hệ kéo theo từ vựng có cấu trúc, xây bộ kiểm thử có nhiều tham chiếu và cho thấy LLM bổ sung được tri thức từ vựng cho bộ chứng minh LangPro, nhưng quan hệ do LLM sinh thường chỉ đúng một phần và mức tăng chứng minh có thể đến từ việc bù lỗi bộ phân tích câu. Nhóm đã cài đặt lại quy trình, kiểm chứng bộ chấm bằng đầu ra đã lưu, tự chạy hai mô hình Claude 5.5, tái hiện xu hướng ngoại tại và đề xuất chuỗi cải tiến theo phản hồi. Riêng bước lọc bằng năm luật tất định tăng từ 3,3 đến 8,0 điểm F1 vi mô trên đầu ra đã lưu của tám LLM; bước sửa lại theo phản hồi kèm quay lui so sánh cặp nâng Claude Sonnet 5.5 thêm +4,6 điểm; bộ kiểm chứng ngữ nghĩa có ngữ cảnh loại bỏ quan hệ thừa tiếp tục tăng +0,8 điểm trên cả Sonnet 5.5 (76,1) và Sonnet 4.5 (79,0). Hướng tiếp theo: giải thích chênh lệch mốc của ngoại tại bằng cách so với dịch vụ LangPro từ xa; mở rộng sang nhãn mâu thuẫn và trung lập theo hệ bảy quan hệ logic tự nhiên; cuối cùng là kết hợp cắt tỉa tiên đề thừa trực tiếp bằng dấu vết chứng minh của LangPro.
 
 %% ======================================================= Appendix
+\FloatBarrier
 \appendices
 \section{BẢN ĐỒ SCRIPT CHẠY LẠI KẾT QUẢ}
 Bảng~\ref{tab:scripts} liệt kê các script trong thư mục \texttt{scripts/} và kết quả tương ứng.
 
-\begin{table}[!t]
+\begin{table}[!htbp]
 \renewcommand{\arraystretch}{1.1}
 \caption{Script chạy lại kết quả}
 \label{tab:scripts}
 \centering
 \footnotesize
-\begin{tabular}{@{}p{0.75in}p{1.95in}p{0.5in}@{}}
+\begin{tabular}{@{}p{0.7in}p{1.8in}p{0.65in}@{}}
 \hline
 Script & Việc làm & Gọi LLM \\
 \hline
 01 & Thống kê dữ liệu và IAA & không \\
-02, 02b & Chấm lại đầu ra đã lưu của tám LLM & không \\
-03, 03b & Ba mốc so sánh và thử độ nhạy & không \\
-04, 04b & Chạy Claude 5.5 trên 362 bài và chấm & có \\
-05a, 05b, 05c & Ngoại tại: mốc WordNet, LLM sinh KB, năm cấu hình & 05b, 05c \\
-06 & Phân tích lỗi & không \\
-08 & Hiệu chuẩn bộ kiểm tra luật & không \\
-09, 09b, 10b & Lọc bằng luật, sửa lại, bỏ phiếu; bảng trước và sau & 10b, 09b \\
+02, 02b & Chấm lại đầu ra tám LLM & không \\
+03, 03b & Ba mốc so sánh và độ nhạy & không \\
+04, 04b & Chạy và chấm Claude 5.5 & có (04) \\
+05a, 05b, 05c & Ngoại tại: năm cấu hình & có (05b, 05c) \\
+06 & Phân tích lỗi dương tính giả & không \\
+08 & Hiệu chuẩn bảy luật kiểm tra & không \\
+09, 09b, 10b & Lọc luật, sửa lại, bỏ phiếu & có (09b, 10b) \\
 12 & Kiểm tra chia đôi & không \\
+13 & Bộ lọc ngữ nghĩa DeBERTa-NLI & không \\
+14a, 14b & Quay lui so sánh cặp (Logic-LM++) & có (workflow) \\
+15a, 15b & Kiểm chứng ngữ nghĩa có ngữ cảnh & có (workflow) \\
 \hline
 \end{tabular}
 \end{table}
@@ -497,6 +493,11 @@ Script & Việc làm & Gọi LLM \\
 \bibitem{critic} Z. Gou \emph{et al.}, ``CRITIC: Large language models can self-correct with tool-interactive critiquing,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2024, arXiv:2305.11738.
 \bibitem{selfrefine} A. Madaan \emph{et al.}, ``Self-Refine: Iterative refinement with self-feedback,'' in \emph{Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol. 36, 2023, arXiv:2303.17651.
 \bibitem{efron} B. Efron, ``Bootstrap methods: Another look at the jackknife,'' \emph{Ann. Statist.}, vol. 7, no. 1, pp. 1–26, Jan. 1979.
+\bibitem{proofver} A. Krishna, S. Riedel, and A. Vlachos, ``ProoFVer: Natural logic theorem proving for fact verification,'' \emph{Trans. Assoc. Comput. Linguistics (TACL)}, vol. 10, pp. 1013–1030, 2022.
+\bibitem{logiclmpp} S. Kirtania, P. Gupta, and A. Radhakrishna, ``LOGIC-LM++: Multi-step refinement for symbolic formulations,'' in \emph{Proc. 2nd Workshop Natural Lang. Reasoning Structured Explanations (@ACL)}, Bangkok, Thailand, 2024, pp. 56–63.
+\bibitem{symbcot} J. Xu \emph{et al.}, ``Faithful logical reasoning via symbolic chain-of-thought,'' in \emph{Proc. 62nd Annu. Meeting Assoc. Comput. Linguistics (ACL)}, Bangkok, Thailand, 2024, pp. 13326–13365.
+\bibitem{nldr} J. Shi \emph{et al.}, ``Natural logic at the core: Dynamic rewards for entailment tree generation,'' in \emph{Findings Assoc. Comput. Linguistics: ACL 2025}, Vienna, Austria, 2025, pp. 17372–17382.
+\bibitem{faithfulrefiner} X. Quan, M. Valentino, L. A. Dennis, and A. Freitas, ``Faithful and robust LLM-driven theorem proving for NLI explanations,'' in \emph{Proc. 63rd Annu. Meeting Assoc. Comput. Linguistics (ACL)}, Vienna, Austria, 2025, pp. 17734–17755.
 \end{thebibliography}
 
 \end{document}

@@ -1,0 +1,1027 @@
+{
+  "1192": {
+    "woods ||| wooded area": "keep"
+  },
+  "1262": {
+    "perform ||| play": "keep"
+  },
+  "1403064674.jpg#3r1e": {
+    "guy ||| person": "keep",
+    "look out over ||| view": "keep"
+  },
+  "1405221276.jpg#4r1e": {
+    "shake dry ||| shake off water": "keep",
+    "shake themselves dry ||| shake off water to get dry": "drop_redundant"
+  },
+  "1412": {
+    "log ||| wood": "keep",
+    "saw ||| cut": "keep"
+  },
+  "1425529973.jpg#2r1e": {
+    "fish ||| aquatic life": "keep",
+    "scoop ||| move": "keep"
+  },
+  "147236031.jpg#1r1e": {
+    "asparagus ||| vegetable": "keep",
+    "trim ||| cut": "keep"
+  },
+  "1495": {
+    "play ||| strum": "drop_unsound"
+  },
+  "1497": {
+    "strum ||| play": "keep"
+  },
+  "1584": {
+    "burrow ||| dig": "keep",
+    "hole ||| earth": "drop_unsound"
+  },
+  "158827073.jpg#2r1e": {
+    "chocolate milk powder ||| food": "keep"
+  },
+  "1792": {
+    "walk ||| move": "keep"
+  },
+  "1796608106.jpg#4r1e": {
+    "build ||| make": "keep"
+  },
+  "2021602343.jpg#2r1e": {
+    "glower ||| scowl": "keep"
+  },
+  "207584893.jpg#3r1e": {
+    "hang glider ||| air sport": "drop_unsound"
+  },
+  "2079152458.jpg#0r1e": {
+    "golden colored ||| light colored": "drop_redundant",
+    "golden-colored ||| light colored": "keep"
+  },
+  "2095711097.jpg#1r1e": {
+    "construction mason ||| concrete work": "drop_unsound",
+    "lay concrete block ||| concrete work": "keep"
+  },
+  "2109479807.jpg#0r1e": {
+    "atv ||| all terrain vehicle": "keep",
+    "female ||| woman": "drop_unsound",
+    "ride ||| drive": "drop_unsound"
+  },
+  "211": {
+    "tree ||| plant": "keep"
+  },
+  "2195887578.jpg#2r1e": {
+    "bus ||| large vehicle": "keep"
+  },
+  "2201978994.jpg#1r1e": {
+    "lakefront ||| lake": "keep"
+  },
+  "2208055895.jpg#4r1e": {
+    "inside ||| within": "keep",
+    "snow fort ||| snowy structure": "keep"
+  },
+  "2217728745.jpg#4r1e": {
+    "man ||| guy": "keep"
+  },
+  "2218743570.jpg#4r1n": {
+    "husky ||| dog": "keep",
+    "nuzzle ||| friendly": "keep"
+  },
+  "2232255534.jpg#0r1e": {
+    "mobile devise ||| device": "keep",
+    "slack ||| pant": "drop_redundant",
+    "slacks ||| pants": "keep"
+  },
+  "2276230068.jpg#4r1e": {
+    "shade ||| glasses": "drop_unsound",
+    "star shades ||| glasses": "keep"
+  },
+  "2279906281.jpg#1r1e": {
+    "film ||| record": "keep",
+    "man ||| male": "keep",
+    "shirtless ||| topless": "keep",
+    "soccer field ||| sports field": "keep"
+  },
+  "228280436.jpg#1r1e": {
+    "fruit ||| produce": "keep",
+    "fruit and vegetable ||| produce": "drop_redundant",
+    "vegetable ||| produce": "keep"
+  },
+  "2343145630.jpg#0r4e": {
+    "bassist ||| person": "drop_redundant",
+    "bassist ||| person playing instrument": "keep",
+    "guitar ||| instrument": "drop_redundant",
+    "play guitar ||| play instrument": "drop_redundant",
+    "singer ||| person": "keep",
+    "spiked ||| pointy": "keep",
+    "spiked hair ||| pointy hair": "drop_redundant"
+  },
+  "2367387854.jpg#1r1e": {
+    "microphone ||| device": "keep",
+    "talk ||| speak": "keep"
+  },
+  "2405": {
+    "lady ||| someone": "keep",
+    "slice ||| cut": "keep"
+  },
+  "241345721.jpg#4r1e": {
+    "football ||| game": "keep"
+  },
+  "241346508.jpg#0r1e": {
+    "oklahoma sooner ||| college football player": "keep"
+  },
+  "2421824693.jpg#3r1e": {
+    "rooftop ||| roof": "keep"
+  },
+  "2518094853.jpg#3r1e": {
+    "field ||| outside": "keep"
+  },
+  "2521878609.jpg#4r1e": {
+    "kid ||| human": "keep"
+  },
+  "2529017800.jpg#1r1e": {
+    "3 ||| several": "keep",
+    "3 people ||| several people": "drop_redundant",
+    "3 person ||| several person": "drop_redundant",
+    "three ||| several": "drop_redundant"
+  },
+  "2533414541.jpg#3r1e": {
+    "car ||| vehicle": "keep"
+  },
+  "2543017787.jpg#4r1e": {
+    "child ||| kid": "keep",
+    "ride swing ||| play": "keep"
+  },
+  "255091927.jpg#4r1e": {
+    "lay ||| relax": "drop_unsound"
+  },
+  "2557": {
+    "strum ||| play": "keep"
+  },
+  "2565685680.jpg#0r1e": {
+    "black ||| dark": "keep",
+    "splash about ||| play": "keep"
+  },
+  "2573969957.jpg#1r1e": {
+    "child ||| kid": "keep",
+    "sign ||| something": "keep"
+  },
+  "2602415701.jpg#0r1e": {
+    "jump ||| leap": "keep",
+    "young boy ||| kid": "keep"
+  },
+  "261626276.jpg#0r1e": {
+    "man ||| male": "keep",
+    "woman ||| female": "keep",
+    "young girl ||| female": "keep",
+    "young man ||| young male": "drop_redundant"
+  },
+  "2647049174.jpg#4r1e": {
+    "toddler ||| baby": "keep"
+  },
+  "2680990587.jpg#3r1e": {
+    "boy ||| human": "keep"
+  },
+  "2709648336.jpg#0r1e": {
+    "dog ||| animal": "keep",
+    "frisbee ||| toy": "keep",
+    "hold ||| grip": "drop_unsound",
+    "jump ||| move vertically": "keep",
+    "mouth ||| teeth": "drop_unsound"
+  },
+  "2723024306.jpg#3r1e": {
+    "man ||| adult": "keep"
+  },
+  "2726887594.jpg#4r1e": {
+    "raise ||| hold": "drop_unsound"
+  },
+  "273699639.jpg#4r1e": {
+    "man ||| person": "keep",
+    "woman ||| person": "keep"
+  },
+  "2741990005.jpg#4r1e": {
+    "vault ||| jump": "keep"
+  },
+  "2744856447.jpg#3r1e": {
+    "metal cup ||| liquid container": "keep"
+  },
+  "2760560588.jpg#3r1e": {
+    "chalkboard ||| chalk board": "drop_redundant"
+  },
+  "2795": {
+    "eat ||| devour": "drop_unsound",
+    "gnaw and eat ||| devour": "keep"
+  },
+  "2802158972.jpg#1r1e": {
+    "man ||| people": "drop_unsound",
+    "man ||| person": "keep",
+    "play instrument ||| play music": "keep"
+  },
+  "2809": {
+    "cartoon ||| animated": "keep"
+  },
+  "281271503.jpg#4r1e": {
+    "juggle ||| perform juggling act": "keep"
+  },
+  "2829": {
+    "lady ||| woman": "keep"
+  },
+  "2843629756.jpg#0r1e": {
+    "apply signage ||| put sign": "keep"
+  },
+  "288406480.jpg#0r1e": {
+    "doctor ||| professional": "keep",
+    "pretend ||| role play": "keep"
+  },
+  "2898": {
+    "barbell ||| weight": "keep"
+  },
+  "2971285079.jpg#2r1e": {
+    "play bass ||| musical": "keep"
+  },
+  "3036894037.jpg#1r1e": {
+    "commando ||| soldier": "keep",
+    "gun ||| weapon": "keep"
+  },
+  "3040999637.jpg#4r1e": {
+    "stereo equipment ||| audio equipment": "keep"
+  },
+  "3046190891.jpg#2r1e": {
+    "ocean ||| water": "keep",
+    "surfer ||| person": "keep"
+  },
+  "3047788420.jpg#0r1e": {
+    "lady ||| person": "keep"
+  },
+  "3072611047.jpg#1r1e": {
+    "child ||| human": "keep",
+    "dive ||| enter": "keep"
+  },
+  "3091403322.jpg#2r1e": {
+    "drum ||| musical instrument": "keep"
+  },
+  "3091921457.jpg#2r1e": {
+    "child ||| kid": "keep",
+    "look ||| stare": "drop_unsound"
+  },
+  "3101378069.jpg#4r1e": {
+    "canoe ||| small boat": "keep",
+    "fill ||| load": "keep",
+    "filled ||| loaded": "drop_redundant",
+    "lady ||| woman": "keep",
+    "thing ||| item": "keep"
+  },
+  "3106022785.jpg#0r1e": {
+    "dress as ||| wear costume": "keep",
+    "dress as dorothy ||| wear costume": "drop_redundant",
+    "woman ||| somebody": "keep"
+  },
+  "311": {
+    "group ||| crowd": "drop_unsound",
+    "ocean ||| water": "keep"
+  },
+  "3115354165.jpg#4r1e": {
+    "skateboarder ||| someone": "keep"
+  },
+  "3122": {
+    "eye liner ||| cosmetics": "keep"
+  },
+  "312691128.jpg#1r1e": {
+    "flip ||| cook": "drop_unsound",
+    "flip pancake ||| cook food": "keep",
+    "man ||| male": "keep",
+    "pancake ||| food": "keep"
+  },
+  "3134092148.jpg#3r2e": {
+    "surf ||| catch": "drop_unsound"
+  },
+  "3168293517.jpg#2r1e": {
+    "blue shirt ||| blue clothing": "keep"
+  },
+  "3181701312.jpg#2r1e": {
+    "man ||| someone": "keep"
+  },
+  "3182517887.jpg#1r1e": {
+    "small boy ||| young person": "keep",
+    "tattoo ||| body art": "keep"
+  },
+  "3208032657.jpg#2r1e": {
+    "powerwash ||| wash": "keep"
+  },
+  "3232994074.jpg#4r1e": {
+    "child ||| kid": "keep",
+    "man ||| adult": "keep"
+  },
+  "3250": {
+    "place ||| put": "keep"
+  },
+  "326456451.jpg#4r1e": {
+    "rottweiler ||| animal": "keep"
+  },
+  "3375549004.jpg#4r1e": {
+    "thing ||| load": "drop_unsound"
+  },
+  "342289865.jpg#1r1e": {
+    "blue jeans ||| casual clothing": "drop_redundant",
+    "button up shirt ||| casual clothing": "drop_unsound",
+    "button up shirt and blue jeans ||| casual clothing": "drop_redundant",
+    "jeans ||| casual clothing": "keep",
+    "laugh ||| merry": "keep",
+    "make ||| cause": "keep",
+    "male and female ||| two other": "drop_redundant",
+    "male and female ||| two others": "keep",
+    "man ||| person": "keep"
+  },
+  "3424908564.jpg#1r1e": {
+    "yell ||| scream": "keep"
+  },
+  "3426144752.jpg#0r1e": {
+    "wooden airplane ||| toy airplane": "keep"
+  },
+  "3426724811.jpg#4r1e": {
+    "gurnee ||| gurney": "keep"
+  },
+  "3455964125.jpg#0r1e": {
+    "carriage ||| vehicle": "keep",
+    "ride ||| moving vehicle": "drop_unsound",
+    "young woman ||| female": "keep"
+  },
+  "3471514734.jpg#1r1e": {
+    "brush ||| clean": "keep",
+    "red and yellow ||| colorful": "keep"
+  },
+  "347186933.jpg#2r1e": {
+    "dangle ||| hang": "keep"
+  },
+  "3479245321.jpg#4r1e": {
+    "campsite ||| camp": "keep",
+    "concentration campsite ||| concentration camp": "drop_redundant"
+  },
+  "3486059684.jpg#1r1e": {
+    "highly decorated ||| nice": "keep",
+    "prepare ||| make": "keep",
+    "prepare sandwich ||| make food": "drop_redundant",
+    "restaurant employee ||| service worker": "keep",
+    "sandwich ||| food": "keep"
+  },
+  "3500136982.jpg#1r1e": {
+    "line ||| group": "keep"
+  },
+  "3518365400.jpg#3r1e": {
+    "throw ||| toss": "keep"
+  },
+  "3523115345.jpg#4r1e": {
+    "researcher ||| female": "drop_unsound",
+    "specimen ||| research": "drop_unsound",
+    "videotape ||| record": "keep",
+    "videotape specimen ||| record research": "keep"
+  },
+  "3562169000.jpg#0r1e": {
+    "median bumper ||| something": "keep",
+    "race car ||| automobile": "keep",
+    "slide off ||| lose control": "keep"
+  },
+  "3584860179.jpg#1r1e": {
+    "old man ||| elderly man": "keep"
+  },
+  "359800617.jpg#0r1e": {
+    "baby ||| young child": "keep",
+    "room ||| indoors": "keep"
+  },
+  "3612249030.jpg#1r1e": {
+    "black body board ||| item": "drop_redundant",
+    "body board ||| item": "keep",
+    "carry ||| hold": "keep"
+  },
+  "3613264553.jpg#4r1e": {
+    "hillside ||| outside": "keep",
+    "rocky hillside ||| outside": "drop_redundant"
+  },
+  "3614595423.jpg#4r1e": {
+    "child ||| kid": "keep"
+  },
+  "3618525295.jpg#2r1e": {
+    "cafe ||| restaurant": "keep",
+    "dog ||| pet": "keep",
+    "outdoor ||| outside": "keep",
+    "outdoor cafe ||| restaurant": "drop_redundant"
+  },
+  "3629664676.jpg#4r1e": {
+    "pull ||| drag": "keep"
+  },
+  "3639617775.jpg#0r1e": {
+    "bride ||| woman": "keep",
+    "bridesmaid ||| other": "keep",
+    "groomsman ||| other": "keep"
+  },
+  "3641": {
+    "handle ||| hold": "keep",
+    "woman ||| person": "keep"
+  },
+  "36422830.jpg#0r1e": {
+    "jeep ||| vehicle": "keep"
+  },
+  "3696246123.jpg#3r1e": {
+    "play ||| romp": "drop_unsound"
+  },
+  "3707585013.jpg#4r1e": {
+    "crowd ||| audience": "keep",
+    "outside ||| outdoors": "keep",
+    "perform before ||| have audience": "drop_redundant",
+    "singer ||| performer": "keep"
+  },
+  "3726076549.jpg#4r1e": {
+    "slide ||| glide": "keep",
+    "slide down ||| glide down": "drop_redundant"
+  },
+  "3746285587.jpg#2r1e": {
+    "street ||| ground outside": "keep",
+    "street ||| outdoor ground": "drop_redundant",
+    "street ||| outside": "drop_redundant"
+  },
+  "3760793412.jpg#1r1e": {
+    "young boy ||| child": "keep",
+    "young girl ||| child": "keep"
+  },
+  "3760799822.jpg#2r1e": {
+    "cellphone ||| cellular device": "keep"
+  },
+  "3791591952.jpg#3r1e": {
+    "acrobatic move ||| acrobatics": "keep"
+  },
+  "3799984714.jpg#0r1e": {
+    "banjo ||| musical instrument": "keep"
+  },
+  "381275595.jpg#1r1e": {
+    "furry toy ||| object": "keep",
+    "lie ||| lay": "keep"
+  },
+  "3816820298.jpg#0r1e": {
+    "lasso ||| do rodeo event": "drop_redundant",
+    "lasso calf ||| rodeo event": "keep",
+    "try to lasso ||| rodeo event": "drop_redundant"
+  },
+  "381750411.jpg#0r1e": {
+    "saxophone ||| woodwind instrument": "keep"
+  },
+  "3825750029.jpg#1r1e": {
+    "bicycle ||| bike": "keep"
+  },
+  "384": {
+    "tall and green grass ||| field": "keep"
+  },
+  "3853": {
+    "piano ||| keyboard": "keep"
+  },
+  "3913959754.jpg#1r1e": {
+    "near ||| close to": "keep"
+  },
+  "3937269663.jpg#3r1e": {
+    "man ||| guy": "keep"
+  },
+  "3947729724.jpg#4r1e": {
+    "supermarket ||| store": "keep"
+  },
+  "3974": {
+    "awaken ||| wake up": "keep"
+  },
+  "3983185073.jpg#4r1e": {
+    "rusted antique car ||| old car": "keep"
+  },
+  "4000008650.jpg#2r1e": {
+    "cello ||| instrument": "keep",
+    "tuba ||| instrument": "keep",
+    "woman ||| people": "drop_unsound",
+    "woman ||| person": "keep"
+  },
+  "4006": {
+    "climb ||| climb up": "keep"
+  },
+  "4015": {
+    "lady ||| woman": "keep"
+  },
+  "4066": {
+    "hurl ||| throw": "keep"
+  },
+  "41253213.jpg#1r1e": {
+    "cloth covering ||| canopy": "drop_unsound"
+  },
+  "4135": {
+    "bounce ||| jump": "keep"
+  },
+  "418207489.jpg#3r1n": {
+    "hardware warehouse store ||| hardware store": "keep"
+  },
+  "4288": {
+    "slice ||| chop up": "drop_unsound"
+  },
+  "4291704682.jpg#3r1e": {
+    "couple ||| two": "drop_unsound",
+    "sidewalk ||| path": "keep",
+    "sweep ||| clean": "keep"
+  },
+  "4294390957.jpg#3r1e": {
+    "talk ||| speak": "keep"
+  },
+  "4297": {
+    "aircraft ||| plane": "drop_unsound"
+  },
+  "4309584424.jpg#4r1e": {
+    "classroom ||| class": "keep"
+  },
+  "4342": {
+    "banana ||| fruit": "keep"
+  },
+  "4355004642.jpg#0r1e": {
+    "make ||| create": "keep"
+  },
+  "4360": {
+    "note ||| paper": "keep"
+  },
+  "436393371.jpg#3r1e": {
+    "bite ||| chew": "drop_unsound"
+  },
+  "4379561906.jpg#4r1e": {
+    "office ||| room": "keep"
+  },
+  "4408862587.jpg#0r1e": {
+    "young girl ||| child": "keep"
+  },
+  "4440438333.jpg#1r1e": {
+    "catcher ||| person": "keep",
+    "heave ball ||| play game": "drop_unsound",
+    "pitcher ||| person": "keep"
+  },
+  "4474429098.jpg#2r1e": {
+    "apple laptop ||| computer": "keep"
+  },
+  "4486280757.jpg#0r1e": {
+    "windsurf ||| near": "drop_unsound"
+  },
+  "4494": {
+    "comb ||| style": "keep"
+  },
+  "4505": {
+    "heal ||| help": "keep",
+    "man ||| patient": "drop_unsound"
+  },
+  "4513402918.jpg#4r1e": {
+    "band ||| people": "keep",
+    "jam out ||| play music": "keep",
+    "live band ||| people": "drop_redundant"
+  },
+  "4524361920.jpg#0r1e": {
+    "face away ||| walk away": "drop_unsound",
+    "woman ||| lady": "keep"
+  },
+  "4546261932.jpg#3r1e": {
+    "people ||| folk": "keep",
+    "walk ||| stroll": "drop_unsound"
+  },
+  "4569102627.jpg#2r1e": {
+    "drink ||| ingest": "keep",
+    "juice ||| liquid": "keep"
+  },
+  "4570069538.jpg#4r1e": {
+    "gather ||| assemble": "keep",
+    "mcdonald's ||| fast food restaurant": "keep"
+  },
+  "4589": {
+    "hamster ||| small animal": "keep"
+  },
+  "4625392581.jpg#1r1e": {
+    "boy ||| person": "keep",
+    "man ||| person": "keep"
+  },
+  "4636978915.jpg#0r1e": {
+    "man ||| male": "keep",
+    "opponent ||| male": "drop_unsound",
+    "suit ||| clothes": "keep"
+  },
+  "463848726.jpg#3r1e": {
+    "scrape off ||| remove": "keep",
+    "scrape paint off ||| remove paint": "drop_redundant"
+  },
+  "4640148862.jpg#2r1e": {
+    "carry shopping bag ||| shop": "drop_unsound"
+  },
+  "4661": {
+    "slice ||| cut": "keep"
+  },
+  "4688301633.jpg#3r1n": {
+    "open surgery ||| medical operation": "drop_redundant",
+    "perform ||| do": "keep",
+    "surgeon ||| doctor": "keep",
+    "surgery ||| medical operation": "keep"
+  },
+  "4697314878.jpg#1r1e": {
+    "bright yellow ||| red and blue bounce house, brightly colored bounce house": "drop_unsound",
+    "bright yellow ||| red and blue, brightly colored": "drop_unsound",
+    "walk away ||| leave": "keep"
+  },
+  "4703790336.jpg#2r1n": {
+    "picked food ||| crop": "keep"
+  },
+  "4704577040.jpg#1r1e": {
+    "pay phone ||| payphone": "drop_redundant"
+  },
+  "4729191874.jpg#0r1e": {
+    "cross ||| walk": "keep"
+  },
+  "4734": {
+    "fit ||| apply": "keep",
+    "pistol ||| gun": "keep"
+  },
+  "4760159167.jpg#3r1e": {
+    "man ||| person": "keep",
+    "next to ||| near": "keep",
+    "sea ||| water": "keep"
+  },
+  "4769459188.jpg#3r1e": {
+    "carry ||| tote": "keep"
+  },
+  "477990943.jpg#0r1e": {
+    "take bite ||| eat": "keep"
+  },
+  "4786470364.jpg#0r1e": {
+    "cap ||| hat": "keep",
+    "man ||| guy": "keep",
+    "scale model ||| train": "drop_unsound"
+  },
+  "4803960387.jpg#0r1e": {
+    "corn ||| vegetable": "keep"
+  },
+  "481887827.jpg#3r1e": {
+    "campfire ||| fire": "keep",
+    "sit before ||| around": "keep"
+  },
+  "481888930.jpg#1r1e": {
+    "sweep out ||| clean out": "keep"
+  },
+  "4820830153.jpg#0r1e": {
+    "coca-cola ||| soft drink": "keep"
+  },
+  "4833879670.jpg#0r1e": {
+    "play guitar ||| perform": "keep",
+    "play guitar and sing ||| perform": "drop_redundant",
+    "sidewalk ||| outside": "keep"
+  },
+  "4851047049.jpg#3r1e": {
+    "guitar ||| instrument": "keep",
+    "play guitar ||| play instrument": "drop_redundant"
+  },
+  "4876043682.jpg#2r1e": {
+    "camel ||| animal": "keep"
+  },
+  "4887879873.jpg#2r1e": {
+    "man ||| person": "keep",
+    "next to ||| near": "keep"
+  },
+  "4894267064.jpg#3r1e": {
+    "next to ||| by": "keep"
+  },
+  "4909669888.jpg#2r1e": {
+    "cellphone ||| phone": "keep"
+  },
+  "4915658588.jpg#4r1e": {
+    "chat ||| talk": "keep",
+    "street corner ||| outside": "keep"
+  },
+  "4916": {
+    "guitar ||| musical instrument": "keep"
+  },
+  "4929903531.jpg#1r1e": {
+    "child ||| person": "keep"
+  },
+  "493507605.jpg#2r1e": {
+    "grass ||| lawn": "keep",
+    "green grass ||| lawn": "drop_redundant"
+  },
+  "4938897545.jpg#4r1e": {
+    "motorcycle rider ||| motorcyclist": "keep"
+  },
+  "4950416860.jpg#3r1e": {
+    "canoe ||| boat": "keep"
+  },
+  "4972": {
+    "chop ||| slice": "keep"
+  },
+  "4974": {
+    "hedgehog ||| small animal": "keep"
+  },
+  "4979886037.jpg#3r1e": {
+    "smiling ||| happy": "keep"
+  },
+  "4980505768.jpg#1r1e": {
+    "snow white ||| fairy tale character": "keep"
+  },
+  "4985197970.jpg#0r1e": {
+    "sunny ||| sun shine": "keep",
+    "sunny ||| sun shining": "drop_redundant"
+  },
+  "501699433.jpg#0r1e": {
+    "boy ||| kid": "keep",
+    "girl ||| kid": "keep"
+  },
+  "5030": {
+    "talk ||| speak": "keep"
+  },
+  "5042057368.jpg#3r1e": {
+    "lamb ||| animal": "keep"
+  },
+  "506442755.jpg#3r1e": {
+    "socialize ||| get together": "keep",
+    "stationed ||| near": "drop_unsound"
+  },
+  "507035997.jpg#2r1e": {
+    "barbecue ||| cookout": "keep",
+    "cook kabob ||| have cookout": "drop_unsound"
+  },
+  "507746329.jpg#3r1e": {
+    "child ||| kid": "keep",
+    "splash ||| wet": "keep"
+  },
+  "5110": {
+    "food ||| meal": "drop_unsound"
+  },
+  "5113": {
+    "ringer ||| wrestler": "drop_unsound",
+    "sumo ringer ||| sumo wrestler": "keep"
+  },
+  "51145797.jpg#4r1e": {
+    "green ||| not dead": "keep"
+  },
+  "5149": {
+    "cord ||| rope": "keep"
+  },
+  "5198": {
+    "boy ||| child": "keep",
+    "say ||| talk": "keep",
+    "say word ||| talk": "drop_redundant"
+  },
+  "5217397101.jpg#3r1e": {
+    "nun ||| woman": "keep"
+  },
+  "5218695756.jpg#0r1e": {
+    "hover ||| stand": "drop_unsound",
+    "hover over ||| stand over": "keep",
+    "stand ||| display": "drop_unsound"
+  },
+  "5230": {
+    "walk ||| stroll": "drop_unsound"
+  },
+  "5262731925.jpg#3r1e": {
+    "operate heavy machinery ||| do construction work": "drop_unsound",
+    "road construction ||| construction work": "keep"
+  },
+  "5266194002.jpg#0r1e": {
+    "bake ||| cook": "keep"
+  },
+  "5280521648.jpg#0r1e": {
+    "read ||| reference": "keep",
+    "young man and young woman ||| two people": "keep"
+  },
+  "5435": {
+    "baby panda ||| cub": "keep"
+  },
+  "5462": {
+    "boy ||| guy": "keep"
+  },
+  "5498": {
+    "lemon ||| fruit": "keep"
+  },
+  "552863655.jpg#3r1e": {
+    "kiss ||| show affection": "keep"
+  },
+  "5554": {
+    "aim ||| handle": "keep"
+  },
+  "562928217.jpg#4r1e": {
+    "go after ||| chase": "keep"
+  },
+  "5770115416.jpg#3r1e": {
+    "elderly ||| old": "keep",
+    "paint picture ||| create art": "keep"
+  },
+  "5791070.jpg#3r1e": {
+    "interior ||| inside": "keep"
+  },
+  "5806": {
+    "canoe ||| boat": "keep"
+  },
+  "5871026012.jpg#3r1e": {
+    "golfer ||| human": "keep"
+  },
+  "5938": {
+    "man ||| someone": "keep",
+    "put ||| pour": "drop_unsound",
+    "vegetable ||| ingredient": "keep"
+  },
+  "6065": {
+    "blue jacket ||| blue colored jacket": "keep"
+  },
+  "6167481552.jpg#3r1e": {
+    "half empty ||| not full": "keep"
+  },
+  "6167481552.jpg#3r1n": {
+    "coin toss ||| game": "drop_unsound"
+  },
+  "6214": {
+    "ship ||| boat": "keep"
+  },
+  "6220789654.jpg#3r1e": {
+    "play cello ||| make music": "keep"
+  },
+  "6285562381.jpg#2r1e": {
+    "grassy hillside ||| outdoors": "keep"
+  },
+  "6326513189.jpg#3r1e": {
+    "hockey player ||| person": "keep"
+  },
+  "6336028231.jpg#0r1e": {
+    "skydiving instructor ||| people": "drop_unsound",
+    "skydiving instructor ||| person": "keep"
+  },
+  "6395": {
+    "group ||| pack": "drop_unsound"
+  },
+  "6473658975.jpg#3r1e": {
+    "glasses ||| accessory": "keep"
+  },
+  "6584": {
+    "female ||| girl": "drop_unsound"
+  },
+  "65847949.jpg#1r3e": {
+    "patio ||| outdoors": "keep"
+  },
+  "6634": {
+    "hurdle ||| barrier": "keep",
+    "leap ||| leap over": "keep"
+  },
+  "6756": {
+    "large ||| big": "keep"
+  },
+  "697582336.jpg#3r1e": {
+    "german shepherd ||| dog": "keep",
+    "park ||| outside": "keep"
+  },
+  "7081260077.jpg#3r1e": {
+    "tackle ||| play": "keep"
+  },
+  "7123721879.jpg#0r1e": {
+    "clothed ||| dressed": "keep",
+    "next to ||| near": "keep",
+    "runner ||| jogger": "drop_unsound"
+  },
+  "7308951892.jpg#0r1e": {
+    "construction worker ||| person": "keep"
+  },
+  "7479": {
+    "guy ||| bloke": "keep"
+  },
+  "761479953.jpg#2r1e": {
+    "goggle ||| eye protection": "drop_redundant",
+    "goggles ||| eye protection": "keep",
+    "pool ||| water": "keep",
+    "wear ||| use": "keep",
+    "young boy ||| kid": "keep"
+  },
+  "7671653534.jpg#2r1e": {
+    "bicyclist ||| bike rider": "keep",
+    "ride ||| ride bike": "drop_unsound"
+  },
+  "7700959654.jpg#4r1e": {
+    "sword fight ||| oppose each other": "keep",
+    "sword fighting ||| sword fight": "drop_redundant",
+    "woman and man ||| two people": "keep"
+  },
+  "7724666074.jpg#3r1e": {
+    "dirt hill ||| outside": "keep"
+  },
+  "7757111016.jpg#1r1e": {
+    "maintenance worker ||| person": "keep",
+    "small girl ||| child": "keep"
+  },
+  "7764955218.jpg#4r1e": {
+    "medal ||| award": "keep"
+  },
+  "78347259.jpg#4r1e": {
+    "gentleman ||| person": "keep",
+    "korean gentleman ||| person": "drop_redundant"
+  },
+  "7852369036.jpg#0r1e": {
+    "badminton player ||| sports contestant": "keep",
+    "olympics ||| international competition": "keep",
+    "racket ||| sporting equipment": "keep"
+  },
+  "7852369036.jpg#2r1e": {
+    "sprawl out ||| lay": "keep"
+  },
+  "7979042317.jpg#0r1e": {
+    "enjoy meal ||| eat meal": "keep"
+  },
+  "8021": {
+    "grass ||| lawn": "drop_unsound"
+  },
+  "8138": {
+    "drawing ||| tattoo": "drop_unsound"
+  },
+  "8163": {
+    "lady ||| girl": "drop_unsound"
+  },
+  "823425327.jpg#4r1e": {
+    "converse ||| talk": "keep"
+  },
+  "8334": {
+    "man ||| person": "keep"
+  },
+  "8343": {
+    "man ||| person": "keep"
+  },
+  "86112925.jpg#0r1e": {
+    "hand ||| hand out": "drop_unsound"
+  },
+  "8624": {
+    "against ||| near": "keep"
+  },
+  "8633": {
+    "pause ||| stop": "keep"
+  },
+  "8660": {
+    "street ||| road": "keep"
+  },
+  "8727": {
+    "sound mixing table ||| sound equipment": "keep"
+  },
+  "8806": {
+    "dog ||| animal": "keep"
+  },
+  "89332423.jpg#4r1e": {
+    "man ||| person": "keep",
+    "swordfish ||| fish": "keep"
+  },
+  "8986": {
+    "bikini ||| swimming suit": "drop_redundant",
+    "bikini ||| swimming suite": "keep"
+  },
+  "9069": {
+    "ocean ||| water": "keep"
+  },
+  "92413203.jpg#0r1e": {
+    "lead ||| walk": "drop_unsound"
+  },
+  "9359": {
+    "big ||| huge": "drop_unsound"
+  },
+  "941641803.jpg#3r1e": {
+    "grass ||| outside": "keep",
+    "toddler ||| small child": "keep"
+  },
+  "9433": {
+    "yard ||| outdoors": "keep"
+  },
+  "952171414.jpg#2r1e": {
+    "bus ||| vehicle": "keep",
+    "converse ||| talk": "keep",
+    "next to ||| near": "keep"
+  },
+  "9584": {
+    "woman ||| lady": "keep"
+  },
+  "96056569.jpg#3r1e": {
+    "woman and man ||| people": "keep"
+  },
+  "9668": {
+    "escort ||| lead": "keep"
+  },
+  "973353650.jpg#3r1e": {
+    "dilapidated ||| old": "keep",
+    "dilapidated building ||| old building": "drop_redundant",
+    "elder ||| old": "keep"
+  },
+  "976581518.jpg#0r1e": {
+    "creation ||| invention": "drop_unsound",
+    "new creation ||| invention": "keep"
+  },
+  "98756067.jpg#1r1e": {
+    "two ||| few": "keep"
+  },
+  "vg_len120r5e": {
+    "blue ||| visible": "keep"
+  },
+  "vg_len26r4e": {
+    "spectator ||| onlooker": "keep"
+  },
+  "vg_len46r5e": {
+    "white ||| not black": "keep"
+  },
+  "vg_len47r3e": {
+    "white ||| pale": "keep"
+  },
+  "vg_len47r4e": {
+    "white ||| not black": "keep"
+  },
+  "vg_len66r1e": {
+    "shiny ||| glitter": "keep"
+  },
+  "vg_len84r1e": {
+    "gleam ||| bright": "drop_redundant",
+    "gleaming ||| bright": "keep"
+  }
+}

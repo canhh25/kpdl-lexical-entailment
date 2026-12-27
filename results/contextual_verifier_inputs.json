@@ -1,0 +1,4102 @@
+[
+  {
+    "idx": 0,
+    "id": "1192",
+    "premise": "A man and a woman are walking together through the woods",
+    "hypothesis": "A man and a woman are walking through a wooded area",
+    "relations": [
+      [
+        "woods",
+        "wooded area"
+      ]
+    ]
+  },
+  {
+    "idx": 1,
+    "id": "1262",
+    "premise": "A band is performing onstage",
+    "hypothesis": "A band is playing onstage",
+    "relations": [
+      [
+        "perform",
+        "play"
+      ]
+    ]
+  },
+  {
+    "idx": 2,
+    "id": "1403064674.jpg#3r1e",
+    "premise": "A guy looking out over the scenic forest.",
+    "hypothesis": "A person is viewing the forest.",
+    "relations": [
+      [
+        "guy",
+        "person"
+      ],
+      [
+        "look out over",
+        "view"
+      ]
+    ]
+  },
+  {
+    "idx": 3,
+    "id": "1405221276.jpg#4r1e",
+    "premise": "Two dogs shaking themselves dry on the sand.",
+    "hypothesis": "Two dogs shake off water to get dry.",
+    "relations": [
+      [
+        "shake dry",
+        "shake off water"
+      ],
+      [
+        "shake themselves dry",
+        "shake off water to get dry"
+      ]
+    ]
+  },
+  {
+    "idx": 4,
+    "id": "1412",
+    "premise": "Men are sawing logs",
+    "hypothesis": "Men are cutting wood",
+    "relations": [
+      [
+        "log",
+        "wood"
+      ],
+      [
+        "saw",
+        "cut"
+      ]
+    ]
+  },
+  {
+    "idx": 5,
+    "id": "1425529973.jpg#2r1e",
+    "premise": "A man perched on a row of aquariums is using a net to scoop a fish from another aquarium.",
+    "hypothesis": "A man is moving aquatic life.",
+    "relations": [
+      [
+        "fish",
+        "aquatic life"
+      ],
+      [
+        "scoop",
+        "move"
+      ]
+    ]
+  },
+  {
+    "idx": 6,
+    "id": "147236031.jpg#1r1e",
+    "premise": "An Asian woman is looking at the camera while trimming asparagus.",
+    "hypothesis": "Woman cuts vegetables.",
+    "relations": [
+      [
+        "asparagus",
+        "vegetable"
+      ],
+      [
+        "trim",
+        "cut"
+      ]
+    ]
+  },
+  {
+    "idx": 7,
+    "id": "1495",
+    "premise": "A man is playing a guitar",
+    "hypothesis": "A man is strumming a guitar",
+    "relations": [
+      [
+        "play",
+        "strum"
+      ]
+    ]
+  },
+  {
+    "idx": 8,
+    "id": "1497",
+    "premise": "A man is strumming a guitar",
+    "hypothesis": "A man is playing guitar",
+    "relations": [
+      [
+        "strum",
+        "play"
+      ]
+    ]
+  },
+  {
+    "idx": 9,
+    "id": "1584",
+    "premise": "A hole is being burrowed by the badger",
+    "hypothesis": "A badger is shrewdly digging the earth",
+    "relations": [
+      [
+        "burrow",
+        "dig"
+      ],
+      [
+        "hole",
+        "earth"
+      ]
+    ]
+  },
+  {
+    "idx": 10,
+    "id": "158827073.jpg#2r1e",
+    "premise": "Young girl playing with chocolate milk powder.",
+    "hypothesis": "There is a girl playing with food",
+    "relations": [
+      [
+        "chocolate milk powder",
+        "food"
+      ]
+    ]
+  },
+  {
+    "idx": 11,
+    "id": "1792",
+    "premise": "A lion is slowly walking",
+    "hypothesis": "A lion is slowly moving around",
+    "relations": [
+      [
+        "walk",
+        "move"
+      ]
+    ]
+  },
+  {
+    "idx": 12,
+    "id": "1796608106.jpg#4r1e",
+    "premise": "A woman building herself a sand castle.",
+    "hypothesis": "a women is making a sand castle",
+    "relations": [
+      [
+        "build",
+        "make"
+      ]
+    ]
+  },
+  {
+    "idx": 13,
+    "id": "2021602343.jpg#2r1e",
+    "premise": "A boy with a basketballs glowers at the camera.",
+    "hypothesis": "The boy scowls",
+    "relations": [
+      [
+        "glower",
+        "scowl"
+      ]
+    ]
+  },
+  {
+    "idx": 14,
+    "id": "207584893.jpg#3r1e",
+    "premise": "Hang glider on beach",
+    "hypothesis": "air sport on beach",
+    "relations": [
+      [
+        "hang glider",
+        "air sport"
+      ]
+    ]
+  },
+  {
+    "idx": 15,
+    "id": "2079152458.jpg#0r1e",
+    "premise": "A golden-colored dog, with his eyes alert, holds a brightly colored tennis ball in his mouth.",
+    "hypothesis": "The dog is light colored",
+    "relations": [
+      [
+        "golden colored",
+        "light colored"
+      ],
+      [
+        "golden-colored",
+        "light colored"
+      ]
+    ]
+  },
+  {
+    "idx": 16,
+    "id": "2095711097.jpg#1r1e",
+    "premise": "Construction masons at work laying concrete blocks on a multistory building.",
+    "hypothesis": "Concrete work is being done on a multistory building",
+    "relations": [
+      [
+        "construction mason",
+        "concrete work"
+      ],
+      [
+        "lay concrete block",
+        "concrete work"
+      ]
+    ]
+  },
+  {
+    "idx": 17,
+    "id": "2109479807.jpg#0r1e",
+    "premise": "Four females wearing helments are riding on an ATV.",
+    "hypothesis": "Four women are driving an all terrain vehicle.",
+    "relations": [
+      [
+        "atv",
+        "all terrain vehicle"
+      ],
+      [
+        "female",
+        "woman"
+      ],
+      [
+        "ride",
+        "drive"
+      ]
+    ]
+  },
+  {
+    "idx": 18,
+    "id": "211",
+    "premise": "Two dogs are playing by a tree",
+    "hypothesis": "Two dogs are playing by a plant",
+    "relations": [
+      [
+        "tree",
+        "plant"
+      ]
+    ]
+  },
+  {
+    "idx": 19,
+    "id": "2195887578.jpg#2r1e",
+    "premise": "Two men in suits standing in front of a bus, one is wearing a medal.",
+    "hypothesis": "Two men are standing in front of a large vehicle.",
+    "relations": [
+      [
+        "bus",
+        "large vehicle"
+      ]
+    ]
+  },
+  {
+    "idx": 20,
+    "id": "2201978994.jpg#1r1e",
+    "premise": "Two kids in winter clothing play near a lakefront.",
+    "hypothesis": "kids playing near a lake",
+    "relations": [
+      [
+        "lakefront",
+        "lake"
+      ]
+    ]
+  },
+  {
+    "idx": 21,
+    "id": "2208055895.jpg#4r1e",
+    "premise": "Child inside of large snow fort.",
+    "hypothesis": "A child within a snowy structure.",
+    "relations": [
+      [
+        "inside",
+        "within"
+      ],
+      [
+        "snow fort",
+        "snowy structure"
+      ]
+    ]
+  },
+  {
+    "idx": 22,
+    "id": "2217728745.jpg#4r1e",
+    "premise": "A man in a bar.",
+    "hypothesis": "A guy in a bar.",
+    "relations": [
+      [
+        "man",
+        "guy"
+      ]
+    ]
+  },
+  {
+    "idx": 23,
+    "id": "2218743570.jpg#4r1n",
+    "premise": "A husky and a black cat nuzzling.",
+    "hypothesis": "A dog and cat are friendly.",
+    "relations": [
+      [
+        "husky",
+        "dog"
+      ],
+      [
+        "nuzzle",
+        "friendly"
+      ]
+    ]
+  },
+  {
+    "idx": 24,
+    "id": "2232255534.jpg#0r1e",
+    "premise": "A young man in jogging slacks is checking information on his mobile devise while listening to something on a crowded commuter rail car.",
+    "hypothesis": "a man in jogging pants checks his device",
+    "relations": [
+      [
+        "mobile devise",
+        "device"
+      ],
+      [
+        "slack",
+        "pant"
+      ],
+      [
+        "slacks",
+        "pants"
+      ]
+    ]
+  },
+  {
+    "idx": 25,
+    "id": "2276230068.jpg#4r1e",
+    "premise": "A baby with star shades on.",
+    "hypothesis": "A baby wearing glasses.",
+    "relations": [
+      [
+        "shade",
+        "glasses"
+      ],
+      [
+        "star shades",
+        "glasses"
+      ]
+    ]
+  },
+  {
+    "idx": 26,
+    "id": "2279906281.jpg#1r1e",
+    "premise": "A shirtless man is being filmed in the middle of a soccer field.",
+    "hypothesis": "A topless male is being recorded on a sports field.",
+    "relations": [
+      [
+        "film",
+        "record"
+      ],
+      [
+        "man",
+        "male"
+      ],
+      [
+        "shirtless",
+        "topless"
+      ],
+      [
+        "soccer field",
+        "sports field"
+      ]
+    ]
+  },
+  {
+    "idx": 27,
+    "id": "228280436.jpg#1r1e",
+    "premise": "A group of people are buying fruits and vegetables from a stand located in a street market.",
+    "hypothesis": "The stand selling produce is in a street market.",
+    "relations": [
+      [
+        "fruit",
+        "produce"
+      ],
+      [
+        "fruit and vegetable",
+        "produce"
+      ],
+      [
+        "vegetable",
+        "produce"
+      ]
+    ]
+  },
+  {
+    "idx": 28,
+    "id": "2343145630.jpg#0r4e",
+    "premise": "A black singer with short, spiked hair plays guitar and sings, while a bassist plays behind him.",
+    "hypothesis": "A person with pointy hair is singing while another person playing an instrument is in back of him.",
+    "relations": [
+      [
+        "bassist",
+        "person"
+      ],
+      [
+        "bassist",
+        "person playing instrument"
+      ],
+      [
+        "guitar",
+        "instrument"
+      ],
+      [
+        "play guitar",
+        "play instrument"
+      ],
+      [
+        "singer",
+        "person"
+      ],
+      [
+        "spiked",
+        "pointy"
+      ],
+      [
+        "spiked hair",
+        "pointy hair"
+      ]
+    ]
+  },
+  {
+    "idx": 29,
+    "id": "2367387854.jpg#1r1e",
+    "premise": "A woman with dark hair wearing a dark shirt, jeans, and glasses is talking into a microphone.",
+    "hypothesis": "A woman is speaking into a device.",
+    "relations": [
+      [
+        "microphone",
+        "device"
+      ],
+      [
+        "talk",
+        "speak"
+      ]
+    ]
+  },
+  {
+    "idx": 30,
+    "id": "2405",
+    "premise": "The lady is slicing a tomato",
+    "hypothesis": "Someone is cutting a tomato",
+    "relations": [
+      [
+        "lady",
+        "someone"
+      ],
+      [
+        "slice",
+        "cut"
+      ]
+    ]
+  },
+  {
+    "idx": 31,
+    "id": "241345721.jpg#4r1e",
+    "premise": "Men playing football.",
+    "hypothesis": "Some men are playing a game.",
+    "relations": [
+      [
+        "football",
+        "game"
+      ]
+    ]
+  },
+  {
+    "idx": 32,
+    "id": "241346508.jpg#0r1e",
+    "premise": "Three Oklahoma Sooners playing football against another team, one of the sooners with the ball in their possession.",
+    "hypothesis": "College football players are playing a football game.",
+    "relations": [
+      [
+        "oklahoma sooner",
+        "college football player"
+      ]
+    ]
+  },
+  {
+    "idx": 33,
+    "id": "2421824693.jpg#3r1e",
+    "premise": "A man is standing on a rooftop looking at his camera.",
+    "hypothesis": "A man is on the roof with a camera.",
+    "relations": [
+      [
+        "rooftop",
+        "roof"
+      ]
+    ]
+  },
+  {
+    "idx": 34,
+    "id": "2518094853.jpg#3r1e",
+    "premise": "A brown dog runs through a field.",
+    "hypothesis": "A brown dog running outside.",
+    "relations": [
+      [
+        "field",
+        "outside"
+      ]
+    ]
+  },
+  {
+    "idx": 35,
+    "id": "2521878609.jpg#4r1e",
+    "premise": "kid eating pasta",
+    "hypothesis": "The kid is human.",
+    "relations": [
+      [
+        "kid",
+        "human"
+      ]
+    ]
+  },
+  {
+    "idx": 36,
+    "id": "2529017800.jpg#1r1e",
+    "premise": "3 people, one man playing a guitar while sitting on the floor and two people playing a game on a sofa.",
+    "hypothesis": "Several people are gathered inside.",
+    "relations": [
+      [
+        "3",
+        "several"
+      ],
+      [
+        "3 people",
+        "several people"
+      ],
+      [
+        "3 person",
+        "several person"
+      ],
+      [
+        "three",
+        "several"
+      ]
+    ]
+  },
+  {
+    "idx": 37,
+    "id": "2533414541.jpg#3r1e",
+    "premise": "A white and blue car is on the street.",
+    "hypothesis": "A vehicle is on the street.",
+    "relations": [
+      [
+        "car",
+        "vehicle"
+      ]
+    ]
+  },
+  {
+    "idx": 38,
+    "id": "2543017787.jpg#4r1e",
+    "premise": "A child rides a swing.",
+    "hypothesis": "A kid is playing",
+    "relations": [
+      [
+        "child",
+        "kid"
+      ],
+      [
+        "ride swing",
+        "play"
+      ]
+    ]
+  },
+  {
+    "idx": 39,
+    "id": "255091927.jpg#4r1e",
+    "premise": "People laying in massage chairs",
+    "hypothesis": "People relaxing in charis.",
+    "relations": [
+      [
+        "lay",
+        "relax"
+      ]
+    ]
+  },
+  {
+    "idx": 40,
+    "id": "2557",
+    "premise": "Someone is strumming the guitar",
+    "hypothesis": "Someone is playing the guitar",
+    "relations": [
+      [
+        "strum",
+        "play"
+      ]
+    ]
+  },
+  {
+    "idx": 41,
+    "id": "2565685680.jpg#0r1e",
+    "premise": "An animal with black fur splashing about in relatively deep water.",
+    "hypothesis": "The dark animal is playing in the water.",
+    "relations": [
+      [
+        "black",
+        "dark"
+      ],
+      [
+        "splash about",
+        "play"
+      ]
+    ]
+  },
+  {
+    "idx": 42,
+    "id": "2573969957.jpg#1r1e",
+    "premise": "Two men in uniform hold up sign with young children.",
+    "hypothesis": "Two men are holding up something with young kids.",
+    "relations": [
+      [
+        "child",
+        "kid"
+      ],
+      [
+        "sign",
+        "something"
+      ]
+    ]
+  },
+  {
+    "idx": 43,
+    "id": "2602415701.jpg#0r1e",
+    "premise": "Five young boys in swim trunks jump into a swimming pool at the same time.",
+    "hypothesis": "Kids leaping into a swimming pool",
+    "relations": [
+      [
+        "jump",
+        "leap"
+      ],
+      [
+        "young boy",
+        "kid"
+      ]
+    ]
+  },
+  {
+    "idx": 44,
+    "id": "261626276.jpg#0r1e",
+    "premise": "A young man with blond dreadlocks sits on a wall reading a newspaper as a woman and a young girl pass by.",
+    "hypothesis": "A young male is looking at a newspaper while 2 females walks past him.",
+    "relations": [
+      [
+        "man",
+        "male"
+      ],
+      [
+        "woman",
+        "female"
+      ],
+      [
+        "young girl",
+        "female"
+      ],
+      [
+        "young man",
+        "young male"
+      ]
+    ]
+  },
+  {
+    "idx": 45,
+    "id": "2647049174.jpg#4r1e",
+    "premise": "A toddler eats dirt.",
+    "hypothesis": "A baby is eating dirt.",
+    "relations": [
+      [
+        "toddler",
+        "baby"
+      ]
+    ]
+  },
+  {
+    "idx": 46,
+    "id": "2680990587.jpg#3r1e",
+    "premise": "One boy is pushing another boy on a swing.",
+    "hypothesis": "One human pushing another.",
+    "relations": [
+      [
+        "boy",
+        "human"
+      ]
+    ]
+  },
+  {
+    "idx": 47,
+    "id": "2709648336.jpg#0r1e",
+    "premise": "A large brown and black dog jumps in the air holding a white Frisbee in its mouth.",
+    "hypothesis": "An animal moving vertically and gripping a toy with its teeth.",
+    "relations": [
+      [
+        "dog",
+        "animal"
+      ],
+      [
+        "frisbee",
+        "toy"
+      ],
+      [
+        "hold",
+        "grip"
+      ],
+      [
+        "jump",
+        "move vertically"
+      ],
+      [
+        "mouth",
+        "teeth"
+      ]
+    ]
+  },
+  {
+    "idx": 48,
+    "id": "2723024306.jpg#3r1e",
+    "premise": "Man builds detailed sand castle on the beach.",
+    "hypothesis": "An adult is working with sand.",
+    "relations": [
+      [
+        "man",
+        "adult"
+      ]
+    ]
+  },
+  {
+    "idx": 49,
+    "id": "2726887594.jpg#4r1e",
+    "premise": "A man in a blue polo raises his wineglass to toast.",
+    "hypothesis": "A man holds a wineglass.",
+    "relations": [
+      [
+        "raise",
+        "hold"
+      ]
+    ]
+  },
+  {
+    "idx": 50,
+    "id": "273699639.jpg#4r1e",
+    "premise": "A woman sitting with two men hugging.",
+    "hypothesis": "A group of people are sitting together.",
+    "relations": [
+      [
+        "man",
+        "person"
+      ],
+      [
+        "woman",
+        "person"
+      ]
+    ]
+  },
+  {
+    "idx": 51,
+    "id": "2741990005.jpg#4r1e",
+    "premise": "A man vaults over a high bar.",
+    "hypothesis": "A man jumps.",
+    "relations": [
+      [
+        "vault",
+        "jump"
+      ]
+    ]
+  },
+  {
+    "idx": 52,
+    "id": "2744856447.jpg#3r1e",
+    "premise": "An Asian young man is drinking out of a metal cup.",
+    "hypothesis": "The young man is drinking a liquid.",
+    "relations": [
+      [
+        "metal cup",
+        "liquid container"
+      ]
+    ]
+  },
+  {
+    "idx": 53,
+    "id": "2760560588.jpg#3r1e",
+    "premise": "A person in a blue plaid shirt is writing on a chalkboard.",
+    "hypothesis": "The person is writing on the chalk board.",
+    "relations": [
+      [
+        "chalkboard",
+        "chalk board"
+      ]
+    ]
+  },
+  {
+    "idx": 54,
+    "id": "2795",
+    "premise": "A small guinea pig is gnawing and eating a piece of carrot on the floor",
+    "hypothesis": "A guinea pig is devouring a carrot",
+    "relations": [
+      [
+        "eat",
+        "devour"
+      ],
+      [
+        "gnaw and eat",
+        "devour"
+      ]
+    ]
+  },
+  {
+    "idx": 55,
+    "id": "2802158972.jpg#1r1e",
+    "premise": "Eight men play instruments on stage, with a guitarist highlighted in lights.",
+    "hypothesis": "people play music",
+    "relations": [
+      [
+        "man",
+        "people"
+      ],
+      [
+        "man",
+        "person"
+      ],
+      [
+        "play instrument",
+        "play music"
+      ]
+    ]
+  },
+  {
+    "idx": 56,
+    "id": "2809",
+    "premise": "A cartoon airplane is landing",
+    "hypothesis": "An animated airplane is landing",
+    "relations": [
+      [
+        "cartoon",
+        "animated"
+      ]
+    ]
+  },
+  {
+    "idx": 57,
+    "id": "281271503.jpg#4r1e",
+    "premise": "A man in a bright yellow shirt juggles while riding a unicycle.",
+    "hypothesis": "Man performs a juggling act on a unicycle.",
+    "relations": [
+      [
+        "juggle",
+        "perform juggling act"
+      ]
+    ]
+  },
+  {
+    "idx": 58,
+    "id": "2829",
+    "premise": "The lady is penciling on eyeshadow",
+    "hypothesis": "The woman is penciling on eyeshadow",
+    "relations": [
+      [
+        "lady",
+        "woman"
+      ]
+    ]
+  },
+  {
+    "idx": 59,
+    "id": "2843629756.jpg#0r1e",
+    "premise": "A man wearing shorts and a blue t-shirt is applying signage to the display window of an ice cream shop.",
+    "hypothesis": "A man is putting a sign in the window.",
+    "relations": [
+      [
+        "apply signage",
+        "put sign"
+      ]
+    ]
+  },
+  {
+    "idx": 60,
+    "id": "288406480.jpg#0r1e",
+    "premise": "A baby wearing yellow is pretending to be a doctor while inside a stroller.",
+    "hypothesis": "A baby is role playing as a professional",
+    "relations": [
+      [
+        "doctor",
+        "professional"
+      ],
+      [
+        "pretend",
+        "role play"
+      ]
+    ]
+  },
+  {
+    "idx": 61,
+    "id": "2898",
+    "premise": "The man is lifting barbells",
+    "hypothesis": "The man is lifting weights",
+    "relations": [
+      [
+        "barbell",
+        "weight"
+      ]
+    ]
+  },
+  {
+    "idx": 62,
+    "id": "2971285079.jpg#2r1e",
+    "premise": "A girl wearing makeup playing a bass.",
+    "hypothesis": "A girl is musical.",
+    "relations": [
+      [
+        "play bass",
+        "musical"
+      ]
+    ]
+  },
+  {
+    "idx": 63,
+    "id": "3036894037.jpg#1r1e",
+    "premise": "Two commandos with gun by a staircase and an old man holding a hat is sitting on the stairs.",
+    "hypothesis": "Two soldiers carry weapons.",
+    "relations": [
+      [
+        "commando",
+        "soldier"
+      ],
+      [
+        "gun",
+        "weapon"
+      ]
+    ]
+  },
+  {
+    "idx": 64,
+    "id": "3040999637.jpg#4r1e",
+    "premise": "A man uses stereo equipment.",
+    "hypothesis": "A man is using some audio equipment.",
+    "relations": [
+      [
+        "stereo equipment",
+        "audio equipment"
+      ]
+    ]
+  },
+  {
+    "idx": 65,
+    "id": "3046190891.jpg#2r1e",
+    "premise": "A surfer is performing a jumping stunt in the ocean.",
+    "hypothesis": "A person in the water.",
+    "relations": [
+      [
+        "ocean",
+        "water"
+      ],
+      [
+        "surfer",
+        "person"
+      ]
+    ]
+  },
+  {
+    "idx": 66,
+    "id": "3047788420.jpg#0r1e",
+    "premise": "A lady sitting on a bench that is against a building and under a poster of a man in a uniform waving.",
+    "hypothesis": "A person sitting",
+    "relations": [
+      [
+        "lady",
+        "person"
+      ]
+    ]
+  },
+  {
+    "idx": 67,
+    "id": "3072611047.jpg#1r1e",
+    "premise": "Two children are diving side by side into a river.",
+    "hypothesis": "Two humans are about to enter a river.",
+    "relations": [
+      [
+        "child",
+        "human"
+      ],
+      [
+        "dive",
+        "enter"
+      ]
+    ]
+  },
+  {
+    "idx": 68,
+    "id": "3091403322.jpg#2r1e",
+    "premise": "A man wearing a white shirt is playing the drums.",
+    "hypothesis": "A man is playing a musical instrument.",
+    "relations": [
+      [
+        "drum",
+        "musical instrument"
+      ]
+    ]
+  },
+  {
+    "idx": 69,
+    "id": "3091921457.jpg#2r1e",
+    "premise": "Several children are standing in a house looking out the window.",
+    "hypothesis": "kids stare out the window",
+    "relations": [
+      [
+        "child",
+        "kid"
+      ],
+      [
+        "look",
+        "stare"
+      ]
+    ]
+  },
+  {
+    "idx": 70,
+    "id": "3101378069.jpg#4r1e",
+    "premise": "A lady rows a canoe filled with things.",
+    "hypothesis": "A woman rows a small boat loaded with items.",
+    "relations": [
+      [
+        "canoe",
+        "small boat"
+      ],
+      [
+        "fill",
+        "load"
+      ],
+      [
+        "filled",
+        "loaded"
+      ],
+      [
+        "lady",
+        "woman"
+      ],
+      [
+        "thing",
+        "item"
+      ]
+    ]
+  },
+  {
+    "idx": 71,
+    "id": "3106022785.jpg#0r1e",
+    "premise": "A woman dressed as Dorthy from the Wizard of Oz smiling at a baby, standing above her on a table, dressed as an elephant.",
+    "hypothesis": "Somebody who is depicted is wearing a costume from a movie.",
+    "relations": [
+      [
+        "dress as",
+        "wear costume"
+      ],
+      [
+        "dress as dorothy",
+        "wear costume"
+      ],
+      [
+        "woman",
+        "somebody"
+      ]
+    ]
+  },
+  {
+    "idx": 72,
+    "id": "311",
+    "premise": "A group of people is near the ocean",
+    "hypothesis": "A crowd of people is near the water",
+    "relations": [
+      [
+        "group",
+        "crowd"
+      ],
+      [
+        "ocean",
+        "water"
+      ]
+    ]
+  },
+  {
+    "idx": 73,
+    "id": "3115354165.jpg#4r1e",
+    "premise": "a skateboarder ollies.",
+    "hypothesis": "Someone is on a board with four wheels.",
+    "relations": [
+      [
+        "skateboarder",
+        "someone"
+      ]
+    ]
+  },
+  {
+    "idx": 74,
+    "id": "3122",
+    "premise": "A woman is using a pencil for eyes and is applying eye liner to her eyelid",
+    "hypothesis": "A woman is applying cosmetics to her eyelid",
+    "relations": [
+      [
+        "eye liner",
+        "cosmetics"
+      ]
+    ]
+  },
+  {
+    "idx": 75,
+    "id": "312691128.jpg#1r1e",
+    "premise": "A man in hat and apron flipping over his pancake by tossing it in the air back to the pan.",
+    "hypothesis": "The male is cooking food.",
+    "relations": [
+      [
+        "flip",
+        "cook"
+      ],
+      [
+        "flip pancake",
+        "cook food"
+      ],
+      [
+        "man",
+        "male"
+      ],
+      [
+        "pancake",
+        "food"
+      ]
+    ]
+  },
+  {
+    "idx": 76,
+    "id": "3134092148.jpg#3r2e",
+    "premise": "A man surfing a wave.",
+    "hypothesis": "A man catches a wave.",
+    "relations": [
+      [
+        "surf",
+        "catch"
+      ]
+    ]
+  },
+  {
+    "idx": 77,
+    "id": "3168293517.jpg#2r1e",
+    "premise": "A little boy in a blue shirt holding a toy.",
+    "hypothesis": "Boy dressed in blue holds a toy.",
+    "relations": [
+      [
+        "blue shirt",
+        "blue clothing"
+      ]
+    ]
+  },
+  {
+    "idx": 78,
+    "id": "3181701312.jpg#2r1e",
+    "premise": "A man takes a nap on the sidewalk in a busy city.",
+    "hypothesis": "Someone is asleep on a sidewalk.",
+    "relations": [
+      [
+        "man",
+        "someone"
+      ]
+    ]
+  },
+  {
+    "idx": 79,
+    "id": "3182517887.jpg#1r1e",
+    "premise": "A man with a tattoo is wearing sunglasses while holding a small boy.",
+    "hypothesis": "There is a man with body art who is holding a young person.",
+    "relations": [
+      [
+        "small boy",
+        "young person"
+      ],
+      [
+        "tattoo",
+        "body art"
+      ]
+    ]
+  },
+  {
+    "idx": 80,
+    "id": "3208032657.jpg#2r1e",
+    "premise": "A person powerwashing stairs leading down to a pool.",
+    "hypothesis": "a person washes stairs",
+    "relations": [
+      [
+        "powerwash",
+        "wash"
+      ]
+    ]
+  },
+  {
+    "idx": 81,
+    "id": "3232994074.jpg#4r1e",
+    "premise": "A man and child working on a puzzle.",
+    "hypothesis": "An adult and a kid are engaged in an activity.",
+    "relations": [
+      [
+        "child",
+        "kid"
+      ],
+      [
+        "man",
+        "adult"
+      ]
+    ]
+  },
+  {
+    "idx": 82,
+    "id": "3250",
+    "premise": "A woman is placing two eggs into a pot of water",
+    "hypothesis": "A woman is putting two eggs into a pot of water",
+    "relations": [
+      [
+        "place",
+        "put"
+      ]
+    ]
+  },
+  {
+    "idx": 83,
+    "id": "326456451.jpg#4r1e",
+    "premise": "A rottweiler running.",
+    "hypothesis": "An animal is running.",
+    "relations": [
+      [
+        "rottweiler",
+        "animal"
+      ]
+    ]
+  },
+  {
+    "idx": 84,
+    "id": "3375549004.jpg#4r1e",
+    "premise": "Men walk in line carrying things.",
+    "hypothesis": "While carrying their load, the men walked one behind the other.",
+    "relations": [
+      [
+        "thing",
+        "load"
+      ]
+    ]
+  },
+  {
+    "idx": 85,
+    "id": "342289865.jpg#1r1e",
+    "premise": "Man in brown and red checkered button up shirt and blue jeans makes a male and female laugh.",
+    "hypothesis": "A person in casual clothing is causing two others to be merry.",
+    "relations": [
+      [
+        "blue jeans",
+        "casual clothing"
+      ],
+      [
+        "button up shirt",
+        "casual clothing"
+      ],
+      [
+        "button up shirt and blue jeans",
+        "casual clothing"
+      ],
+      [
+        "jeans",
+        "casual clothing"
+      ],
+      [
+        "laugh",
+        "merry"
+      ],
+      [
+        "make",
+        "cause"
+      ],
+      [
+        "male and female",
+        "two other"
+      ],
+      [
+        "male and female",
+        "two others"
+      ],
+      [
+        "man",
+        "person"
+      ]
+    ]
+  },
+  {
+    "idx": 86,
+    "id": "3424908564.jpg#1r1e",
+    "premise": "A woman with red-hair and wearing a black tank top and short jeans shorts appears to be yelling.",
+    "hypothesis": "A woman with red-hair screams.",
+    "relations": [
+      [
+        "yell",
+        "scream"
+      ]
+    ]
+  },
+  {
+    "idx": 87,
+    "id": "3426144752.jpg#0r1e",
+    "premise": "The blond-haired and blue eyed child holds the wooden airplane in his hands.",
+    "hypothesis": "A child is playing with a toy airplane.",
+    "relations": [
+      [
+        "wooden airplane",
+        "toy airplane"
+      ]
+    ]
+  },
+  {
+    "idx": 88,
+    "id": "3426724811.jpg#4r1e",
+    "premise": "Several men in protective suits are rolling a man on a gurnee.",
+    "hypothesis": "A man is on a gurney",
+    "relations": [
+      [
+        "gurnee",
+        "gurney"
+      ]
+    ]
+  },
+  {
+    "idx": 89,
+    "id": "3455964125.jpg#0r1e",
+    "premise": "A young woman dressed as a princess is waving to others from inside a ride where the carriage is a large replica of the Disney character, Dumbo.",
+    "hypothesis": "A female with clothes on is on a moving vehicle, waving her hands left to right in the air.",
+    "relations": [
+      [
+        "carriage",
+        "vehicle"
+      ],
+      [
+        "ride",
+        "moving vehicle"
+      ],
+      [
+        "young woman",
+        "female"
+      ]
+    ]
+  },
+  {
+    "idx": 90,
+    "id": "3471514734.jpg#1r1e",
+    "premise": "A small girl in a blue shirt with a posy pattern brushes her teeth with a red and yellow toothbrush.",
+    "hypothesis": "The girl is cleaning her teeth with a colorful toothbrush",
+    "relations": [
+      [
+        "brush",
+        "clean"
+      ],
+      [
+        "red and yellow",
+        "colorful"
+      ]
+    ]
+  },
+  {
+    "idx": 91,
+    "id": "347186933.jpg#2r1e",
+    "premise": "A woman dangles from a blue fabric connected to a tree.",
+    "hypothesis": "A woman is hanging from a tree.",
+    "relations": [
+      [
+        "dangle",
+        "hang"
+      ]
+    ]
+  },
+  {
+    "idx": 92,
+    "id": "3479245321.jpg#4r1e",
+    "premise": "Concentration campsite.",
+    "hypothesis": "A concentration camp.",
+    "relations": [
+      [
+        "campsite",
+        "camp"
+      ],
+      [
+        "concentration campsite",
+        "concentration camp"
+      ]
+    ]
+  },
+  {
+    "idx": 93,
+    "id": "3486059684.jpg#1r1e",
+    "premise": "The restaurant employee is preparing sandwiches in the highly decorated kitchen.",
+    "hypothesis": "A service worker is making food in a nice kitchen.",
+    "relations": [
+      [
+        "highly decorated",
+        "nice"
+      ],
+      [
+        "prepare",
+        "make"
+      ],
+      [
+        "prepare sandwich",
+        "make food"
+      ],
+      [
+        "restaurant employee",
+        "service worker"
+      ],
+      [
+        "sandwich",
+        "food"
+      ]
+    ]
+  },
+  {
+    "idx": 94,
+    "id": "3500136982.jpg#1r1e",
+    "premise": "A line of rollerbladers crouch down aerodynamically",
+    "hypothesis": "A group of rollerbladers are crouching.",
+    "relations": [
+      [
+        "line",
+        "group"
+      ]
+    ]
+  },
+  {
+    "idx": 95,
+    "id": "3518365400.jpg#3r1e",
+    "premise": "A young girl throws sand toward the ocean.",
+    "hypothesis": "The girl is tossing sand into the ocean",
+    "relations": [
+      [
+        "throw",
+        "toss"
+      ]
+    ]
+  },
+  {
+    "idx": 96,
+    "id": "3523115345.jpg#4r1e",
+    "premise": "A female researcher videotaping a specimen.",
+    "hypothesis": "A female is recording her research. `",
+    "relations": [
+      [
+        "researcher",
+        "female"
+      ],
+      [
+        "specimen",
+        "research"
+      ],
+      [
+        "videotape",
+        "record"
+      ],
+      [
+        "videotape specimen",
+        "record research"
+      ]
+    ]
+  },
+  {
+    "idx": 97,
+    "id": "3562169000.jpg#0r1e",
+    "premise": "A blue race car slides off the racetrack and hits white median bumpers with its rear.",
+    "hypothesis": "The automobile lost control and hit something.",
+    "relations": [
+      [
+        "median bumper",
+        "something"
+      ],
+      [
+        "race car",
+        "automobile"
+      ],
+      [
+        "slide off",
+        "lose control"
+      ]
+    ]
+  },
+  {
+    "idx": 98,
+    "id": "3584860179.jpg#1r1e",
+    "premise": "An old man is sitting in a chair outside a colorfully painted building.",
+    "hypothesis": "Elderly man is sitting on a chair in outside of a building",
+    "relations": [
+      [
+        "old man",
+        "elderly man"
+      ]
+    ]
+  },
+  {
+    "idx": 99,
+    "id": "359800617.jpg#0r1e",
+    "premise": "A woman is holding a baby while standing in the middle of a room.",
+    "hypothesis": "A woman holds a young child indoors.",
+    "relations": [
+      [
+        "baby",
+        "young child"
+      ],
+      [
+        "room",
+        "indoors"
+      ]
+    ]
+  },
+  {
+    "idx": 100,
+    "id": "3612249030.jpg#1r1e",
+    "premise": "A boy is carrying a black body board across the sand.",
+    "hypothesis": "The boy is holding an item.",
+    "relations": [
+      [
+        "black body board",
+        "item"
+      ],
+      [
+        "body board",
+        "item"
+      ],
+      [
+        "carry",
+        "hold"
+      ]
+    ]
+  },
+  {
+    "idx": 101,
+    "id": "3613264553.jpg#4r1e",
+    "premise": "A white dog is walking on a rocky hillside.",
+    "hypothesis": "A dog walks outside.",
+    "relations": [
+      [
+        "hillside",
+        "outside"
+      ],
+      [
+        "rocky hillside",
+        "outside"
+      ]
+    ]
+  },
+  {
+    "idx": 102,
+    "id": "3614595423.jpg#4r1e",
+    "premise": "Children climb a tree.",
+    "hypothesis": "Kids climbing.",
+    "relations": [
+      [
+        "child",
+        "kid"
+      ]
+    ]
+  },
+  {
+    "idx": 103,
+    "id": "3618525295.jpg#2r1e",
+    "premise": "a woman and her dog sitting at an outdoor cafe table",
+    "hypothesis": "A woman and her pet sit outside at a restaurant.",
+    "relations": [
+      [
+        "cafe",
+        "restaurant"
+      ],
+      [
+        "dog",
+        "pet"
+      ],
+      [
+        "outdoor",
+        "outside"
+      ],
+      [
+        "outdoor cafe",
+        "restaurant"
+      ]
+    ]
+  },
+  {
+    "idx": 104,
+    "id": "3629664676.jpg#4r1e",
+    "premise": "A dog pulling a rope.",
+    "hypothesis": "The dog drags the rope.",
+    "relations": [
+      [
+        "pull",
+        "drag"
+      ]
+    ]
+  },
+  {
+    "idx": 105,
+    "id": "3639617775.jpg#0r1e",
+    "premise": "The bride in the white dress is surrounded by the groomsmen and bridesmaids, all in black.",
+    "hypothesis": "a woman in white is surrounded by others",
+    "relations": [
+      [
+        "bride",
+        "woman"
+      ],
+      [
+        "bridesmaid",
+        "other"
+      ],
+      [
+        "groomsman",
+        "other"
+      ]
+    ]
+  },
+  {
+    "idx": 106,
+    "id": "3641",
+    "premise": "The woman is handling a frog",
+    "hypothesis": "A person is holding a frog",
+    "relations": [
+      [
+        "handle",
+        "hold"
+      ],
+      [
+        "woman",
+        "person"
+      ]
+    ]
+  },
+  {
+    "idx": 107,
+    "id": "36422830.jpg#0r1e",
+    "premise": "A red jeep hangs from the edge of a rocky cliff as a girl looks on.",
+    "hypothesis": "The vehicle is red.",
+    "relations": [
+      [
+        "jeep",
+        "vehicle"
+      ]
+    ]
+  },
+  {
+    "idx": 108,
+    "id": "3696246123.jpg#3r1e",
+    "premise": "Two dogs play with tennis ball in field.",
+    "hypothesis": "The dogs are romping across the field.",
+    "relations": [
+      [
+        "play",
+        "romp"
+      ]
+    ]
+  },
+  {
+    "idx": 109,
+    "id": "3707585013.jpg#4r1e",
+    "premise": "A singer is performing before a small crowd outside.",
+    "hypothesis": "A performer has a small audience outdoors.",
+    "relations": [
+      [
+        "crowd",
+        "audience"
+      ],
+      [
+        "outside",
+        "outdoors"
+      ],
+      [
+        "perform before",
+        "have audience"
+      ],
+      [
+        "singer",
+        "performer"
+      ]
+    ]
+  },
+  {
+    "idx": 110,
+    "id": "3726076549.jpg#4r1e",
+    "premise": "Man sliding down stair handrails on a bike.",
+    "hypothesis": "A biker glides down handrails.",
+    "relations": [
+      [
+        "slide",
+        "glide"
+      ],
+      [
+        "slide down",
+        "glide down"
+      ]
+    ]
+  },
+  {
+    "idx": 111,
+    "id": "3746285587.jpg#2r1e",
+    "premise": "A woman in a brown shirt is kneeling in the street.",
+    "hypothesis": "A woman is on the ground outside.",
+    "relations": [
+      [
+        "street",
+        "ground outside"
+      ],
+      [
+        "street",
+        "outdoor ground"
+      ],
+      [
+        "street",
+        "outside"
+      ]
+    ]
+  },
+  {
+    "idx": 112,
+    "id": "3760793412.jpg#1r1e",
+    "premise": "A young boy sits on the shoulders of a woman, who is carrying a young girl.",
+    "hypothesis": "A woman is with a couple of children",
+    "relations": [
+      [
+        "young boy",
+        "child"
+      ],
+      [
+        "young girl",
+        "child"
+      ]
+    ]
+  },
+  {
+    "idx": 113,
+    "id": "3760799822.jpg#2r1e",
+    "premise": "Two women behind a net check their cellphones, while two men sitting on a curb chat to each other.",
+    "hypothesis": "The two women are checking their celluar devices.",
+    "relations": [
+      [
+        "cellphone",
+        "cellular device"
+      ]
+    ]
+  },
+  {
+    "idx": 114,
+    "id": "3791591952.jpg#3r1e",
+    "premise": "Two entertainers on a stage performing acrobatic moves.",
+    "hypothesis": "Two entertainers are performing acrobatics.",
+    "relations": [
+      [
+        "acrobatic move",
+        "acrobatics"
+      ]
+    ]
+  },
+  {
+    "idx": 115,
+    "id": "3799984714.jpg#0r1e",
+    "premise": "A man playing a banjo near a tree at an outdoor event.",
+    "hypothesis": "The man is playing a musical instrument at an event.",
+    "relations": [
+      [
+        "banjo",
+        "musical instrument"
+      ]
+    ]
+  },
+  {
+    "idx": 116,
+    "id": "381275595.jpg#1r1e",
+    "premise": "Big hairy dog chews on a bone while lying on a furry toy.",
+    "hypothesis": "The dog is laying on an object",
+    "relations": [
+      [
+        "furry toy",
+        "object"
+      ],
+      [
+        "lie",
+        "lay"
+      ]
+    ]
+  },
+  {
+    "idx": 117,
+    "id": "3816820298.jpg#0r1e",
+    "premise": "A man on horseback in a rodeo arena is trying to lasso a black calf.",
+    "hypothesis": "A man is on a horse doing rodeo events.",
+    "relations": [
+      [
+        "lasso",
+        "do rodeo event"
+      ],
+      [
+        "lasso calf",
+        "rodeo event"
+      ],
+      [
+        "try to lasso",
+        "rodeo event"
+      ]
+    ]
+  },
+  {
+    "idx": 118,
+    "id": "381750411.jpg#0r1e",
+    "premise": "Man dressed in business casual attire playing the saxophone with the rest of a band.",
+    "hypothesis": "Man plays a woodwind instrument.",
+    "relations": [
+      [
+        "saxophone",
+        "woodwind instrument"
+      ]
+    ]
+  },
+  {
+    "idx": 119,
+    "id": "3825750029.jpg#1r1e",
+    "premise": "A woman in a blue tank-top rides a blue bicycle in front of a crowd of meandering pedestrians.",
+    "hypothesis": "A woman rides a bike in front of a crowd",
+    "relations": [
+      [
+        "bicycle",
+        "bike"
+      ]
+    ]
+  },
+  {
+    "idx": 120,
+    "id": "384",
+    "premise": "A white and tan dog is running through the tall and green grass",
+    "hypothesis": "A white and tan dog is running through a field",
+    "relations": [
+      [
+        "tall and green grass",
+        "field"
+      ]
+    ]
+  },
+  {
+    "idx": 121,
+    "id": "3853",
+    "premise": "A cat is playing a piano",
+    "hypothesis": "A cat is playing keyboards",
+    "relations": [
+      [
+        "piano",
+        "keyboard"
+      ]
+    ]
+  },
+  {
+    "idx": 122,
+    "id": "3913959754.jpg#1r1e",
+    "premise": "A woman is standing near the water, looks to be throwing something.",
+    "hypothesis": "A woman is close to the water.",
+    "relations": [
+      [
+        "near",
+        "close to"
+      ]
+    ]
+  },
+  {
+    "idx": 123,
+    "id": "3937269663.jpg#3r1e",
+    "premise": "A man in a yellow excavator on a construction site.",
+    "hypothesis": "the guy is on the excavator",
+    "relations": [
+      [
+        "man",
+        "guy"
+      ]
+    ]
+  },
+  {
+    "idx": 124,
+    "id": "3947729724.jpg#4r1e",
+    "premise": "Woman reaching for food at the supermarket.",
+    "hypothesis": "Woman is doing groceries at the store.",
+    "relations": [
+      [
+        "supermarket",
+        "store"
+      ]
+    ]
+  },
+  {
+    "idx": 125,
+    "id": "3974",
+    "premise": "A girl is awakening",
+    "hypothesis": "A girl is waking up",
+    "relations": [
+      [
+        "awaken",
+        "wake up"
+      ]
+    ]
+  },
+  {
+    "idx": 126,
+    "id": "3983185073.jpg#4r1e",
+    "premise": "A woman observes a rusted antique car.",
+    "hypothesis": "A woman looks at an old car.",
+    "relations": [
+      [
+        "rusted antique car",
+        "old car"
+      ]
+    ]
+  },
+  {
+    "idx": 127,
+    "id": "4000008650.jpg#2r1e",
+    "premise": "A woman plays the tuba and another plays the cello on the street.",
+    "hypothesis": "People playing instruments on the street.",
+    "relations": [
+      [
+        "cello",
+        "instrument"
+      ],
+      [
+        "tuba",
+        "instrument"
+      ],
+      [
+        "woman",
+        "people"
+      ],
+      [
+        "woman",
+        "person"
+      ]
+    ]
+  },
+  {
+    "idx": 128,
+    "id": "4006",
+    "premise": "A man is climbing a rope",
+    "hypothesis": "The man is climbing up a rope",
+    "relations": [
+      [
+        "climb",
+        "climb up"
+      ]
+    ]
+  },
+  {
+    "idx": 129,
+    "id": "4015",
+    "premise": "The lady is picking up the kangaroo",
+    "hypothesis": "The woman is picking up the kangaroo",
+    "relations": [
+      [
+        "lady",
+        "woman"
+      ]
+    ]
+  },
+  {
+    "idx": 130,
+    "id": "4066",
+    "premise": "The man is hurling knives at a tree",
+    "hypothesis": "The man is throwing knives at a tree",
+    "relations": [
+      [
+        "hurl",
+        "throw"
+      ]
+    ]
+  },
+  {
+    "idx": 131,
+    "id": "41253213.jpg#1r1e",
+    "premise": "People sit around tables watching intently under a cloth covering.",
+    "hypothesis": "People sit around tables under canopies.",
+    "relations": [
+      [
+        "cloth covering",
+        "canopy"
+      ]
+    ]
+  },
+  {
+    "idx": 132,
+    "id": "4135",
+    "premise": "A dog is bouncing on a trampoline",
+    "hypothesis": "A dog is jumping on a trampoline",
+    "relations": [
+      [
+        "bounce",
+        "jump"
+      ]
+    ]
+  },
+  {
+    "idx": 133,
+    "id": "418207489.jpg#3r1n",
+    "premise": "A man and a woman are shopping at a large hardware warehouse store.",
+    "hypothesis": "A man and woman are in a hardware store.",
+    "relations": [
+      [
+        "hardware warehouse store",
+        "hardware store"
+      ]
+    ]
+  },
+  {
+    "idx": 134,
+    "id": "4288",
+    "premise": "The woman is slicing cooked octopus",
+    "hypothesis": "A woman is chopping up an octopus",
+    "relations": [
+      [
+        "slice",
+        "chop up"
+      ]
+    ]
+  },
+  {
+    "idx": 135,
+    "id": "4291704682.jpg#3r1e",
+    "premise": "There are two people sweeping a sidewalk in this picture.",
+    "hypothesis": "There are a couple of people cleaning the path.",
+    "relations": [
+      [
+        "couple",
+        "two"
+      ],
+      [
+        "sidewalk",
+        "path"
+      ],
+      [
+        "sweep",
+        "clean"
+      ]
+    ]
+  },
+  {
+    "idx": 136,
+    "id": "4294390957.jpg#3r1e",
+    "premise": "A man talks behind a podium.",
+    "hypothesis": "A man is speaking.",
+    "relations": [
+      [
+        "talk",
+        "speak"
+      ]
+    ]
+  },
+  {
+    "idx": 137,
+    "id": "4297",
+    "premise": "An aircraft is taking off",
+    "hypothesis": "A plane is taking off",
+    "relations": [
+      [
+        "aircraft",
+        "plane"
+      ]
+    ]
+  },
+  {
+    "idx": 138,
+    "id": "4309584424.jpg#4r1e",
+    "premise": "Three young men are cleaning up a classroom.",
+    "hypothesis": "Three young men clean up their class.",
+    "relations": [
+      [
+        "classroom",
+        "class"
+      ]
+    ]
+  },
+  {
+    "idx": 139,
+    "id": "4342",
+    "premise": "A man is eating a banana",
+    "hypothesis": "A man is eating a fruit",
+    "relations": [
+      [
+        "banana",
+        "fruit"
+      ]
+    ]
+  },
+  {
+    "idx": 140,
+    "id": "4355004642.jpg#0r1e",
+    "premise": "A chef and his newest creation in process, being made in an old fashioned oven.",
+    "hypothesis": "A chef creates.",
+    "relations": [
+      [
+        "make",
+        "create"
+      ]
+    ]
+  },
+  {
+    "idx": 141,
+    "id": "4360",
+    "premise": "A man is cutting a note",
+    "hypothesis": "A man is cutting a paper",
+    "relations": [
+      [
+        "note",
+        "paper"
+      ]
+    ]
+  },
+  {
+    "idx": 142,
+    "id": "436393371.jpg#3r1e",
+    "premise": "A dog is biting a twig.",
+    "hypothesis": "A dog is chewing.",
+    "relations": [
+      [
+        "bite",
+        "chew"
+      ]
+    ]
+  },
+  {
+    "idx": 143,
+    "id": "4379561906.jpg#4r1e",
+    "premise": "A group of people are standing inside an office",
+    "hypothesis": "Some people are seen inside a room.",
+    "relations": [
+      [
+        "office",
+        "room"
+      ]
+    ]
+  },
+  {
+    "idx": 144,
+    "id": "4408862587.jpg#0r1e",
+    "premise": "A woman wearing a black jacket walking down the street with a young girl wearing a backpack, getting ready to pass a group of people standing on the street.",
+    "hypothesis": "A women and child walking down the street",
+    "relations": [
+      [
+        "young girl",
+        "child"
+      ]
+    ]
+  },
+  {
+    "idx": 145,
+    "id": "4440438333.jpg#1r1e",
+    "premise": "The pitcher wearing black heaves the ball toward the catcher.",
+    "hypothesis": "People are playing a game.",
+    "relations": [
+      [
+        "catcher",
+        "person"
+      ],
+      [
+        "heave ball",
+        "play game"
+      ],
+      [
+        "pitcher",
+        "person"
+      ]
+    ]
+  },
+  {
+    "idx": 146,
+    "id": "4474429098.jpg#2r1e",
+    "premise": "A girl is using an apple laptop with her headphones in her ears.",
+    "hypothesis": "with headphones on the girl used a computer",
+    "relations": [
+      [
+        "apple laptop",
+        "computer"
+      ]
+    ]
+  },
+  {
+    "idx": 147,
+    "id": "4486280757.jpg#0r1e",
+    "premise": "A man in a black wetsuit with white shorts is windsurfing on a blue body of water with mountains in the background.",
+    "hypothesis": "The man is near the water.",
+    "relations": [
+      [
+        "windsurf",
+        "near"
+      ]
+    ]
+  },
+  {
+    "idx": 148,
+    "id": "4494",
+    "premise": "A girl is combing her hair",
+    "hypothesis": "A girl is styling her hair",
+    "relations": [
+      [
+        "comb",
+        "style"
+      ]
+    ]
+  },
+  {
+    "idx": 149,
+    "id": "4505",
+    "premise": "The doctors are healing a man",
+    "hypothesis": "The doctor is helping the patient",
+    "relations": [
+      [
+        "heal",
+        "help"
+      ],
+      [
+        "man",
+        "patient"
+      ]
+    ]
+  },
+  {
+    "idx": 150,
+    "id": "4513402918.jpg#4r1e",
+    "premise": "A live band on a lawn jamming out.",
+    "hypothesis": "People are playing music.",
+    "relations": [
+      [
+        "band",
+        "people"
+      ],
+      [
+        "jam out",
+        "play music"
+      ],
+      [
+        "live band",
+        "people"
+      ]
+    ]
+  },
+  {
+    "idx": 151,
+    "id": "4524361920.jpg#0r1e",
+    "premise": "A woman in a black leather shirt trench-coat and black leather calf-high boots and carrying a colorful bag with a shoulder strap faces away from the camera with a yellow post visible just in front of her.",
+    "hypothesis": "A lady in black leather trench coat, with matching black leather boots walks away from the camera in her front with her bag strapped to her shoulders",
+    "relations": [
+      [
+        "face away",
+        "walk away"
+      ],
+      [
+        "woman",
+        "lady"
+      ]
+    ]
+  },
+  {
+    "idx": 152,
+    "id": "4546261932.jpg#3r1e",
+    "premise": "Reflections of people walking in a big city.",
+    "hypothesis": "Several folks stroll through the city.",
+    "relations": [
+      [
+        "people",
+        "folk"
+      ],
+      [
+        "walk",
+        "stroll"
+      ]
+    ]
+  },
+  {
+    "idx": 153,
+    "id": "4569102627.jpg#2r1e",
+    "premise": "Little girl with very curly hair drinking her cup of juice.",
+    "hypothesis": "A girl is ingesting liquid.",
+    "relations": [
+      [
+        "drink",
+        "ingest"
+      ],
+      [
+        "juice",
+        "liquid"
+      ]
+    ]
+  },
+  {
+    "idx": 154,
+    "id": "4570069538.jpg#4r1e",
+    "premise": "A large crowd gathered in front of McDonald's.",
+    "hypothesis": "A group of people assembled in front of a fast food restaurant.",
+    "relations": [
+      [
+        "gather",
+        "assemble"
+      ],
+      [
+        "mcdonald's",
+        "fast food restaurant"
+      ]
+    ]
+  },
+  {
+    "idx": 155,
+    "id": "4589",
+    "premise": "A hamster is singing",
+    "hypothesis": "A small animal is singing",
+    "relations": [
+      [
+        "hamster",
+        "small animal"
+      ]
+    ]
+  },
+  {
+    "idx": 156,
+    "id": "4625392581.jpg#1r1e",
+    "premise": "A boy with an orange shirt and blue jeans gets a ride on a man's shoulders.",
+    "hypothesis": "A person is riding on another person's shoulders.",
+    "relations": [
+      [
+        "boy",
+        "person"
+      ],
+      [
+        "man",
+        "person"
+      ]
+    ]
+  },
+  {
+    "idx": 157,
+    "id": "4636978915.jpg#0r1e",
+    "premise": "A standing man in a suit finishes his turn in a chess game as his seated opponent begins his in a crowded park.",
+    "hypothesis": "A male with clothes on is in front of another male in a crowded park.",
+    "relations": [
+      [
+        "man",
+        "male"
+      ],
+      [
+        "opponent",
+        "male"
+      ],
+      [
+        "suit",
+        "clothes"
+      ]
+    ]
+  },
+  {
+    "idx": 158,
+    "id": "463848726.jpg#3r1e",
+    "premise": "A man is scrapping paint off a window.",
+    "hypothesis": "A man is removing paint.",
+    "relations": [
+      [
+        "scrape off",
+        "remove"
+      ],
+      [
+        "scrape paint off",
+        "remove paint"
+      ]
+    ]
+  },
+  {
+    "idx": 159,
+    "id": "4640148862.jpg#2r1e",
+    "premise": "A woman carrying a shopping bag in front of Fisher's Popcorn.",
+    "hypothesis": "a woman is shopping by fisher's popcorn",
+    "relations": [
+      [
+        "carry shopping bag",
+        "shop"
+      ]
+    ]
+  },
+  {
+    "idx": 160,
+    "id": "4661",
+    "premise": "A woman is slicing a potato",
+    "hypothesis": "A woman is cutting a potato",
+    "relations": [
+      [
+        "slice",
+        "cut"
+      ]
+    ]
+  },
+  {
+    "idx": 161,
+    "id": "4688301633.jpg#3r1n",
+    "premise": "A surgeon is performing an open surgery.",
+    "hypothesis": "A doctor is doing some kind of medical operation.",
+    "relations": [
+      [
+        "open surgery",
+        "medical operation"
+      ],
+      [
+        "perform",
+        "do"
+      ],
+      [
+        "surgeon",
+        "doctor"
+      ],
+      [
+        "surgery",
+        "medical operation"
+      ]
+    ]
+  },
+  {
+    "idx": 162,
+    "id": "4697314878.jpg#1r1e",
+    "premise": "A man walks away from a bright yellow, red and blue bounce house.",
+    "hypothesis": "A man leaves a brightly colored bounce house.",
+    "relations": [
+      [
+        "bright yellow",
+        "red and blue bounce house, brightly colored bounce house"
+      ],
+      [
+        "bright yellow",
+        "red and blue, brightly colored"
+      ],
+      [
+        "walk away",
+        "leave"
+      ]
+    ]
+  },
+  {
+    "idx": 163,
+    "id": "4703790336.jpg#2r1n",
+    "premise": "A woman in a yellow dress transporting picked food from the fields to wherever it may need to go.",
+    "hypothesis": "A woman transports her crops from the fields",
+    "relations": [
+      [
+        "picked food",
+        "crop"
+      ]
+    ]
+  },
+  {
+    "idx": 164,
+    "id": "4704577040.jpg#1r1e",
+    "premise": "A thin man in a maroon shirt standing next to a pay phone.",
+    "hypothesis": "A man is standing next to a payphone wearing a maroon shirt.",
+    "relations": [
+      [
+        "pay phone",
+        "payphone"
+      ]
+    ]
+  },
+  {
+    "idx": 165,
+    "id": "4729191874.jpg#0r1e",
+    "premise": "A woman in a brown shirt and a man in a hat cross the street.",
+    "hypothesis": "A man and woman are walking in the street.",
+    "relations": [
+      [
+        "cross",
+        "walk"
+      ]
+    ]
+  },
+  {
+    "idx": 166,
+    "id": "4734",
+    "premise": "A man is fitting a silencer to a pistol",
+    "hypothesis": "A man is applying a silencer to a gun",
+    "relations": [
+      [
+        "fit",
+        "apply"
+      ],
+      [
+        "pistol",
+        "gun"
+      ]
+    ]
+  },
+  {
+    "idx": 167,
+    "id": "4760159167.jpg#3r1e",
+    "premise": "A man walking by a cement column next to the sea.",
+    "hypothesis": "There is a person near some water.",
+    "relations": [
+      [
+        "man",
+        "person"
+      ],
+      [
+        "next to",
+        "near"
+      ],
+      [
+        "sea",
+        "water"
+      ]
+    ]
+  },
+  {
+    "idx": 168,
+    "id": "4769459188.jpg#3r1e",
+    "premise": "A smiling man wearing a football jersey is carrying a stack of video games.",
+    "hypothesis": "The man totes the video games",
+    "relations": [
+      [
+        "carry",
+        "tote"
+      ]
+    ]
+  },
+  {
+    "idx": 169,
+    "id": "477990943.jpg#0r1e",
+    "premise": "A girl with black hair and a green shirt has taken several bites from a fresh green apple.",
+    "hypothesis": "The girl is eating in this picture.",
+    "relations": [
+      [
+        "take bite",
+        "eat"
+      ]
+    ]
+  },
+  {
+    "idx": 170,
+    "id": "4786470364.jpg#0r1e",
+    "premise": "A man in a blue shirt and light blue cap walks by a working scale model of an antique freight train.",
+    "hypothesis": "a guy with a shirt and hat walks past a train",
+    "relations": [
+      [
+        "cap",
+        "hat"
+      ],
+      [
+        "man",
+        "guy"
+      ],
+      [
+        "scale model",
+        "train"
+      ]
+    ]
+  },
+  {
+    "idx": 171,
+    "id": "4803960387.jpg#0r1e",
+    "premise": "A man wearing a white and blue shirt cooking corn on the cob while a different man buys a piece of corn.",
+    "hypothesis": "A man is holding to some vegetables near another man.",
+    "relations": [
+      [
+        "corn",
+        "vegetable"
+      ]
+    ]
+  },
+  {
+    "idx": 172,
+    "id": "481887827.jpg#3r1e",
+    "premise": "A group of people sit before a campfire.",
+    "hypothesis": "People are around a fire",
+    "relations": [
+      [
+        "campfire",
+        "fire"
+      ],
+      [
+        "sit before",
+        "around"
+      ]
+    ]
+  },
+  {
+    "idx": 173,
+    "id": "481888930.jpg#1r1e",
+    "premise": "A woman with sneakers and a skirt is sweeping out a storage building.",
+    "hypothesis": "Casually dressed woman cleans out storage building.",
+    "relations": [
+      [
+        "sweep out",
+        "clean out"
+      ]
+    ]
+  },
+  {
+    "idx": 174,
+    "id": "4820830153.jpg#0r1e",
+    "premise": "A local street in an Arabic country where there is a market selling Coca-Cola.",
+    "hypothesis": "A market is selling soft drinks in an Arabic country.",
+    "relations": [
+      [
+        "coca-cola",
+        "soft drink"
+      ]
+    ]
+  },
+  {
+    "idx": 175,
+    "id": "4833879670.jpg#0r1e",
+    "premise": "A man is standing on the sidewalk, playing a guitar and singing, with a container of tips by him.",
+    "hypothesis": "A man is performing outside.",
+    "relations": [
+      [
+        "play guitar",
+        "perform"
+      ],
+      [
+        "play guitar and sing",
+        "perform"
+      ],
+      [
+        "sidewalk",
+        "outside"
+      ]
+    ]
+  },
+  {
+    "idx": 176,
+    "id": "4851047049.jpg#3r1e",
+    "premise": "A man playing a guitar while a woman in a checks the oven.",
+    "hypothesis": "A man plays an instrument.",
+    "relations": [
+      [
+        "guitar",
+        "instrument"
+      ],
+      [
+        "play guitar",
+        "play instrument"
+      ]
+    ]
+  },
+  {
+    "idx": 177,
+    "id": "4876043682.jpg#2r1e",
+    "premise": "A boy rides on a camel in a crowded area while talking on his cellphone.",
+    "hypothesis": "A boy is riding an animal.",
+    "relations": [
+      [
+        "camel",
+        "animal"
+      ]
+    ]
+  },
+  {
+    "idx": 178,
+    "id": "4887879873.jpg#2r1e",
+    "premise": "A man wearing a black jacket stands next to a body of water.",
+    "hypothesis": "A person is outside near some water.",
+    "relations": [
+      [
+        "man",
+        "person"
+      ],
+      [
+        "next to",
+        "near"
+      ]
+    ]
+  },
+  {
+    "idx": 179,
+    "id": "4894267064.jpg#3r1e",
+    "premise": "2 woman walking down the street next to graffiti",
+    "hypothesis": "The woman are by grafitti.",
+    "relations": [
+      [
+        "next to",
+        "by"
+      ]
+    ]
+  },
+  {
+    "idx": 180,
+    "id": "4909669888.jpg#2r1e",
+    "premise": "A Black woman on the street is talking on her cellphone.",
+    "hypothesis": "A black woman is on her phone.",
+    "relations": [
+      [
+        "cellphone",
+        "phone"
+      ]
+    ]
+  },
+  {
+    "idx": 181,
+    "id": "4915658588.jpg#4r1e",
+    "premise": "Three people wearing black chatting on a street corner.",
+    "hypothesis": "Three people are talking outside.",
+    "relations": [
+      [
+        "chat",
+        "talk"
+      ],
+      [
+        "street corner",
+        "outside"
+      ]
+    ]
+  },
+  {
+    "idx": 182,
+    "id": "4916",
+    "premise": "A man is singing and playing a guitar",
+    "hypothesis": "A man is singing and playing a musical instrument",
+    "relations": [
+      [
+        "guitar",
+        "musical instrument"
+      ]
+    ]
+  },
+  {
+    "idx": 183,
+    "id": "4929903531.jpg#1r1e",
+    "premise": "A child is looking at some colorful dresses.",
+    "hypothesis": "A person is looking at some colorful dresses.",
+    "relations": [
+      [
+        "child",
+        "person"
+      ]
+    ]
+  },
+  {
+    "idx": 184,
+    "id": "493507605.jpg#2r1e",
+    "premise": "Two black dogs run along the green grass.",
+    "hypothesis": "Two dogs run along the lawn.",
+    "relations": [
+      [
+        "grass",
+        "lawn"
+      ],
+      [
+        "green grass",
+        "lawn"
+      ]
+    ]
+  },
+  {
+    "idx": 185,
+    "id": "4938897545.jpg#4r1e",
+    "premise": "A motorcycle rider is making a sharp turn.",
+    "hypothesis": "The motorcyclist is turning.",
+    "relations": [
+      [
+        "motorcycle rider",
+        "motorcyclist"
+      ]
+    ]
+  },
+  {
+    "idx": 186,
+    "id": "4950416860.jpg#3r1e",
+    "premise": "A man in a canoe throwing a yellow net into the water.",
+    "hypothesis": "A man is in a boat",
+    "relations": [
+      [
+        "canoe",
+        "boat"
+      ]
+    ]
+  },
+  {
+    "idx": 187,
+    "id": "4972",
+    "premise": "An onion is being chopped",
+    "hypothesis": "An onion is being sliced",
+    "relations": [
+      [
+        "chop",
+        "slice"
+      ]
+    ]
+  },
+  {
+    "idx": 188,
+    "id": "4974",
+    "premise": "Someone is holding a hedgehog",
+    "hypothesis": "Someone is holding a small animal",
+    "relations": [
+      [
+        "hedgehog",
+        "small animal"
+      ]
+    ]
+  },
+  {
+    "idx": 189,
+    "id": "4979886037.jpg#3r1e",
+    "premise": "A smiling costumed woman is holding an umbrella.",
+    "hypothesis": "A happy woman holds an umbrella.",
+    "relations": [
+      [
+        "smiling",
+        "happy"
+      ]
+    ]
+  },
+  {
+    "idx": 190,
+    "id": "4980505768.jpg#1r1e",
+    "premise": "A woman dressed as Snow White walks with other girls in costume down a street.",
+    "hypothesis": "A woman is dressed as a fairy tale character.",
+    "relations": [
+      [
+        "snow white",
+        "fairy tale character"
+      ]
+    ]
+  },
+  {
+    "idx": 191,
+    "id": "4985197970.jpg#0r1e",
+    "premise": "A sunny street with a red building, parked cars, and a man walking down the road.",
+    "hypothesis": "The sun is shining.",
+    "relations": [
+      [
+        "sunny",
+        "sun shine"
+      ],
+      [
+        "sunny",
+        "sun shining"
+      ]
+    ]
+  },
+  {
+    "idx": 192,
+    "id": "501699433.jpg#0r1e",
+    "premise": "Two boys are swimming underwater in a pool and a girl is swimming in the background.",
+    "hypothesis": "There are some kids in this picture",
+    "relations": [
+      [
+        "boy",
+        "kid"
+      ],
+      [
+        "girl",
+        "kid"
+      ]
+    ]
+  },
+  {
+    "idx": 193,
+    "id": "5030",
+    "premise": "The man is talking on the telephone",
+    "hypothesis": "The man is speaking on the telephone",
+    "relations": [
+      [
+        "talk",
+        "speak"
+      ]
+    ]
+  },
+  {
+    "idx": 194,
+    "id": "5042057368.jpg#3r1e",
+    "premise": "Old woman chasing away two lambs with a broom.",
+    "hypothesis": "There is a woman and some animals.",
+    "relations": [
+      [
+        "lamb",
+        "animal"
+      ]
+    ]
+  },
+  {
+    "idx": 195,
+    "id": "506442755.jpg#3r1e",
+    "premise": "bicycles stationed while a group of people socialize.",
+    "hypothesis": "People get together near a stand of bicycles.",
+    "relations": [
+      [
+        "socialize",
+        "get together"
+      ],
+      [
+        "stationed",
+        "near"
+      ]
+    ]
+  },
+  {
+    "idx": 196,
+    "id": "507035997.jpg#2r1e",
+    "premise": "A man cooking kabobs on a barbecue in his backyard.",
+    "hypothesis": "The man is have a cookout.",
+    "relations": [
+      [
+        "barbecue",
+        "cookout"
+      ],
+      [
+        "cook kabob",
+        "have cookout"
+      ]
+    ]
+  },
+  {
+    "idx": 197,
+    "id": "507746329.jpg#3r1e",
+    "premise": "Six children splashing in an outdoor water park.",
+    "hypothesis": "Kids are wet.",
+    "relations": [
+      [
+        "child",
+        "kid"
+      ],
+      [
+        "splash",
+        "wet"
+      ]
+    ]
+  },
+  {
+    "idx": 198,
+    "id": "5110",
+    "premise": "A chef is preparing some food",
+    "hypothesis": "A chef is preparing a meal",
+    "relations": [
+      [
+        "food",
+        "meal"
+      ]
+    ]
+  },
+  {
+    "idx": 199,
+    "id": "5113",
+    "premise": "Two sumo ringers are fighting",
+    "hypothesis": "Two sumo wrestlers are fighting",
+    "relations": [
+      [
+        "ringer",
+        "wrestler"
+      ],
+      [
+        "sumo ringer",
+        "sumo wrestler"
+      ]
+    ]
+  },
+  {
+    "idx": 200,
+    "id": "51145797.jpg#4r1e",
+    "premise": "Two people are in a green forest.",
+    "hypothesis": "The forest is not dead.",
+    "relations": [
+      [
+        "green",
+        "not dead"
+      ]
+    ]
+  },
+  {
+    "idx": 201,
+    "id": "5149",
+    "premise": "A lemur is hanging on a cord",
+    "hypothesis": "A lemur is hanging on a rope",
+    "relations": [
+      [
+        "cord",
+        "rope"
+      ]
+    ]
+  },
+  {
+    "idx": 202,
+    "id": "5198",
+    "premise": "A boy is saying a word",
+    "hypothesis": "A child is talking",
+    "relations": [
+      [
+        "boy",
+        "child"
+      ],
+      [
+        "say",
+        "talk"
+      ],
+      [
+        "say word",
+        "talk"
+      ]
+    ]
+  },
+  {
+    "idx": 203,
+    "id": "5217397101.jpg#3r1e",
+    "premise": "A nun is taking a picture outside.",
+    "hypothesis": "A woman is outside",
+    "relations": [
+      [
+        "nun",
+        "woman"
+      ]
+    ]
+  },
+  {
+    "idx": 204,
+    "id": "5218695756.jpg#0r1e",
+    "premise": "A worker in a striped orange, gray, and white t-shirt hovers over a stand that is displaying different kinds of flat bread.",
+    "hypothesis": "A worker stands over a bread display.",
+    "relations": [
+      [
+        "hover",
+        "stand"
+      ],
+      [
+        "hover over",
+        "stand over"
+      ],
+      [
+        "stand",
+        "display"
+      ]
+    ]
+  },
+  {
+    "idx": 205,
+    "id": "5230",
+    "premise": "A tiger is walking around",
+    "hypothesis": "A tiger is strolling around",
+    "relations": [
+      [
+        "walk",
+        "stroll"
+      ]
+    ]
+  },
+  {
+    "idx": 206,
+    "id": "5262731925.jpg#3r1e",
+    "premise": "One man watching another man operate heavy machinery doing road construction.",
+    "hypothesis": "A man watches another do construction work.",
+    "relations": [
+      [
+        "operate heavy machinery",
+        "do construction work"
+      ],
+      [
+        "road construction",
+        "construction work"
+      ]
+    ]
+  },
+  {
+    "idx": 207,
+    "id": "5266194002.jpg#0r1e",
+    "premise": "A man in a blue t-shirt is watching two women sitting at a table in the kitchen baking.",
+    "hypothesis": "A man watches two women cook",
+    "relations": [
+      [
+        "bake",
+        "cook"
+      ]
+    ]
+  },
+  {
+    "idx": 208,
+    "id": "5280521648.jpg#0r1e",
+    "premise": "A young man and a young women in white lab coats are reading a biology textbook together and looking at a microscope in a laboratory.",
+    "hypothesis": "Two people are referencing a textbook in a laboratory.",
+    "relations": [
+      [
+        "read",
+        "reference"
+      ],
+      [
+        "young man and young woman",
+        "two people"
+      ]
+    ]
+  },
+  {
+    "idx": 209,
+    "id": "5435",
+    "premise": "Two baby pandas are playing",
+    "hypothesis": "Two cubs are playing",
+    "relations": [
+      [
+        "baby panda",
+        "cub"
+      ]
+    ]
+  },
+  {
+    "idx": 210,
+    "id": "5462",
+    "premise": "A boy is mowing the lawn",
+    "hypothesis": "A guy is mowing the lawn",
+    "relations": [
+      [
+        "boy",
+        "guy"
+      ]
+    ]
+  },
+  {
+    "idx": 211,
+    "id": "5498",
+    "premise": "A woman is cutting a lemon",
+    "hypothesis": "A woman is cutting fruit",
+    "relations": [
+      [
+        "lemon",
+        "fruit"
+      ]
+    ]
+  },
+  {
+    "idx": 212,
+    "id": "552863655.jpg#3r1e",
+    "premise": "A young boy kissing an old man on the forehead.",
+    "hypothesis": "There is a boy showing affection to an old man.",
+    "relations": [
+      [
+        "kiss",
+        "show affection"
+      ]
+    ]
+  },
+  {
+    "idx": 213,
+    "id": "5554",
+    "premise": "The man is aiming a gun",
+    "hypothesis": "The man is handling a gun",
+    "relations": [
+      [
+        "aim",
+        "handle"
+      ]
+    ]
+  },
+  {
+    "idx": 214,
+    "id": "562928217.jpg#4r1e",
+    "premise": "A black and a white dog are going after a tennis ball.",
+    "hypothesis": "The dogs are chasing a ball.",
+    "relations": [
+      [
+        "go after",
+        "chase"
+      ]
+    ]
+  },
+  {
+    "idx": 215,
+    "id": "5770115416.jpg#3r1e",
+    "premise": "Elderly man painting a picture with a small paintbrush.",
+    "hypothesis": "An old man is creating art.",
+    "relations": [
+      [
+        "elderly",
+        "old"
+      ],
+      [
+        "paint picture",
+        "create art"
+      ]
+    ]
+  },
+  {
+    "idx": 216,
+    "id": "5791070.jpg#3r1e",
+    "premise": "Interior of the restaurant chain: Planet Hollywood, various movie memorabilia decorate the space.",
+    "hypothesis": "The inside of a restaurant.",
+    "relations": [
+      [
+        "interior",
+        "inside"
+      ]
+    ]
+  },
+  {
+    "idx": 217,
+    "id": "5806",
+    "premise": "A man is rowing a canoe",
+    "hypothesis": "A man is rowing a boat",
+    "relations": [
+      [
+        "canoe",
+        "boat"
+      ]
+    ]
+  },
+  {
+    "idx": 218,
+    "id": "5871026012.jpg#3r1e",
+    "premise": "A golfer has just finished swinging his club.",
+    "hypothesis": "a human outside",
+    "relations": [
+      [
+        "golfer",
+        "human"
+      ]
+    ]
+  },
+  {
+    "idx": 219,
+    "id": "5938",
+    "premise": "Vegetables are being put into a pot by a man",
+    "hypothesis": "Someone is pouring ingredients into a pot",
+    "relations": [
+      [
+        "man",
+        "someone"
+      ],
+      [
+        "put",
+        "pour"
+      ],
+      [
+        "vegetable",
+        "ingredient"
+      ]
+    ]
+  },
+  {
+    "idx": 220,
+    "id": "6065",
+    "premise": "A person in a blue jacket is jumping off of a tall cement wall",
+    "hypothesis": "A person in a blue colored jacket is jumping off of a tall cement wall",
+    "relations": [
+      [
+        "blue jacket",
+        "blue colored jacket"
+      ]
+    ]
+  },
+  {
+    "idx": 221,
+    "id": "6167481552.jpg#3r1e",
+    "premise": "A football team getting ready for the coin toss in a half empty stadium.",
+    "hypothesis": "The stadium is not full.",
+    "relations": [
+      [
+        "half empty",
+        "not full"
+      ]
+    ]
+  },
+  {
+    "idx": 222,
+    "id": "6167481552.jpg#3r1n",
+    "premise": "A football team getting ready for the coin toss in a half empty stadium.",
+    "hypothesis": "There is a game about to be played.",
+    "relations": [
+      [
+        "coin toss",
+        "game"
+      ]
+    ]
+  },
+  {
+    "idx": 223,
+    "id": "6214",
+    "premise": "A man is on a ship in front of the sunset",
+    "hypothesis": "A man is on a boat in front of the sunset",
+    "relations": [
+      [
+        "ship",
+        "boat"
+      ]
+    ]
+  },
+  {
+    "idx": 224,
+    "id": "6220789654.jpg#3r1e",
+    "premise": "A woman closes her eyes as she plays her cello.",
+    "hypothesis": "A woman is making music.",
+    "relations": [
+      [
+        "play cello",
+        "make music"
+      ]
+    ]
+  },
+  {
+    "idx": 225,
+    "id": "6285562381.jpg#2r1e",
+    "premise": "A man and a woman hug on a grassy hillside overlooking the countryside in the distance.",
+    "hypothesis": "The man and woman are outdoors.",
+    "relations": [
+      [
+        "grassy hillside",
+        "outdoors"
+      ]
+    ]
+  },
+  {
+    "idx": 226,
+    "id": "6326513189.jpg#3r1e",
+    "premise": "One of the hockey players just tried to score",
+    "hypothesis": "There are a bunch of people on the ice.",
+    "relations": [
+      [
+        "hockey player",
+        "person"
+      ]
+    ]
+  },
+  {
+    "idx": 227,
+    "id": "6336028231.jpg#0r1e",
+    "premise": "A skydiving instructor with a student strapped together while skydiving.",
+    "hypothesis": "People are jumping from a plane.",
+    "relations": [
+      [
+        "skydiving instructor",
+        "people"
+      ],
+      [
+        "skydiving instructor",
+        "person"
+      ]
+    ]
+  },
+  {
+    "idx": 228,
+    "id": "6395",
+    "premise": "A dog is herding a group of white sheep on a dusty farm",
+    "hypothesis": "A dog is herding a pack of white sheep on a dusty farm",
+    "relations": [
+      [
+        "group",
+        "pack"
+      ]
+    ]
+  },
+  {
+    "idx": 229,
+    "id": "6473658975.jpg#3r1e",
+    "premise": "The couple are wearing glasses intended for 3D movies.",
+    "hypothesis": "A couple are both wearing accessories.",
+    "relations": [
+      [
+        "glasses",
+        "accessory"
+      ]
+    ]
+  },
+  {
+    "idx": 230,
+    "id": "6584",
+    "premise": "A young female is dancing",
+    "hypothesis": "A young girl is dancing",
+    "relations": [
+      [
+        "female",
+        "girl"
+      ]
+    ]
+  },
+  {
+    "idx": 231,
+    "id": "65847949.jpg#1r3e",
+    "premise": "Four women sitting on green outdoor furniture on a patio with a small doghouse in the backdrop.",
+    "hypothesis": "four women sitting outdoors",
+    "relations": [
+      [
+        "patio",
+        "outdoors"
+      ]
+    ]
+  },
+  {
+    "idx": 232,
+    "id": "6634",
+    "premise": "A hurdle is being leapt by a horse that has a rider on its back",
+    "hypothesis": "A horse and its rider are leaping over a barrier",
+    "relations": [
+      [
+        "hurdle",
+        "barrier"
+      ],
+      [
+        "leap",
+        "leap over"
+      ]
+    ]
+  },
+  {
+    "idx": 233,
+    "id": "6756",
+    "premise": "A large brown dog and a small grey dog are standing on a rocky surface",
+    "hypothesis": "A big brown dog and a small grey dog are standing on a rocky surface",
+    "relations": [
+      [
+        "large",
+        "big"
+      ]
+    ]
+  },
+  {
+    "idx": 234,
+    "id": "697582336.jpg#3r1e",
+    "premise": "The German shepherd runs happily in the park.",
+    "hypothesis": "Dog runs outside.",
+    "relations": [
+      [
+        "german shepherd",
+        "dog"
+      ],
+      [
+        "park",
+        "outside"
+      ]
+    ]
+  },
+  {
+    "idx": 235,
+    "id": "7081260077.jpg#3r1e",
+    "premise": "Rugby player in blue dives to tackle the ball carrier in white.",
+    "hypothesis": "A rugby player is playing in a match.",
+    "relations": [
+      [
+        "tackle",
+        "play"
+      ]
+    ]
+  },
+  {
+    "idx": 236,
+    "id": "7123721879.jpg#0r1e",
+    "premise": "A single runner, clothed in appropriate attire, jogging on a sidewalk next to a body of water, with buildings in the backdrop on the other side of the water.",
+    "hypothesis": "A jogger, dressed for jogging, jogs on a sidewalk near water.",
+    "relations": [
+      [
+        "clothed",
+        "dressed"
+      ],
+      [
+        "next to",
+        "near"
+      ],
+      [
+        "runner",
+        "jogger"
+      ]
+    ]
+  },
+  {
+    "idx": 237,
+    "id": "7308951892.jpg#0r1e",
+    "premise": "A construction worker is standing on a crane placing a large arm on top of a stature in progress.",
+    "hypothesis": "A person standing",
+    "relations": [
+      [
+        "construction worker",
+        "person"
+      ]
+    ]
+  },
+  {
+    "idx": 238,
+    "id": "7479",
+    "premise": "Two guys are sitting around a table and holding beers in their hands",
+    "hypothesis": "Two blokes are sitting around a table and holding beers in their hands",
+    "relations": [
+      [
+        "guy",
+        "bloke"
+      ]
+    ]
+  },
+  {
+    "idx": 239,
+    "id": "761479953.jpg#2r1e",
+    "premise": "A young boy wearing safety swimming gear and goggles is in a pool.",
+    "hypothesis": "A kid uses eye protection while in the water.",
+    "relations": [
+      [
+        "goggle",
+        "eye protection"
+      ],
+      [
+        "goggles",
+        "eye protection"
+      ],
+      [
+        "pool",
+        "water"
+      ],
+      [
+        "wear",
+        "use"
+      ],
+      [
+        "young boy",
+        "kid"
+      ]
+    ]
+  },
+  {
+    "idx": 240,
+    "id": "7671653534.jpg#2r1e",
+    "premise": "Bicyclists are in the street as a crowd watches them ride by a banner that say \"London 2012\".",
+    "hypothesis": "There are bikes being ridden.",
+    "relations": [
+      [
+        "bicyclist",
+        "bike rider"
+      ],
+      [
+        "ride",
+        "ride bike"
+      ]
+    ]
+  },
+  {
+    "idx": 241,
+    "id": "7700959654.jpg#4r1e",
+    "premise": "A woman and a man are sword fighting.",
+    "hypothesis": "Two people are opposing each other in a sword fight.",
+    "relations": [
+      [
+        "sword fight",
+        "oppose each other"
+      ],
+      [
+        "sword fighting",
+        "sword fight"
+      ],
+      [
+        "woman and man",
+        "two people"
+      ]
+    ]
+  },
+  {
+    "idx": 242,
+    "id": "7724666074.jpg#3r1e",
+    "premise": "A person is riding a colorful dirt bike on dirt hills.",
+    "hypothesis": "A person rides a dirt bike outside.",
+    "relations": [
+      [
+        "dirt hill",
+        "outside"
+      ]
+    ]
+  },
+  {
+    "idx": 243,
+    "id": "7757111016.jpg#1r1e",
+    "premise": "a maintenance worker at the airport carries a small girl.",
+    "hypothesis": "A person carries a child.",
+    "relations": [
+      [
+        "maintenance worker",
+        "person"
+      ],
+      [
+        "small girl",
+        "child"
+      ]
+    ]
+  },
+  {
+    "idx": 244,
+    "id": "7764955218.jpg#4r1e",
+    "premise": "Two men in yellow jackets and black pants have medals.",
+    "hypothesis": "The men have been given an award at some point.",
+    "relations": [
+      [
+        "medal",
+        "award"
+      ]
+    ]
+  },
+  {
+    "idx": 245,
+    "id": "78347259.jpg#4r1e",
+    "premise": "A Korean gentlemen kicks up his leg.",
+    "hypothesis": "A person is kicking.",
+    "relations": [
+      [
+        "gentleman",
+        "person"
+      ],
+      [
+        "korean gentleman",
+        "person"
+      ]
+    ]
+  },
+  {
+    "idx": 246,
+    "id": "7852369036.jpg#0r1e",
+    "premise": "An Asian badminton player at the Olympics is sprawled on the court, face down with his racket at his side.",
+    "hypothesis": "A sports contestant in an international competition, is on the ground still holding onto his sporting equipment.",
+    "relations": [
+      [
+        "badminton player",
+        "sports contestant"
+      ],
+      [
+        "olympics",
+        "international competition"
+      ],
+      [
+        "racket",
+        "sporting equipment"
+      ]
+    ]
+  },
+  {
+    "idx": 247,
+    "id": "7852369036.jpg#2r1e",
+    "premise": "A badminton player from china is sprawled out on the badminton court with his racket close by.",
+    "hypothesis": "A badminton player is laying on a court.",
+    "relations": [
+      [
+        "sprawl out",
+        "lay"
+      ]
+    ]
+  },
+  {
+    "idx": 248,
+    "id": "7979042317.jpg#0r1e",
+    "premise": "A group of Asian men pose around a large table after enjoying a meal together.",
+    "hypothesis": "A group of Asian men just ate a meal together.",
+    "relations": [
+      [
+        "enjoy meal",
+        "eat meal"
+      ]
+    ]
+  },
+  {
+    "idx": 249,
+    "id": "8021",
+    "premise": "A brown and white dog is playing on the grass",
+    "hypothesis": "A brown and white dog is playing on the lawn",
+    "relations": [
+      [
+        "grass",
+        "lawn"
+      ]
+    ]
+  },
+  {
+    "idx": 250,
+    "id": "8138",
+    "premise": "The girl has red hair and eyebrows, several piercings in a ear and a drawing on the back",
+    "hypothesis": "The girl has red hair and eyebrows, several piercings in a ear and a tattoo on the back",
+    "relations": [
+      [
+        "drawing",
+        "tattoo"
+      ]
+    ]
+  },
+  {
+    "idx": 251,
+    "id": "8163",
+    "premise": "Two people are driving a jeep and a lady is sitting on the top of it",
+    "hypothesis": "Two people are driving a jeep and a girl is sitting on the top of it",
+    "relations": [
+      [
+        "lady",
+        "girl"
+      ]
+    ]
+  },
+  {
+    "idx": 252,
+    "id": "823425327.jpg#4r1e",
+    "premise": "There are three woman conversing at a table with drinks.",
+    "hypothesis": "Women are talking",
+    "relations": [
+      [
+        "converse",
+        "talk"
+      ]
+    ]
+  },
+  {
+    "idx": 253,
+    "id": "8334",
+    "premise": "A man is doing a trick on a skateboard",
+    "hypothesis": "A person is doing a trick on a skateboard",
+    "relations": [
+      [
+        "man",
+        "person"
+      ]
+    ]
+  },
+  {
+    "idx": 254,
+    "id": "8343",
+    "premise": "A man in a motocross uniform is wearing a helmet and rides a red motorcycle",
+    "hypothesis": "A person in a motocross uniform is wearing a helmet and rides a red motorcycle",
+    "relations": [
+      [
+        "man",
+        "person"
+      ]
+    ]
+  },
+  {
+    "idx": 255,
+    "id": "86112925.jpg#0r1e",
+    "premise": "A woman in a patterned shirt hands a plate of food to another woman in an apron, while two women work in the background.",
+    "hypothesis": "Several women collaborate to hand out food.",
+    "relations": [
+      [
+        "hand",
+        "hand out"
+      ]
+    ]
+  },
+  {
+    "idx": 256,
+    "id": "8624",
+    "premise": "People are sitting against a wall",
+    "hypothesis": "People are sitting near a wall",
+    "relations": [
+      [
+        "against",
+        "near"
+      ]
+    ]
+  },
+  {
+    "idx": 257,
+    "id": "8633",
+    "premise": "A man is rock climbing, pausing and calculating the route",
+    "hypothesis": "A man is rock climbing, stopping and calculating the route",
+    "relations": [
+      [
+        "pause",
+        "stop"
+      ]
+    ]
+  },
+  {
+    "idx": 258,
+    "id": "8660",
+    "premise": "A group of rollerbladers is lining up on the street",
+    "hypothesis": "A group of rollerbladers is lining up on the road",
+    "relations": [
+      [
+        "street",
+        "road"
+      ]
+    ]
+  },
+  {
+    "idx": 259,
+    "id": "8727",
+    "premise": "A group of people are standing around a sound mixing table",
+    "hypothesis": "Some people is looking at sound equipment",
+    "relations": [
+      [
+        "sound mixing table",
+        "sound equipment"
+      ]
+    ]
+  },
+  {
+    "idx": 260,
+    "id": "8806",
+    "premise": "A dog is swimming in a body of water",
+    "hypothesis": "An animal is swimming in a body of water",
+    "relations": [
+      [
+        "dog",
+        "animal"
+      ]
+    ]
+  },
+  {
+    "idx": 261,
+    "id": "89332423.jpg#4r1e",
+    "premise": "A man holding a large swordfish.",
+    "hypothesis": "There is a person with a fish.",
+    "relations": [
+      [
+        "man",
+        "person"
+      ],
+      [
+        "swordfish",
+        "fish"
+      ]
+    ]
+  },
+  {
+    "idx": 262,
+    "id": "8986",
+    "premise": "A young girl in a bikini is jumping on the beach",
+    "hypothesis": "A young girl in swimming suite is jumping on the beach",
+    "relations": [
+      [
+        "bikini",
+        "swimming suit"
+      ],
+      [
+        "bikini",
+        "swimming suite"
+      ]
+    ]
+  },
+  {
+    "idx": 263,
+    "id": "9069",
+    "premise": "Two boys are laying in the ocean close to the beach",
+    "hypothesis": "Two boys are laying in the water close to the beach",
+    "relations": [
+      [
+        "ocean",
+        "water"
+      ]
+    ]
+  },
+  {
+    "idx": 264,
+    "id": "92413203.jpg#0r1e",
+    "premise": "Three people each lead one camel with riders in a silhouetted line across sand dunes and a gray sky.",
+    "hypothesis": "People walking across the sand.",
+    "relations": [
+      [
+        "lead",
+        "walk"
+      ]
+    ]
+  },
+  {
+    "idx": 265,
+    "id": "9359",
+    "premise": "A surfer is surfing a big wave",
+    "hypothesis": "A surfer is surfing a huge wave",
+    "relations": [
+      [
+        "big",
+        "huge"
+      ]
+    ]
+  },
+  {
+    "idx": 266,
+    "id": "941641803.jpg#3r1e",
+    "premise": "A man toy field hockey with a toddler in the grass.",
+    "hypothesis": "A man playing field hockey with a small child outside.",
+    "relations": [
+      [
+        "grass",
+        "outside"
+      ],
+      [
+        "toddler",
+        "small child"
+      ]
+    ]
+  },
+  {
+    "idx": 267,
+    "id": "9433",
+    "premise": "The black and white dog is running in a green yard",
+    "hypothesis": "A black and white dog is running outdoors",
+    "relations": [
+      [
+        "yard",
+        "outdoors"
+      ]
+    ]
+  },
+  {
+    "idx": 268,
+    "id": "952171414.jpg#2r1e",
+    "premise": "a group of four people conversing next to a bus",
+    "hypothesis": "A group of people are talking near a vehicle.",
+    "relations": [
+      [
+        "bus",
+        "vehicle"
+      ],
+      [
+        "converse",
+        "talk"
+      ],
+      [
+        "next to",
+        "near"
+      ]
+    ]
+  },
+  {
+    "idx": 269,
+    "id": "9584",
+    "premise": "The woman is holding the paintbrush next to the artist's easel",
+    "hypothesis": "The lady is holding the paintbrush next to the artist's easel",
+    "relations": [
+      [
+        "woman",
+        "lady"
+      ]
+    ]
+  },
+  {
+    "idx": 270,
+    "id": "96056569.jpg#3r1e",
+    "premise": "A woman and man are cutting a large cake.",
+    "hypothesis": "People are cutting a cake.",
+    "relations": [
+      [
+        "woman and man",
+        "people"
+      ]
+    ]
+  },
+  {
+    "idx": 271,
+    "id": "9668",
+    "premise": "A shirtless man is escorting a horse that is pulling a carriage along a paved road",
+    "hypothesis": "A shirtless man is leading a horse that is pulling a carriage",
+    "relations": [
+      [
+        "escort",
+        "lead"
+      ]
+    ]
+  },
+  {
+    "idx": 272,
+    "id": "973353650.jpg#3r1e",
+    "premise": "An elder bearded man having a rest in a dilapidated building.",
+    "hypothesis": "An old bearded man is in an old building.",
+    "relations": [
+      [
+        "dilapidated",
+        "old"
+      ],
+      [
+        "dilapidated building",
+        "old building"
+      ],
+      [
+        "elder",
+        "old"
+      ]
+    ]
+  },
+  {
+    "idx": 273,
+    "id": "976581518.jpg#0r1e",
+    "premise": "A scientist studies a slide in order to work on her new creation.",
+    "hypothesis": "A scientist studies a slide that is related to her invention.",
+    "relations": [
+      [
+        "creation",
+        "invention"
+      ],
+      [
+        "new creation",
+        "invention"
+      ]
+    ]
+  },
+  {
+    "idx": 274,
+    "id": "98756067.jpg#1r1e",
+    "premise": "Two men practicing a form of martial arts in a wooden-floored studio.",
+    "hypothesis": "Few men practicing martial arts in a studio, which is wooden floored",
+    "relations": [
+      [
+        "two",
+        "few"
+      ]
+    ]
+  },
+  {
+    "idx": 275,
+    "id": "vg_len120r5e",
+    "premise": "The sky is blue",
+    "hypothesis": "The sky is visible.",
+    "relations": [
+      [
+        "blue",
+        "visible"
+      ]
+    ]
+  },
+  {
+    "idx": 276,
+    "id": "vg_len26r4e",
+    "premise": "The spectators wear hats",
+    "hypothesis": "The onlookers wear hats",
+    "relations": [
+      [
+        "spectator",
+        "onlooker"
+      ]
+    ]
+  },
+  {
+    "idx": 277,
+    "id": "vg_len46r5e",
+    "premise": "The boat is white",
+    "hypothesis": "The boat isn't black.",
+    "relations": [
+      [
+        "white",
+        "not black"
+      ]
+    ]
+  },
+  {
+    "idx": 278,
+    "id": "vg_len47r3e",
+    "premise": "The man is white.",
+    "hypothesis": "The man is pale.",
+    "relations": [
+      [
+        "white",
+        "pale"
+      ]
+    ]
+  },
+  {
+    "idx": 279,
+    "id": "vg_len47r4e",
+    "premise": "The man is white.",
+    "hypothesis": "The man is not black.",
+    "relations": [
+      [
+        "white",
+        "not black"
+      ]
+    ]
+  },
+  {
+    "idx": 280,
+    "id": "vg_len66r1e",
+    "premise": "The cup is shiny.",
+    "hypothesis": "The cup glitters",
+    "relations": [
+      [
+        "shiny",
+        "glitter"
+      ]
+    ]
+  },
+  {
+    "idx": 281,
+    "id": "vg_len84r1e",
+    "premise": "The bus is gleaming",
+    "hypothesis": "The bus is bright.",
+    "relations": [
+      [
+        "gleam",
+        "bright"
+      ],
+      [
+        "gleaming",
+        "bright"
+      ]
+    ]
+  }
+]

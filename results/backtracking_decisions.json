@@ -1,0 +1,590 @@
+{
+  "sonnet|1|1792": {
+    "model": "sonnet",
+    "run": 1,
+    "id": "1792",
+    "chosen": "S4",
+    "reason": "B provides the necessary lexical entailment [\"walk\", \"move\"] to bridge \"walking\" to \"moving around\", whereas A leaves the relation set empty."
+  },
+  "sonnet|1|2275372714.jpg#3r1e": {
+    "model": "sonnet",
+    "run": 1,
+    "id": "2275372714.jpg#3r1e",
+    "chosen": "S4",
+    "reason": "A captures the required lexical bridge [\"launch\", \"fly\"] from \"launched into the air\" to \"flying\", while B omits it."
+  },
+  "sonnet|1|23012662.jpg#4r1e": {
+    "model": "sonnet",
+    "run": 1,
+    "id": "23012662.jpg#4r1e",
+    "chosen": "S4",
+    "reason": "B includes the lexical entailment [\"pause to view\", \"look\"] needed to connect \"pauses to view\" to \"looking at\", whereas A is empty."
+  },
+  "sonnet|1|2343145630.jpg#0r4e": {
+    "model": "sonnet",
+    "run": 1,
+    "id": "2343145630.jpg#0r4e",
+    "chosen": "S4",
+    "reason": "A is minimal and complete, whereas B redundantly includes both [\"guitar\", \"instrument\"] and [\"play guitar\", \"play instrument\"]."
+  },
+  "sonnet|1|2671880562.jpg#3r1e": {
+    "model": "sonnet",
+    "run": 1,
+    "id": "2671880562.jpg#3r1e",
+    "chosen": "S4",
+    "reason": "B provides the required lexical entailment [\"break-dance\", \"move\"] to bridge \"break-dancing\" to \"moving around\", while A is empty."
+  },
+  "sonnet|1|2714703706.jpg#0r1e": {
+    "model": "sonnet",
+    "run": 1,
+    "id": "2714703706.jpg#0r1e",
+    "chosen": "S4",
+    "reason": "A includes the necessary lexical bridge [\"have hold\", \"grab\"] between \"has a hold of\" and \"grabbed\", whereas B omits it."
+  },
+  "sonnet|1|2709648336.jpg#0r1e": {
+    "model": "sonnet",
+    "run": 1,
+    "id": "2709648336.jpg#0r1e",
+    "chosen": "S4",
+    "reason": "B avoids the semantically unsound relation [\"mouth\", \"teeth\"] present in A, since a mouth is not a hyponym of teeth."
+  },
+  "sonnet|1|2723024306.jpg#3r1e": {
+    "model": "sonnet",
+    "run": 1,
+    "id": "2723024306.jpg#3r1e",
+    "chosen": "S4",
+    "reason": "A includes both required bridges [\"build\", \"work\"] and [\"man\", \"adult\"], whereas B omits the mapping from \"builds\" to \"working\"."
+  },
+  "sonnet|1|3181701312.jpg#2r1e": {
+    "model": "sonnet",
+    "run": 1,
+    "id": "3181701312.jpg#2r1e",
+    "chosen": "S4",
+    "reason": "B includes both [\"man\", \"someone\"] and [\"take nap\", \"asleep\"], whereas A misses the essential bridge from \"takes a nap\" to \"asleep\"."
+  },
+  "sonnet|1|3232994074.jpg#4r1e": {
+    "model": "sonnet",
+    "run": 1,
+    "id": "3232994074.jpg#4r1e",
+    "chosen": "S4",
+    "reason": "A includes [\"puzzle\", \"activity\"] to connect \"working on a puzzle\" to \"engaged in an activity\", which B omits."
+  },
+  "sonnet|1|3816820298.jpg#0r1e": {
+    "model": "sonnet",
+    "run": 1,
+    "id": "3816820298.jpg#0r1e",
+    "chosen": "S1",
+    "reason": "A provides the needed lexical relation [\"try to lasso\", \"rodeo event\"] to bridge P to H, whereas B is empty."
+  },
+  "sonnet|1|418207489.jpg#3r1n": {
+    "model": "sonnet",
+    "run": 1,
+    "id": "418207489.jpg#3r1n",
+    "chosen": "S4",
+    "reason": "A's empty set is preferred because B's [\"hardware warehouse store\", \"hardware store\"] is trivial modifier-dropping."
+  },
+  "sonnet|1|4697314878.jpg#1r1e": {
+    "model": "sonnet",
+    "run": 1,
+    "id": "4697314878.jpg#1r1e",
+    "chosen": "S4",
+    "reason": "B provides a clean and valid relation [\"walk away\", \"leave\"], whereas A contains a malformed comma-mangled phrase."
+  },
+  "sonnet|1|4729191874.jpg#0r1e": {
+    "model": "sonnet",
+    "run": 1,
+    "id": "4729191874.jpg#0r1e",
+    "chosen": "S4",
+    "reason": "A captures the necessary lexical bridge [\"cross\", \"walk\"] from \"cross the street\" to \"walking in the street\", while B is empty."
+  },
+  "sonnet|1|4909669888.jpg#2r1e": {
+    "model": "sonnet",
+    "run": 1,
+    "id": "4909669888.jpg#2r1e",
+    "chosen": "S4",
+    "reason": "B includes the necessary lexical entailment [\"cellphone\", \"phone\"] to bridge P to H, whereas A leaves it unbridged."
+  },
+  "sonnet|1|5770115416.jpg#3r1e": {
+    "model": "sonnet",
+    "run": 1,
+    "id": "5770115416.jpg#3r1e",
+    "chosen": "S4",
+    "reason": "A captures both required lexical mappings including [\"paint picture\", \"create art\"], while B omits the verb-object bridge."
+  },
+  "sonnet|1|5728602543.jpg#4r1e": {
+    "model": "sonnet",
+    "run": 1,
+    "id": "5728602543.jpg#4r1e",
+    "chosen": "S4",
+    "reason": "B provides the needed relation [\"look\", \"watch\"] to connect \"looking at\" to \"watching\", whereas A has an empty relation set."
+  },
+  "sonnet|1|7123721879.jpg#0r1e": {
+    "model": "sonnet",
+    "run": 1,
+    "id": "7123721879.jpg#0r1e",
+    "chosen": "S1",
+    "reason": "B is more complete because it includes [\"next to\", \"near\"] to bridge \"next to a body of water\" to \"near water\", which A omits."
+  },
+  "sonnet|1|8624": {
+    "model": "sonnet",
+    "run": 1,
+    "id": "8624",
+    "chosen": "S4",
+    "reason": "B includes [\"against\", \"near\"], which is strictly needed to bridge \"sitting against a wall\" to \"sitting near a wall\", while A omits it."
+  },
+  "sonnet|1|941641803.jpg#3r1e": {
+    "model": "sonnet",
+    "run": 1,
+    "id": "941641803.jpg#3r1e",
+    "chosen": "S1",
+    "reason": "B includes [\"grass\", \"outside\"] to explain how \"in the grass\" entails \"outside\", whereas A leaves that bridge missing."
+  },
+  "sonnet|1|973353650.jpg#3r1e": {
+    "model": "sonnet",
+    "run": 1,
+    "id": "973353650.jpg#3r1e",
+    "chosen": "S4",
+    "reason": "B is minimal and complete, whereas A redundantly includes both [\"dilapidated\", \"old\"] and [\"dilapidated building\", \"old building\"]."
+  },
+  "sonnet|1|985982384.jpg#3r1e": {
+    "model": "sonnet",
+    "run": 1,
+    "id": "985982384.jpg#3r1e",
+    "chosen": "S4",
+    "reason": "A includes the essential relation [\"swimsuit\", \"beach clothes\"] to bridge \"swimsuits\" to \"clothes for the beach\", which B omits."
+  },
+  "sonnet|2|1792": {
+    "model": "sonnet",
+    "run": 2,
+    "id": "1792",
+    "chosen": "S4",
+    "reason": "B provides [\"walk\", \"move\"] to bridge \"walking\" to \"moving around\", whereas A incorrectly uses an empty set."
+  },
+  "sonnet|2|2275372714.jpg#3r1e": {
+    "model": "sonnet",
+    "run": 2,
+    "id": "2275372714.jpg#3r1e",
+    "chosen": "S4",
+    "reason": "A includes [\"launch\", \"fly\"] to connect \"launched into the air\" with \"flying\", while B leaves it unbridged."
+  },
+  "sonnet|2|2343145630.jpg#0r4e": {
+    "model": "sonnet",
+    "run": 2,
+    "id": "2343145630.jpg#0r4e",
+    "chosen": "S4",
+    "reason": "B avoids A's spurious [\"guitar\", \"instrument\"] relation, since the singer plays guitar while \"another person playing an instrument\" in H refers to the bassist."
+  },
+  "sonnet|2|2671880562.jpg#3r1e": {
+    "model": "sonnet",
+    "run": 2,
+    "id": "2671880562.jpg#3r1e",
+    "chosen": "S4",
+    "reason": "A includes the required relation [\"break-dance\", \"move\"] to bridge \"break-dancing\" to \"moving around\", whereas B omits it."
+  },
+  "sonnet|2|2714703706.jpg#0r1e": {
+    "model": "sonnet",
+    "run": 2,
+    "id": "2714703706.jpg#0r1e",
+    "chosen": "S4",
+    "reason": "B includes [\"have hold\", \"grab\"] to bridge \"has a hold of\" to \"grabbed\", whereas A leaves the predicate change unbridged."
+  },
+  "sonnet|2|2723024306.jpg#3r1e": {
+    "model": "sonnet",
+    "run": 2,
+    "id": "2723024306.jpg#3r1e",
+    "chosen": "S4",
+    "reason": "A includes both [\"build\", \"work\"] and [\"man\", \"adult\"] needed to bridge P to H, while B omits [\"build\", \"work\"]."
+  },
+  "sonnet|2|3181701312.jpg#2r1e": {
+    "model": "sonnet",
+    "run": 2,
+    "id": "3181701312.jpg#2r1e",
+    "chosen": "S4",
+    "reason": "B is better because it includes the necessary bridge [\"take nap\", \"asleep\"] alongside [\"man\", \"someone\"], whereas A omits how taking a nap entails being asleep."
+  },
+  "sonnet|2|3232994074.jpg#4r1e": {
+    "model": "sonnet",
+    "run": 2,
+    "id": "3232994074.jpg#4r1e",
+    "chosen": "S4",
+    "reason": "A is better because it bridges \"working\" to \"engaged\" via [\"work\", \"engage\"] in addition to [\"child\", \"kid\"] and [\"man\", \"adult\"], whereas B leaves the predicate change unbridged."
+  },
+  "sonnet|2|418207489.jpg#3r1n": {
+    "model": "sonnet",
+    "run": 2,
+    "id": "418207489.jpg#3r1n",
+    "chosen": "S4",
+    "reason": "B is better because [\"hardware warehouse store\", \"hardware store\"] in A is trivial modifier-dropping, making the minimal empty set [] preferable."
+  },
+  "sonnet|2|4697314878.jpg#1r1e": {
+    "model": "sonnet",
+    "run": 2,
+    "id": "4697314878.jpg#1r1e",
+    "chosen": "S4",
+    "reason": "A is better because [\"walk away\", \"leave\"] is a clean, valid lexical entailment, whereas B contains a malformed split string [\"bright yellow\", \"red and blue, brightly colored\"]."
+  },
+  "sonnet|2|4729191874.jpg#0r1e": {
+    "model": "sonnet",
+    "run": 2,
+    "id": "4729191874.jpg#0r1e",
+    "chosen": "S4",
+    "reason": "B is better because [\"cross\", \"walk\"] is needed to bridge crossing the street to walking in the street, whereas A leaves the explanation empty."
+  },
+  "sonnet|2|5728602543.jpg#4r1e": {
+    "model": "sonnet",
+    "run": 2,
+    "id": "5728602543.jpg#4r1e",
+    "chosen": "S4",
+    "reason": "A is better because [\"look\", \"watch\"] bridges \"looking at\" to \"watching\", whereas B omits this required predicate relation."
+  },
+  "sonnet|2|5770115416.jpg#3r1e": {
+    "model": "sonnet",
+    "run": 2,
+    "id": "5770115416.jpg#3r1e",
+    "chosen": "S4",
+    "reason": "B is better because it includes both [\"elderly\", \"old\"] and [\"paint picture\", \"create art\"], whereas A omits the relation bridging painting a picture to creating art."
+  },
+  "sonnet|2|6336028231.jpg#0r1e": {
+    "model": "sonnet",
+    "run": 2,
+    "id": "6336028231.jpg#0r1e",
+    "chosen": "S4",
+    "reason": "A is better because it includes [\"skydive\", \"jump\"] to bridge skydiving to jumping from a plane, whereas B omits it."
+  },
+  "sonnet|2|8624": {
+    "model": "sonnet",
+    "run": 2,
+    "id": "8624",
+    "chosen": "S4",
+    "reason": "B is better because [\"against\", \"near\"] captures the required spatial lexical entailment between P and H, whereas A is empty."
+  },
+  "sonnet|2|941641803.jpg#3r1e": {
+    "model": "sonnet",
+    "run": 2,
+    "id": "941641803.jpg#3r1e",
+    "chosen": "S1",
+    "reason": "B is better because it bridges both \"toddler\" to \"small child\" and \"grass\" to \"outside\", whereas A omits the location bridge."
+  },
+  "sonnet|2|973353650.jpg#3r1e": {
+    "model": "sonnet",
+    "run": 2,
+    "id": "973353650.jpg#3r1e",
+    "chosen": "S4",
+    "reason": "B is better because it includes the minimal necessary relations [\"dilapidated\", \"old\"] and [\"elder\", \"old\"], while A adds the redundant phrase pair [\"dilapidated building\", \"old building\"]."
+  },
+  "sonnet|2|985982384.jpg#3r1e": {
+    "model": "sonnet",
+    "run": 2,
+    "id": "985982384.jpg#3r1e",
+    "chosen": "S4",
+    "reason": "A is better because [\"swimsuit\", \"beach clothes\"] cleanly bridges \"swimsuits\" to \"clothes for the beach\", whereas B is empty."
+  },
+  "sonnet|3|1792": {
+    "model": "sonnet",
+    "run": 3,
+    "id": "1792",
+    "chosen": "S4",
+    "reason": "B is better because [\"walk\", \"move\"] is needed to bridge \"walking\" to \"moving around\", whereas A is empty."
+  },
+  "sonnet|3|2275372714.jpg#3r1e": {
+    "model": "sonnet",
+    "run": 3,
+    "id": "2275372714.jpg#3r1e",
+    "chosen": "S4",
+    "reason": "A is better because [\"launch\", \"fly\"] bridges \"launched into the air\" to \"flying\", whereas B omits this predicate bridge."
+  },
+  "sonnet|3|23012662.jpg#4r1e": {
+    "model": "sonnet",
+    "run": 3,
+    "id": "23012662.jpg#4r1e",
+    "chosen": "S4",
+    "reason": "B includes the required lexical bridge [\"view\", \"look\"] that A omits with an empty set, even though B also includes an unnecessary [\"pause\", \"stand\"]."
+  },
+  "sonnet|3|2343145630.jpg#0r4e": {
+    "model": "sonnet",
+    "run": 3,
+    "id": "2343145630.jpg#0r4e",
+    "chosen": "S4",
+    "reason": "A provides the minimal and clean relations [\"bassist\", \"person playing instrument\"] and [\"spiked\", \"pointy\"], whereas B includes redundant relations and an unnecessary [\"play guitar\", \"play instrument\"]."
+  },
+  "sonnet|3|2671880562.jpg#3r1e": {
+    "model": "sonnet",
+    "run": 3,
+    "id": "2671880562.jpg#3r1e",
+    "chosen": "S4",
+    "reason": "B provides the sound and necessary relation [\"break-dance\", \"move\"] to bridge \"break-dancing\" to \"moving around\", whereas A is incomplete with an empty set."
+  },
+  "sonnet|3|2709648336.jpg#0r1e": {
+    "model": "sonnet",
+    "run": 3,
+    "id": "2709648336.jpg#0r1e",
+    "chosen": "S4",
+    "reason": "A includes the necessary and valid relation [\"jump\", \"move vertically\"] to bridge \"jumps\" to \"moving vertically\", which B omits."
+  },
+  "sonnet|3|2714703706.jpg#0r1e": {
+    "model": "sonnet",
+    "run": 3,
+    "id": "2714703706.jpg#0r1e",
+    "chosen": "S4",
+    "reason": "B supplies [\"hold\", \"grab\"] to bridge \"has a hold of\" to \"grabbed\", whereas A leaves the predicate change unexplained with an empty set."
+  },
+  "sonnet|3|2723024306.jpg#3r1e": {
+    "model": "sonnet",
+    "run": 3,
+    "id": "2723024306.jpg#3r1e",
+    "chosen": "S4",
+    "reason": "A includes both [\"man\", \"adult\"] and the needed [\"build\", \"work\"] to bridge \"builds\" to \"working\", whereas B omits [\"build\", \"work\"]."
+  },
+  "sonnet|3|3181701312.jpg#2r1e": {
+    "model": "sonnet",
+    "run": 3,
+    "id": "3181701312.jpg#2r1e",
+    "chosen": "S4",
+    "reason": "B includes both [\"man\", \"someone\"] and the cleanly lemmatized [\"take nap\", \"asleep\"] needed to bridge \"takes a nap\" to \"is asleep\", while A omits the latter."
+  },
+  "sonnet|3|3232994074.jpg#4r1e": {
+    "model": "sonnet",
+    "run": 3,
+    "id": "3232994074.jpg#4r1e",
+    "chosen": "S4",
+    "reason": "A includes all required relations including [\"puzzle\", \"activity\"] to bridge \"puzzle\" to \"activity\", whereas B omits it."
+  },
+  "sonnet|3|4729191874.jpg#0r1e": {
+    "model": "sonnet",
+    "run": 3,
+    "id": "4729191874.jpg#0r1e",
+    "chosen": "S4",
+    "reason": "B provides [\"cross\", \"walk\"] to bridge \"cross the street\" to \"walking in the street\", whereas A is incomplete with an empty set."
+  },
+  "sonnet|3|4697314878.jpg#1r1e": {
+    "model": "sonnet",
+    "run": 3,
+    "id": "4697314878.jpg#1r1e",
+    "chosen": "S4",
+    "reason": "A cleanly provides the needed [\"walk away\", \"leave\"], whereas B omits it and produces a malformed relation [\"bright yellow\", \"red and blue, brightly colored\"]."
+  },
+  "sonnet|3|4909669888.jpg#2r1e": {
+    "model": "sonnet",
+    "run": 3,
+    "id": "4909669888.jpg#2r1e",
+    "chosen": "S4",
+    "reason": "B includes the valid and necessary hypernym [\"cellphone\", \"phone\"], whereas A is incomplete with an empty set."
+  },
+  "sonnet|3|5728602543.jpg#4r1e": {
+    "model": "sonnet",
+    "run": 3,
+    "id": "5728602543.jpg#4r1e",
+    "chosen": "S4",
+    "reason": "A provides [\"look\", \"watch\"] to bridge \"looking at\" to \"watching\", whereas B omits it with an empty set."
+  },
+  "sonnet|3|5770115416.jpg#3r1e": {
+    "model": "sonnet",
+    "run": 3,
+    "id": "5770115416.jpg#3r1e",
+    "chosen": "S4",
+    "reason": "B includes both [\"elderly\", \"old\"] and the cleanly lemmatized [\"paint picture\", \"create art\"], whereas A omits the latter."
+  },
+  "sonnet|3|7123721879.jpg#0r1e": {
+    "model": "sonnet",
+    "run": 3,
+    "id": "7123721879.jpg#0r1e",
+    "chosen": "S1",
+    "reason": "B captures both [\"runner\", \"jogger\"] and the needed spatial relation [\"next to\", \"near\"], whereas A omits [\"next to\", \"near\"]."
+  },
+  "sonnet|3|7671653534.jpg#2r1e": {
+    "model": "sonnet",
+    "run": 3,
+    "id": "7671653534.jpg#2r1e",
+    "chosen": "S4",
+    "reason": "A includes the semantically unsound relation [\"ride\", \"ride bike\"] (riding in general does not entail riding a bike), whereas B keeps only the valid and sufficient relation [\"bicyclist\", \"bike rider\"]."
+  },
+  "sonnet|3|8624": {
+    "model": "sonnet",
+    "run": 3,
+    "id": "8624",
+    "chosen": "S4",
+    "reason": "A provides the necessary spatial lexical relation [\"against\", \"near\"] to bridge P to H, whereas B wrongly leaves the explanation empty."
+  },
+  "sonnet|3|941641803.jpg#3r1e": {
+    "model": "sonnet",
+    "run": 3,
+    "id": "941641803.jpg#3r1e",
+    "chosen": "S1",
+    "reason": "A includes both required lexical bridges ([\"grass\", \"outside\"] and [\"toddler\", \"small child\"]), whereas B misses [\"grass\", \"outside\"]."
+  },
+  "sonnet|3|973353650.jpg#3r1e": {
+    "model": "sonnet",
+    "run": 3,
+    "id": "973353650.jpg#3r1e",
+    "chosen": "S4",
+    "reason": "A is minimal and complete, whereas B adds the redundant (and overly broad) relation [\"dilapidated\", \"old\"] alongside [\"dilapidated building\", \"old building\"]."
+  },
+  "sonnet|3|985982384.jpg#3r1e": {
+    "model": "sonnet",
+    "run": 3,
+    "id": "985982384.jpg#3r1e",
+    "chosen": "S4",
+    "reason": "B captures the necessary lexical entailment [\"swimsuit\", \"beach clothing\"] bridging \"swimsuits\" to \"clothes for the beach\", whereas A wrongly omits all relations."
+  },
+  "haiku|1|23012662.jpg#4r1e": {
+    "model": "haiku",
+    "run": 1,
+    "id": "23012662.jpg#4r1e",
+    "chosen": "S4",
+    "reason": "H does not follow purely syntactically from P because \"view\" must be lexically bridged to \"looking at\", so A's [\"view\", \"watch\"] is preferable to B's empty relation set."
+  },
+  "haiku|1|2671880562.jpg#3r1e": {
+    "model": "haiku",
+    "run": 1,
+    "id": "2671880562.jpg#3r1e",
+    "chosen": "S4",
+    "reason": "B provides the required lexical relation [\"break-dance\", \"move\"] to bridge \"break-dancing\" to \"moving around\", whereas A is empty."
+  },
+  "haiku|1|4586078680.jpg#1r1e": {
+    "model": "haiku",
+    "run": 1,
+    "id": "4586078680.jpg#1r1e",
+    "chosen": "S4",
+    "reason": "A captures the needed lexical bridge [\"weave\", \"work\"] between \"weaving\" and \"working\", whereas B wrongly leaves the relation set empty."
+  },
+  "haiku|2|1792": {
+    "model": "haiku",
+    "run": 2,
+    "id": "1792",
+    "chosen": "S4",
+    "reason": "B supplies the necessary lexical entailment [\"walk\", \"move\"] to bridge \"walking\" to \"moving around\", whereas A is empty."
+  },
+  "haiku|2|2671880562.jpg#3r1e": {
+    "model": "haiku",
+    "run": 2,
+    "id": "2671880562.jpg#3r1e",
+    "chosen": "S4",
+    "reason": "A supplies the required lexical relation [\"break dance\", \"move\"] to bridge \"break-dancing\" to \"moving around\", whereas B is empty."
+  },
+  "haiku|3|1792": {
+    "model": "haiku",
+    "run": 3,
+    "id": "1792",
+    "chosen": "S4",
+    "reason": "B supplies the necessary lexical entailment [\"walk\", \"move\"] to bridge \"walking\" to \"moving around\", whereas A is empty."
+  },
+  "haiku|3|23012662.jpg#4r1e": {
+    "model": "haiku",
+    "run": 3,
+    "id": "23012662.jpg#4r1e",
+    "chosen": "S4",
+    "reason": "A provides the exact lexical relation [\"view\", \"look\"] needed to bridge \"view\" to \"looking at\", whereas B is empty."
+  },
+  "haiku|3|2671880562.jpg#3r1e": {
+    "model": "haiku",
+    "run": 3,
+    "id": "2671880562.jpg#3r1e",
+    "chosen": "S4",
+    "reason": "B provides the required lexical relation [\"break-dance\", \"move\"] to bridge \"break-dancing\" to \"moving around\", whereas A is empty."
+  },
+  "haiku|3|4570069538.jpg#4r1e": {
+    "model": "haiku",
+    "run": 3,
+    "id": "4570069538.jpg#4r1e",
+    "chosen": "S4",
+    "reason": "A includes all three required lexical relations (including [\"crowd\", \"group\"]), whereas B omits the bridge from \"crowd\" to \"group\"."
+  },
+  "haiku|3|4586078680.jpg#1r1e": {
+    "model": "haiku",
+    "run": 3,
+    "id": "4586078680.jpg#1r1e",
+    "chosen": "S4",
+    "reason": "B provides the necessary and valid lexical bridge [\"weave\", \"work\"] connecting \"weaving\" to \"working with\", whereas A omits it."
+  },
+  "haiku|3|5728602543.jpg#4r1e": {
+    "model": "haiku",
+    "run": 3,
+    "id": "5728602543.jpg#4r1e",
+    "chosen": "S4",
+    "reason": "A provides the required lexical relation [\"look\", \"watch\"] bridging \"looking at\" to \"watching\", whereas B leaves the relation set empty."
+  },
+  "haiku|4|1792": {
+    "model": "haiku",
+    "run": 4,
+    "id": "1792",
+    "chosen": "S4",
+    "reason": "B includes the valid and necessary relation [\"walk\", \"move\"] to bridge \"walking\" to \"moving around\", while A omits it."
+  },
+  "haiku|4|23012662.jpg#4r1e": {
+    "model": "haiku",
+    "run": 4,
+    "id": "23012662.jpg#4r1e",
+    "chosen": "S4",
+    "reason": "A includes the valid lexical bridge [\"view\", \"look\"] connecting \"view\" to \"looking at\", whereas B omits it."
+  },
+  "haiku|4|2671880562.jpg#3r1e": {
+    "model": "haiku",
+    "run": 4,
+    "id": "2671880562.jpg#3r1e",
+    "chosen": "S4",
+    "reason": "B supplies the valid and necessary lexical relation [\"break-dance\", \"move\"] bridging \"break-dancing\" to \"moving around\", whereas A is empty."
+  },
+  "haiku|4|3072611047.jpg#1r1e": {
+    "model": "haiku",
+    "run": 4,
+    "id": "3072611047.jpg#1r1e",
+    "chosen": "S4",
+    "reason": "A is more complete because it includes both [\"child\", \"human\"] and [\"dive\", \"enter\"], whereas B misses the bridge from \"diving\" to \"enter\"."
+  },
+  "haiku|4|4570069538.jpg#4r1e": {
+    "model": "haiku",
+    "run": 4,
+    "id": "4570069538.jpg#4r1e",
+    "chosen": "S4",
+    "reason": "B is complete by capturing [\"crowd\", \"group\"] in addition to [\"gather\", \"assemble\"] and [\"mcdonald's\", \"fast food restaurant\"], whereas A omits the bridge from \"crowd\" to \"group\"."
+  },
+  "haiku|4|4586078680.jpg#1r1e": {
+    "model": "haiku",
+    "run": 4,
+    "id": "4586078680.jpg#1r1e",
+    "chosen": "S4",
+    "reason": "A provides the necessary and valid lexical bridge [\"weave\", \"work\"] connecting \"weaving\" to \"working with\", whereas B omits it."
+  },
+  "haiku|4|8624": {
+    "model": "haiku",
+    "run": 4,
+    "id": "8624",
+    "chosen": "S4",
+    "reason": "B includes the valid lexical relation [\"against\", \"near\"] needed to bridge \"against a wall\" to \"near a wall\", whereas A omits it."
+  },
+  "haiku|5|1792": {
+    "model": "haiku",
+    "run": 5,
+    "id": "1792",
+    "chosen": "S4",
+    "reason": "A includes the valid and necessary relation [\"walk\", \"move\"] to bridge \"walking\" to \"moving around\", while B omits it."
+  },
+  "haiku|5|2671880562.jpg#3r1e": {
+    "model": "haiku",
+    "run": 5,
+    "id": "2671880562.jpg#3r1e",
+    "chosen": "S4",
+    "reason": "B supplies the valid and necessary lexical relation [\"break-dance\", \"move\"] bridging \"break-dancing\" to \"moving around\", whereas A is empty."
+  },
+  "haiku|5|3983185073.jpg#4r1e": {
+    "model": "haiku",
+    "run": 5,
+    "id": "3983185073.jpg#4r1e",
+    "chosen": "S4",
+    "reason": "A is complete by including both [\"antique car\", \"old car\"] and [\"observe\", \"look\"], whereas B misses the bridge from \"observes\" to \"looks at\"."
+  },
+  "haiku|5|4570069538.jpg#4r1e": {
+    "model": "haiku",
+    "run": 5,
+    "id": "4570069538.jpg#4r1e",
+    "chosen": "S4",
+    "reason": "B is complete by capturing [\"crowd\", \"group\"] alongside [\"gather\", \"assemble\"] and [\"mcdonald's\", \"fast food restaurant\"], whereas A omits the bridge from \"crowd\" to \"group\"."
+  },
+  "haiku|5|4586078680.jpg#1r1e": {
+    "model": "haiku",
+    "run": 5,
+    "id": "4586078680.jpg#1r1e",
+    "chosen": "S4",
+    "reason": "A provides the necessary and valid lexical bridge [\"weave\", \"work\"] connecting \"weaving\" to \"working with\", whereas B omits it."
+  }
+}

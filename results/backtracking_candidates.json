@@ -1,0 +1,1821 @@
+[
+  {
+    "model": "sonnet",
+    "run": 1,
+    "id": "1792",
+    "premise": "A lion is slowly walking",
+    "hypothesis": "A lion is slowly moving around",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "walk",
+        "move"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "id": "2275372714.jpg#3r1e",
+    "premise": "The kids watched as the soda bottle launched into the air.",
+    "hypothesis": "There is a soda bottle flying.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "launch",
+        "fly"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "id": "23012662.jpg#4r1e",
+    "premise": "Blond tennis player pauses to view the crowd.",
+    "hypothesis": "A tennis player is looking at the crowd.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "pause to view",
+        "look"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "id": "2343145630.jpg#0r4e",
+    "premise": "A black singer with short, spiked hair plays guitar and sings, while a bassist plays behind him.",
+    "hypothesis": "A person with pointy hair is singing while another person playing an instrument is in back of him.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "bassist",
+        "person"
+      ],
+      [
+        "guitar",
+        "instrument"
+      ],
+      [
+        "play guitar",
+        "play instrument"
+      ],
+      [
+        "spiked hair",
+        "pointy hair"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "bassist",
+        "person"
+      ],
+      [
+        "play guitar",
+        "play instrument"
+      ],
+      [
+        "spiked hair",
+        "pointy hair"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "id": "2671880562.jpg#3r1e",
+    "premise": "A man in a staff shirt break-dancing.",
+    "hypothesis": "A man is moving around.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "break-dance",
+        "move"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "id": "2714703706.jpg#0r1e",
+    "premise": "The brown dog has a hold of the other dogs cheek with its teeth.",
+    "hypothesis": "The dog grabbed the other dog with his teeth.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "have hold",
+        "grab"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "id": "2709648336.jpg#0r1e",
+    "premise": "A large brown and black dog jumps in the air holding a white Frisbee in its mouth.",
+    "hypothesis": "An animal moving vertically and gripping a toy with its teeth.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "dog",
+        "animal"
+      ],
+      [
+        "frisbee",
+        "toy"
+      ],
+      [
+        "hold",
+        "grip"
+      ],
+      [
+        "jump",
+        "move vertically"
+      ],
+      [
+        "mouth",
+        "teeth"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "dog",
+        "animal"
+      ],
+      [
+        "frisbee",
+        "toy"
+      ],
+      [
+        "hold",
+        "grip"
+      ],
+      [
+        "jump",
+        "move vertically"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "id": "2723024306.jpg#3r1e",
+    "premise": "Man builds detailed sand castle on the beach.",
+    "hypothesis": "An adult is working with sand.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "man",
+        "adult"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "build",
+        "work"
+      ],
+      [
+        "man",
+        "adult"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "id": "3181701312.jpg#2r1e",
+    "premise": "A man takes a nap on the sidewalk in a busy city.",
+    "hypothesis": "Someone is asleep on a sidewalk.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "man",
+        "someone"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "man",
+        "someone"
+      ],
+      [
+        "take nap",
+        "asleep"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "id": "3232994074.jpg#4r1e",
+    "premise": "A man and child working on a puzzle.",
+    "hypothesis": "An adult and a kid are engaged in an activity.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "child",
+        "kid"
+      ],
+      [
+        "man",
+        "adult"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "child",
+        "kid"
+      ],
+      [
+        "man",
+        "adult"
+      ],
+      [
+        "puzzle",
+        "activity"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "id": "3816820298.jpg#0r1e",
+    "premise": "A man on horseback in a rodeo arena is trying to lasso a black calf.",
+    "hypothesis": "A man is on a horse doing rodeo events.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "try to lasso",
+        "rodeo event"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": []
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "id": "418207489.jpg#3r1n",
+    "premise": "A man and a woman are shopping at a large hardware warehouse store.",
+    "hypothesis": "A man and woman are in a hardware store.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "hardware warehouse store",
+        "hardware store"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": []
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "id": "4697314878.jpg#1r1e",
+    "premise": "A man walks away from a bright yellow, red and blue bounce house.",
+    "hypothesis": "A man leaves a brightly colored bounce house.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "bright yellow",
+        "red and blue bounce house, brightly colored bounce house"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "walk away",
+        "leave"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "id": "4729191874.jpg#0r1e",
+    "premise": "A woman in a brown shirt and a man in a hat cross the street.",
+    "hypothesis": "A man and woman are walking in the street.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "cross",
+        "walk"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "id": "4909669888.jpg#2r1e",
+    "premise": "A Black woman on the street is talking on her cellphone.",
+    "hypothesis": "A black woman is on her phone.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "cellphone",
+        "phone"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "id": "5770115416.jpg#3r1e",
+    "premise": "Elderly man painting a picture with a small paintbrush.",
+    "hypothesis": "An old man is creating art.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "elderly",
+        "old"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "elderly",
+        "old"
+      ],
+      [
+        "paint picture",
+        "create art"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "id": "5728602543.jpg#4r1e",
+    "premise": "Two young girls looking at Barbie dolls.",
+    "hypothesis": "Two girls are watching dolls.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "look",
+        "watch"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "id": "7123721879.jpg#0r1e",
+    "premise": "A single runner, clothed in appropriate attire, jogging on a sidewalk next to a body of water, with buildings in the backdrop on the other side of the water.",
+    "hypothesis": "A jogger, dressed for jogging, jogs on a sidewalk near water.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "clothed",
+        "dressed"
+      ],
+      [
+        "next to",
+        "near"
+      ],
+      [
+        "runner",
+        "jogger"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "clothed",
+        "dressed"
+      ],
+      [
+        "runner",
+        "jogger"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "id": "8624",
+    "premise": "People are sitting against a wall",
+    "hypothesis": "People are sitting near a wall",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "against",
+        "near"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "id": "941641803.jpg#3r1e",
+    "premise": "A man toy field hockey with a toddler in the grass.",
+    "hypothesis": "A man playing field hockey with a small child outside.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "grass",
+        "outside"
+      ],
+      [
+        "toddler",
+        "small child"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "toddler",
+        "small child"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "id": "973353650.jpg#3r1e",
+    "premise": "An elder bearded man having a rest in a dilapidated building.",
+    "hypothesis": "An old bearded man is in an old building.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "dilapidated",
+        "old"
+      ],
+      [
+        "dilapidated building",
+        "old building"
+      ],
+      [
+        "elder",
+        "old"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "dilapidated building",
+        "old building"
+      ],
+      [
+        "elder",
+        "old"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 1,
+    "id": "985982384.jpg#3r1e",
+    "premise": "Men and women in swimsuits hangout on rocks above water.",
+    "hypothesis": "The men and women are dressed in clothes for the beach.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "swimsuit",
+        "beach clothes"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 2,
+    "id": "1792",
+    "premise": "A lion is slowly walking",
+    "hypothesis": "A lion is slowly moving around",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "walk",
+        "move"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 2,
+    "id": "2275372714.jpg#3r1e",
+    "premise": "The kids watched as the soda bottle launched into the air.",
+    "hypothesis": "There is a soda bottle flying.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "launch",
+        "fly"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 2,
+    "id": "2343145630.jpg#0r4e",
+    "premise": "A black singer with short, spiked hair plays guitar and sings, while a bassist plays behind him.",
+    "hypothesis": "A person with pointy hair is singing while another person playing an instrument is in back of him.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "bassist",
+        "person"
+      ],
+      [
+        "guitar",
+        "instrument"
+      ],
+      [
+        "spiked hair",
+        "pointy hair"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "bassist",
+        "person"
+      ],
+      [
+        "spiked hair",
+        "pointy hair"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 2,
+    "id": "2671880562.jpg#3r1e",
+    "premise": "A man in a staff shirt break-dancing.",
+    "hypothesis": "A man is moving around.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "break-dance",
+        "move"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 2,
+    "id": "2714703706.jpg#0r1e",
+    "premise": "The brown dog has a hold of the other dogs cheek with its teeth.",
+    "hypothesis": "The dog grabbed the other dog with his teeth.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "have hold",
+        "grab"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 2,
+    "id": "2723024306.jpg#3r1e",
+    "premise": "Man builds detailed sand castle on the beach.",
+    "hypothesis": "An adult is working with sand.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "man",
+        "adult"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "build",
+        "work"
+      ],
+      [
+        "man",
+        "adult"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 2,
+    "id": "3181701312.jpg#2r1e",
+    "premise": "A man takes a nap on the sidewalk in a busy city.",
+    "hypothesis": "Someone is asleep on a sidewalk.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "man",
+        "someone"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "man",
+        "someone"
+      ],
+      [
+        "take nap",
+        "asleep"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 2,
+    "id": "3232994074.jpg#4r1e",
+    "premise": "A man and child working on a puzzle.",
+    "hypothesis": "An adult and a kid are engaged in an activity.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "child",
+        "kid"
+      ],
+      [
+        "man",
+        "adult"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "child",
+        "kid"
+      ],
+      [
+        "man",
+        "adult"
+      ],
+      [
+        "work",
+        "engage"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 2,
+    "id": "418207489.jpg#3r1n",
+    "premise": "A man and a woman are shopping at a large hardware warehouse store.",
+    "hypothesis": "A man and woman are in a hardware store.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "hardware warehouse store",
+        "hardware store"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": []
+  },
+  {
+    "model": "sonnet",
+    "run": 2,
+    "id": "4697314878.jpg#1r1e",
+    "premise": "A man walks away from a bright yellow, red and blue bounce house.",
+    "hypothesis": "A man leaves a brightly colored bounce house.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "bright yellow",
+        "red and blue, brightly colored"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "walk away",
+        "leave"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 2,
+    "id": "4729191874.jpg#0r1e",
+    "premise": "A woman in a brown shirt and a man in a hat cross the street.",
+    "hypothesis": "A man and woman are walking in the street.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "cross",
+        "walk"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 2,
+    "id": "5728602543.jpg#4r1e",
+    "premise": "Two young girls looking at Barbie dolls.",
+    "hypothesis": "Two girls are watching dolls.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "look",
+        "watch"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 2,
+    "id": "5770115416.jpg#3r1e",
+    "premise": "Elderly man painting a picture with a small paintbrush.",
+    "hypothesis": "An old man is creating art.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "elderly",
+        "old"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "elderly",
+        "old"
+      ],
+      [
+        "paint picture",
+        "create art"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 2,
+    "id": "6336028231.jpg#0r1e",
+    "premise": "A skydiving instructor with a student strapped together while skydiving.",
+    "hypothesis": "People are jumping from a plane.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "skydiving instructor",
+        "person"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "skydive",
+        "jump"
+      ],
+      [
+        "skydiving instructor",
+        "person"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 2,
+    "id": "8624",
+    "premise": "People are sitting against a wall",
+    "hypothesis": "People are sitting near a wall",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "against",
+        "near"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 2,
+    "id": "941641803.jpg#3r1e",
+    "premise": "A man toy field hockey with a toddler in the grass.",
+    "hypothesis": "A man playing field hockey with a small child outside.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "grass",
+        "outside"
+      ],
+      [
+        "toddler",
+        "small child"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "toddler",
+        "small child"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 2,
+    "id": "973353650.jpg#3r1e",
+    "premise": "An elder bearded man having a rest in a dilapidated building.",
+    "hypothesis": "An old bearded man is in an old building.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "dilapidated",
+        "old"
+      ],
+      [
+        "dilapidated building",
+        "old building"
+      ],
+      [
+        "elder",
+        "old"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "dilapidated",
+        "old"
+      ],
+      [
+        "elder",
+        "old"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 2,
+    "id": "985982384.jpg#3r1e",
+    "premise": "Men and women in swimsuits hangout on rocks above water.",
+    "hypothesis": "The men and women are dressed in clothes for the beach.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "swimsuit",
+        "beach clothes"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 3,
+    "id": "1792",
+    "premise": "A lion is slowly walking",
+    "hypothesis": "A lion is slowly moving around",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "walk",
+        "move"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 3,
+    "id": "2275372714.jpg#3r1e",
+    "premise": "The kids watched as the soda bottle launched into the air.",
+    "hypothesis": "There is a soda bottle flying.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "launch",
+        "fly"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 3,
+    "id": "23012662.jpg#4r1e",
+    "premise": "Blond tennis player pauses to view the crowd.",
+    "hypothesis": "A tennis player is looking at the crowd.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "pause",
+        "stand"
+      ],
+      [
+        "view",
+        "look"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 3,
+    "id": "2343145630.jpg#0r4e",
+    "premise": "A black singer with short, spiked hair plays guitar and sings, while a bassist plays behind him.",
+    "hypothesis": "A person with pointy hair is singing while another person playing an instrument is in back of him.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "bassist",
+        "person"
+      ],
+      [
+        "bassist",
+        "person playing instrument"
+      ],
+      [
+        "play guitar",
+        "play instrument"
+      ],
+      [
+        "spiked",
+        "pointy"
+      ],
+      [
+        "spiked hair",
+        "pointy hair"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "bassist",
+        "person playing instrument"
+      ],
+      [
+        "spiked",
+        "pointy"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 3,
+    "id": "2671880562.jpg#3r1e",
+    "premise": "A man in a staff shirt break-dancing.",
+    "hypothesis": "A man is moving around.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "break-dance",
+        "move"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 3,
+    "id": "2709648336.jpg#0r1e",
+    "premise": "A large brown and black dog jumps in the air holding a white Frisbee in its mouth.",
+    "hypothesis": "An animal moving vertically and gripping a toy with its teeth.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "dog",
+        "animal"
+      ],
+      [
+        "frisbee",
+        "toy"
+      ],
+      [
+        "hold",
+        "grip"
+      ],
+      [
+        "mouth",
+        "teeth"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "dog",
+        "animal"
+      ],
+      [
+        "frisbee",
+        "toy"
+      ],
+      [
+        "hold",
+        "grip"
+      ],
+      [
+        "jump",
+        "move vertically"
+      ],
+      [
+        "mouth",
+        "teeth"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 3,
+    "id": "2714703706.jpg#0r1e",
+    "premise": "The brown dog has a hold of the other dogs cheek with its teeth.",
+    "hypothesis": "The dog grabbed the other dog with his teeth.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "hold",
+        "grab"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 3,
+    "id": "2723024306.jpg#3r1e",
+    "premise": "Man builds detailed sand castle on the beach.",
+    "hypothesis": "An adult is working with sand.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "man",
+        "adult"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "build",
+        "work"
+      ],
+      [
+        "man",
+        "adult"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 3,
+    "id": "3181701312.jpg#2r1e",
+    "premise": "A man takes a nap on the sidewalk in a busy city.",
+    "hypothesis": "Someone is asleep on a sidewalk.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "man",
+        "someone"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "man",
+        "someone"
+      ],
+      [
+        "take nap",
+        "asleep"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 3,
+    "id": "3232994074.jpg#4r1e",
+    "premise": "A man and child working on a puzzle.",
+    "hypothesis": "An adult and a kid are engaged in an activity.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "child",
+        "kid"
+      ],
+      [
+        "man",
+        "adult"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "child",
+        "kid"
+      ],
+      [
+        "man",
+        "adult"
+      ],
+      [
+        "puzzle",
+        "activity"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 3,
+    "id": "4729191874.jpg#0r1e",
+    "premise": "A woman in a brown shirt and a man in a hat cross the street.",
+    "hypothesis": "A man and woman are walking in the street.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "cross",
+        "walk"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 3,
+    "id": "4697314878.jpg#1r1e",
+    "premise": "A man walks away from a bright yellow, red and blue bounce house.",
+    "hypothesis": "A man leaves a brightly colored bounce house.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "bright yellow",
+        "red and blue, brightly colored"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "walk away",
+        "leave"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 3,
+    "id": "4909669888.jpg#2r1e",
+    "premise": "A Black woman on the street is talking on her cellphone.",
+    "hypothesis": "A black woman is on her phone.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "cellphone",
+        "phone"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 3,
+    "id": "5728602543.jpg#4r1e",
+    "premise": "Two young girls looking at Barbie dolls.",
+    "hypothesis": "Two girls are watching dolls.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "look",
+        "watch"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 3,
+    "id": "5770115416.jpg#3r1e",
+    "premise": "Elderly man painting a picture with a small paintbrush.",
+    "hypothesis": "An old man is creating art.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "elderly",
+        "old"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "elderly",
+        "old"
+      ],
+      [
+        "paint picture",
+        "create art"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 3,
+    "id": "7123721879.jpg#0r1e",
+    "premise": "A single runner, clothed in appropriate attire, jogging on a sidewalk next to a body of water, with buildings in the backdrop on the other side of the water.",
+    "hypothesis": "A jogger, dressed for jogging, jogs on a sidewalk near water.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "next to",
+        "near"
+      ],
+      [
+        "runner",
+        "jogger"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "runner",
+        "jogger"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 3,
+    "id": "7671653534.jpg#2r1e",
+    "premise": "Bicyclists are in the street as a crowd watches them ride by a banner that say \"London 2012\".",
+    "hypothesis": "There are bikes being ridden.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "bicyclist",
+        "bike rider"
+      ],
+      [
+        "ride",
+        "ride bike"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "bicyclist",
+        "bike rider"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 3,
+    "id": "8624",
+    "premise": "People are sitting against a wall",
+    "hypothesis": "People are sitting near a wall",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "against",
+        "near"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 3,
+    "id": "941641803.jpg#3r1e",
+    "premise": "A man toy field hockey with a toddler in the grass.",
+    "hypothesis": "A man playing field hockey with a small child outside.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "grass",
+        "outside"
+      ],
+      [
+        "toddler",
+        "small child"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "toddler",
+        "small child"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 3,
+    "id": "973353650.jpg#3r1e",
+    "premise": "An elder bearded man having a rest in a dilapidated building.",
+    "hypothesis": "An old bearded man is in an old building.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "dilapidated",
+        "old"
+      ],
+      [
+        "dilapidated building",
+        "old building"
+      ],
+      [
+        "elder",
+        "old"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "dilapidated building",
+        "old building"
+      ],
+      [
+        "elder",
+        "old"
+      ]
+    ]
+  },
+  {
+    "model": "sonnet",
+    "run": 3,
+    "id": "985982384.jpg#3r1e",
+    "premise": "Men and women in swimsuits hangout on rocks above water.",
+    "hypothesis": "The men and women are dressed in clothes for the beach.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "swimsuit",
+        "beach clothing"
+      ]
+    ]
+  },
+  {
+    "model": "haiku",
+    "run": 1,
+    "id": "23012662.jpg#4r1e",
+    "premise": "Blond tennis player pauses to view the crowd.",
+    "hypothesis": "A tennis player is looking at the crowd.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "view",
+        "watch"
+      ]
+    ]
+  },
+  {
+    "model": "haiku",
+    "run": 1,
+    "id": "2671880562.jpg#3r1e",
+    "premise": "A man in a staff shirt break-dancing.",
+    "hypothesis": "A man is moving around.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "break-dance",
+        "move"
+      ]
+    ]
+  },
+  {
+    "model": "haiku",
+    "run": 1,
+    "id": "4586078680.jpg#1r1e",
+    "premise": "A woman sitting outside weaving a long piece of red, white, and blue cloth.",
+    "hypothesis": "She is working with cloth",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "weave",
+        "work"
+      ]
+    ]
+  },
+  {
+    "model": "haiku",
+    "run": 2,
+    "id": "1792",
+    "premise": "A lion is slowly walking",
+    "hypothesis": "A lion is slowly moving around",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "walk",
+        "move"
+      ]
+    ]
+  },
+  {
+    "model": "haiku",
+    "run": 2,
+    "id": "2671880562.jpg#3r1e",
+    "premise": "A man in a staff shirt break-dancing.",
+    "hypothesis": "A man is moving around.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "break dance",
+        "move"
+      ]
+    ]
+  },
+  {
+    "model": "haiku",
+    "run": 3,
+    "id": "1792",
+    "premise": "A lion is slowly walking",
+    "hypothesis": "A lion is slowly moving around",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "walk",
+        "move"
+      ]
+    ]
+  },
+  {
+    "model": "haiku",
+    "run": 3,
+    "id": "23012662.jpg#4r1e",
+    "premise": "Blond tennis player pauses to view the crowd.",
+    "hypothesis": "A tennis player is looking at the crowd.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "view",
+        "look"
+      ]
+    ]
+  },
+  {
+    "model": "haiku",
+    "run": 3,
+    "id": "2671880562.jpg#3r1e",
+    "premise": "A man in a staff shirt break-dancing.",
+    "hypothesis": "A man is moving around.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "break-dance",
+        "move"
+      ]
+    ]
+  },
+  {
+    "model": "haiku",
+    "run": 3,
+    "id": "4570069538.jpg#4r1e",
+    "premise": "A large crowd gathered in front of McDonald's.",
+    "hypothesis": "A group of people assembled in front of a fast food restaurant.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "gather",
+        "assemble"
+      ],
+      [
+        "mcdonald's",
+        "fast food restaurant"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "crowd",
+        "group"
+      ],
+      [
+        "gather",
+        "assemble"
+      ],
+      [
+        "mcdonald's",
+        "fast food restaurant"
+      ]
+    ]
+  },
+  {
+    "model": "haiku",
+    "run": 3,
+    "id": "4586078680.jpg#1r1e",
+    "premise": "A woman sitting outside weaving a long piece of red, white, and blue cloth.",
+    "hypothesis": "She is working with cloth",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "weave",
+        "work"
+      ]
+    ]
+  },
+  {
+    "model": "haiku",
+    "run": 3,
+    "id": "5728602543.jpg#4r1e",
+    "premise": "Two young girls looking at Barbie dolls.",
+    "hypothesis": "Two girls are watching dolls.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "look",
+        "watch"
+      ]
+    ]
+  },
+  {
+    "model": "haiku",
+    "run": 4,
+    "id": "1792",
+    "premise": "A lion is slowly walking",
+    "hypothesis": "A lion is slowly moving around",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "walk",
+        "move"
+      ]
+    ]
+  },
+  {
+    "model": "haiku",
+    "run": 4,
+    "id": "23012662.jpg#4r1e",
+    "premise": "Blond tennis player pauses to view the crowd.",
+    "hypothesis": "A tennis player is looking at the crowd.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "view",
+        "look"
+      ]
+    ]
+  },
+  {
+    "model": "haiku",
+    "run": 4,
+    "id": "2671880562.jpg#3r1e",
+    "premise": "A man in a staff shirt break-dancing.",
+    "hypothesis": "A man is moving around.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "break-dance",
+        "move"
+      ]
+    ]
+  },
+  {
+    "model": "haiku",
+    "run": 4,
+    "id": "3072611047.jpg#1r1e",
+    "premise": "Two children are diving side by side into a river.",
+    "hypothesis": "Two humans are about to enter a river.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "child",
+        "human"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "child",
+        "human"
+      ],
+      [
+        "dive",
+        "enter"
+      ]
+    ]
+  },
+  {
+    "model": "haiku",
+    "run": 4,
+    "id": "4570069538.jpg#4r1e",
+    "premise": "A large crowd gathered in front of McDonald's.",
+    "hypothesis": "A group of people assembled in front of a fast food restaurant.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "gather",
+        "assemble"
+      ],
+      [
+        "mcdonald's",
+        "fast food restaurant"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "crowd",
+        "group"
+      ],
+      [
+        "gather",
+        "assemble"
+      ],
+      [
+        "mcdonald's",
+        "fast food restaurant"
+      ]
+    ]
+  },
+  {
+    "model": "haiku",
+    "run": 4,
+    "id": "4586078680.jpg#1r1e",
+    "premise": "A woman sitting outside weaving a long piece of red, white, and blue cloth.",
+    "hypothesis": "She is working with cloth",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "weave",
+        "work"
+      ]
+    ]
+  },
+  {
+    "model": "haiku",
+    "run": 4,
+    "id": "8624",
+    "premise": "People are sitting against a wall",
+    "hypothesis": "People are sitting near a wall",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "against",
+        "near"
+      ]
+    ]
+  },
+  {
+    "model": "haiku",
+    "run": 5,
+    "id": "1792",
+    "premise": "A lion is slowly walking",
+    "hypothesis": "A lion is slowly moving around",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "walk",
+        "move"
+      ]
+    ]
+  },
+  {
+    "model": "haiku",
+    "run": 5,
+    "id": "2671880562.jpg#3r1e",
+    "premise": "A man in a staff shirt break-dancing.",
+    "hypothesis": "A man is moving around.",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "break-dance",
+        "move"
+      ]
+    ]
+  },
+  {
+    "model": "haiku",
+    "run": 5,
+    "id": "3983185073.jpg#4r1e",
+    "premise": "A woman observes a rusted antique car.",
+    "hypothesis": "A woman looks at an old car.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "antique car",
+        "old car"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "antique car",
+        "old car"
+      ],
+      [
+        "observe",
+        "look"
+      ]
+    ]
+  },
+  {
+    "model": "haiku",
+    "run": 5,
+    "id": "4570069538.jpg#4r1e",
+    "premise": "A large crowd gathered in front of McDonald's.",
+    "hypothesis": "A group of people assembled in front of a fast food restaurant.",
+    "s1_label": "entailment",
+    "s1_rels": [
+      [
+        "gather",
+        "assemble"
+      ],
+      [
+        "mcdonald's",
+        "fast food restaurant"
+      ]
+    ],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "crowd",
+        "group"
+      ],
+      [
+        "gather",
+        "assemble"
+      ],
+      [
+        "mcdonald's",
+        "fast food restaurant"
+      ]
+    ]
+  },
+  {
+    "model": "haiku",
+    "run": 5,
+    "id": "4586078680.jpg#1r1e",
+    "premise": "A woman sitting outside weaving a long piece of red, white, and blue cloth.",
+    "hypothesis": "She is working with cloth",
+    "s1_label": "entailment",
+    "s1_rels": [],
+    "s4_label": "entailment",
+    "s4_rels": [
+      [
+        "weave",
+        "work"
+      ]
+    ]
+  }
+]
